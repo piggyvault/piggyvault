@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:piggy_flutter/screens/home/bottom_bar_view.dart';
 import 'package:piggy_flutter/screens/home/home_screen.dart';
-import 'package:piggy_flutter/theme/piggy_app_theme.dart';
 import 'package:piggy_flutter/utils/adaptive_layout.dart';
 
 class SideBarView extends StatefulWidget {
@@ -47,12 +47,6 @@ class _SideBarViewState extends State<SideBarView>
 
   @override
   Widget build(BuildContext context) {
-    final borderRadius = widget.floating
-        ? BorderRadius.circular(SideBarView.width / 2)
-        : widget.side == VerticalControlsSide.left
-        ? const BorderRadius.horizontal(right: Radius.circular(20))
-        : const BorderRadius.horizontal(left: Radius.circular(20));
-
     return SizedBox(
       width: SideBarView.width,
       height: double.infinity,
@@ -64,32 +58,46 @@ class _SideBarViewState extends State<SideBarView>
           child: Align(
             alignment: Alignment.bottomCenter,
             child: SingleChildScrollView(
-              child: Material(
-                color: PiggyAppTheme.white,
-                elevation: 8,
-                shape: RoundedRectangleBorder(borderRadius: borderRadius),
-                clipBehavior: Clip.antiAlias,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 8),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      _tab(0),
-                      _tab(1),
-                      SizedBox(
-                        width: SideBarView.width,
-                        height: SideBarView.width,
-                        child: Center(
-                          child: AddButton(
-                            animationController: animationController,
-                            onTap: widget.addClick,
-                          ),
+              child: SizedBox(
+                width: SideBarView.width,
+                child: Stack(
+                  children: [
+                    GlassContainer(
+                      shape: LiquidRoundedSuperellipse(
+                        borderRadius: widget.floating
+                            ? SideBarView.width / 2
+                            : 20,
+                      ),
+                      padding: const EdgeInsets.symmetric(vertical: 8),
+                      child: Material(
+                        color: Colors.transparent,
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            _tab(0),
+                            _tab(1),
+                            const SizedBox(
+                              width: SideBarView.width,
+                              height: SideBarView.width,
+                            ),
+                            _tab(2),
+                            _tab(3),
+                          ],
                         ),
                       ),
-                      _tab(2),
-                      _tab(3),
-                    ],
-                  ),
+                    ),
+                    Positioned(
+                      top: 8 + 56 * 2,
+                      width: SideBarView.width,
+                      height: SideBarView.width,
+                      child: Center(
+                        child: AddButton(
+                          animationController: animationController,
+                          onTap: widget.addClick,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),

@@ -27,6 +27,39 @@ void main() {
     expect(find.byType(TabIcons), findsNWidgets(4));
     expect(find.byType(AddButton), findsOneWidget);
     expect(find.byType(GlassIconButton), findsOneWidget);
+    expect(find.byType(GlassContainer), findsOneWidget);
+  });
+
+  testWidgets('bottom tabs use a liquid glass surface and remain interactive', (
+    tester,
+  ) async {
+    final changedIndices = <int>[];
+    var addClickCount = 0;
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: SizedBox(
+          height: 400,
+          child: BottomBarView(
+            tabIconsList: _tabIcons(),
+            changeIndex: changedIndices.add,
+            addClick: () => addClickCount++,
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byType(GlassContainer), findsOneWidget);
+    expect(find.byType(TabIcons), findsNWidgets(4));
+    expect(find.byType(GlassIconButton), findsOneWidget);
+
+    await tester.tap(find.byType(TabIcons).at(2));
+    await tester.pumpAndSettle();
+    expect(changedIndices, [2]);
+
+    await tester.tap(find.byTooltip('Add new transaction'));
+    expect(addClickCount, 1);
   });
 
   testWidgets('tapping add invokes addClick', (tester) async {

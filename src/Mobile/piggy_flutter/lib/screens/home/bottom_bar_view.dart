@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_font_icons/flutter_font_icons.dart';
@@ -46,104 +44,63 @@ class _BottomBarViewState extends State<BottomBarView>
       child: Stack(
         alignment: AlignmentDirectional.bottomCenter,
         children: <Widget>[
-          AnimatedBuilder(
-            animation: animationController,
-            builder: (BuildContext context, Widget? child) {
-              return Transform(
-                transform: Matrix4.translationValues(0.0, 0.0, 0.0),
-                child: PhysicalShape(
-                  color: PiggyAppTheme.white,
-                  elevation: 16.0,
-                  clipper: TabClipper(
-                    radius:
-                        Tween<double>(begin: 0.0, end: 1.0)
-                            .animate(
-                              CurvedAnimation(
-                                parent: animationController,
-                                curve: Curves.fastOutSlowIn,
-                              ),
-                            )
-                            .value *
-                        38.0,
-                  ),
-                  child: Column(
-                    children: <Widget>[
-                      SizedBox(
-                        height: 62,
-                        child: Padding(
-                          padding: const EdgeInsets.only(
-                            left: 8,
-                            right: 8,
-                            top: 4,
+          GlassContainer(
+            shape: const LiquidRoundedSuperellipse(borderRadius: 32),
+            child: Material(
+              color: Colors.transparent,
+              child: Column(
+                children: <Widget>[
+                  SizedBox(
+                    height: 62,
+                    child: Padding(
+                      padding: const EdgeInsets.only(left: 8, right: 8, top: 4),
+                      child: Row(
+                        children: <Widget>[
+                          Expanded(
+                            child: TabIcons(
+                              tabIconData: widget.tabIconsList![0],
+                              removeAllSelect: () {
+                                setRemoveAllSelection(widget.tabIconsList![0]);
+                                widget.changeIndex!(0);
+                              },
+                            ),
                           ),
-                          child: Row(
-                            children: <Widget>[
-                              Expanded(
-                                child: TabIcons(
-                                  tabIconData: widget.tabIconsList![0],
-                                  removeAllSelect: () {
-                                    setRemoveAllSelection(
-                                      widget.tabIconsList![0],
-                                    );
-                                    widget.changeIndex!(0);
-                                  },
-                                ),
-                              ),
-                              Expanded(
-                                child: TabIcons(
-                                  tabIconData: widget.tabIconsList![1],
-                                  removeAllSelect: () {
-                                    setRemoveAllSelection(
-                                      widget.tabIconsList![1],
-                                    );
-                                    widget.changeIndex!(1);
-                                  },
-                                ),
-                              ),
-                              SizedBox(
-                                width:
-                                    Tween<double>(begin: 0.0, end: 1.0)
-                                        .animate(
-                                          CurvedAnimation(
-                                            parent: animationController,
-                                            curve: Curves.fastOutSlowIn,
-                                          ),
-                                        )
-                                        .value *
-                                    64.0,
-                              ),
-                              Expanded(
-                                child: TabIcons(
-                                  tabIconData: widget.tabIconsList![2],
-                                  removeAllSelect: () {
-                                    setRemoveAllSelection(
-                                      widget.tabIconsList![2],
-                                    );
-                                    widget.changeIndex!(2);
-                                  },
-                                ),
-                              ),
-                              Expanded(
-                                child: TabIcons(
-                                  tabIconData: widget.tabIconsList![3],
-                                  removeAllSelect: () {
-                                    setRemoveAllSelection(
-                                      widget.tabIconsList![3],
-                                    );
-                                    widget.changeIndex!(3);
-                                  },
-                                ),
-                              ),
-                            ],
+                          Expanded(
+                            child: TabIcons(
+                              tabIconData: widget.tabIconsList![1],
+                              removeAllSelect: () {
+                                setRemoveAllSelection(widget.tabIconsList![1]);
+                                widget.changeIndex!(1);
+                              },
+                            ),
                           ),
-                        ),
+                          const SizedBox(width: 64),
+                          Expanded(
+                            child: TabIcons(
+                              tabIconData: widget.tabIconsList![2],
+                              removeAllSelect: () {
+                                setRemoveAllSelection(widget.tabIconsList![2]);
+                                widget.changeIndex!(2);
+                              },
+                            ),
+                          ),
+                          Expanded(
+                            child: TabIcons(
+                              tabIconData: widget.tabIconsList![3],
+                              removeAllSelect: () {
+                                setRemoveAllSelection(widget.tabIconsList![3]);
+                                widget.changeIndex!(3);
+                              },
+                            ),
+                          ),
+                        ],
                       ),
-                      SizedBox(height: padding.bottom),
-                    ],
+                    ),
                   ),
-                ),
-              );
-            },
+                  SizedBox(height: padding.bottom),
+                ],
+              ),
+            ),
           ),
           Padding(
             padding: EdgeInsets.only(bottom: padding.bottom),
@@ -378,75 +335,5 @@ class _TabIconsState extends State<TabIcons> with TickerProviderStateMixin {
         ),
       ),
     );
-  }
-}
-
-class TabClipper extends CustomClipper<Path> {
-  TabClipper({this.radius = 38.0});
-
-  final double radius;
-
-  @override
-  Path getClip(Size size) {
-    final Path path = Path();
-
-    final double v = radius * 2;
-    path.lineTo(0, 0);
-    path.arcTo(
-      Rect.fromLTWH(0, 0, radius, radius),
-      degreeToRadians(180),
-      degreeToRadians(90),
-      false,
-    );
-    path.arcTo(
-      Rect.fromLTWH(
-        ((size.width / 2) - v / 2) - radius + v * 0.04,
-        0,
-        radius,
-        radius,
-      ),
-      degreeToRadians(270),
-      degreeToRadians(70),
-      false,
-    );
-
-    path.arcTo(
-      Rect.fromLTWH((size.width / 2) - v / 2, -v / 2, v, v),
-      degreeToRadians(160),
-      degreeToRadians(-140),
-      false,
-    );
-
-    path.arcTo(
-      Rect.fromLTWH(
-        (size.width - ((size.width / 2) - v / 2)) - v * 0.04,
-        0,
-        radius,
-        radius,
-      ),
-      degreeToRadians(200),
-      degreeToRadians(70),
-      false,
-    );
-    path.arcTo(
-      Rect.fromLTWH(size.width - radius, 0, radius, radius),
-      degreeToRadians(270),
-      degreeToRadians(90),
-      false,
-    );
-    path.lineTo(size.width, 0);
-    path.lineTo(size.width, size.height);
-    path.lineTo(0, size.height);
-
-    path.close();
-    return path;
-  }
-
-  @override
-  bool shouldReclip(TabClipper oldClipper) => true;
-
-  double degreeToRadians(double degree) {
-    final double redian = (math.pi / 180) * degree;
-    return redian;
   }
 }

@@ -247,7 +247,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
           ),
         );
       } catch (e) {
-        print(e);
+        debugPrint(e.toString());
       }
     });
   }

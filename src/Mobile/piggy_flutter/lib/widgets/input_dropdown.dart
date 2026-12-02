@@ -27,7 +27,14 @@ class InputDropdown extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            new Text(valueText!, style: valueStyle),
+            Expanded(
+              child: Text(
+                valueText!,
+                style: valueStyle,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
             new Icon(
               Icons.arrow_drop_down,
               color: Theme.of(context).brightness == Brightness.light

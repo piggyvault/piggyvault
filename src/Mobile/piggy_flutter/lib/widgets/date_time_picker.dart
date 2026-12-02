@@ -40,7 +40,7 @@ class DateTimePicker extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final TextStyle? valueStyle = Theme.of(context).textTheme.titleLarge;
+    final TextStyle? valueStyle = Theme.of(context).textTheme.titleMedium;
     return Theme(
       child: Builder(
         builder: (context) => Row(

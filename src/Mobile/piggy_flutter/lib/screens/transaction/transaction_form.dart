@@ -1,8 +1,9 @@
 import 'dart:async';
 
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_font_icons/flutter_font_icons.dart';
-import 'package:flutter_neumorphic_plus/flutter_neumorphic.dart';
+import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:piggy_flutter/blocs/accounts/accounts.dart';
 import 'package:piggy_flutter/blocs/categories/categories_bloc.dart';
 import 'package:piggy_flutter/blocs/categories/categories_state.dart';
@@ -134,132 +135,123 @@ class TransactionFormPageState extends State<TransactionFormPage> {
           : Colors.red,
     );
 
-    return NeumorphicTheme(
-      themeMode: ThemeMode.light,
-      theme: const NeumorphicThemeData(
-        lightSource: LightSource.topLeft,
-        accentColor: NeumorphicColors.accent,
-        appBarTheme: NeumorphicAppBarThemeData(
-          buttonStyle: NeumorphicStyle(boxShape: NeumorphicBoxShape.circle()),
-          textStyle: TextStyle(color: Colors.black54),
-          iconTheme: IconThemeData(color: Colors.black54, size: 30),
-        ),
-        depth: 4,
-        intensity: 0.9,
-      ),
-      child: Material(
-        child: NeumorphicBackground(
-          child: ScaffoldMessenger(
-            key: scaffoldMessengerKey,
-            child: Scaffold(
-              appBar: NeumorphicAppBar(
-                title: Text(
-                  widget.title == null ? ' Transaction' : widget.title!,
-                ),
-              ),
-              body: BlocListener<TransactionBloc, TransactionState>(
-                listener: (context, state) {
-                  if (state is SavingTransaction) {
-                    showProgress(context);
-                  }
+    final title =
+        widget.title ??
+        (widget.transaction == null ? 'Add transaction' : 'Edit transaction');
 
-                  if (state is TransactionSaved) {
-                    hideProgress(context);
-                    showSuccess(
-                      context: context,
-                      message: UIData.success,
-                      icon: MaterialCommunityIcons.check,
-                    );
-                  }
-                },
-                child: DropdownButtonHideUnderline(
-                  child: SafeArea(
-                    top: false,
-                    bottom: false,
-                    child: Form(
-                      key: _formKey,
-                      onWillPop: _onWillPop,
-                      child: ListView(
-                        padding: const EdgeInsets.all(16.0),
-                        children: <Widget?>[
-                          NeumorphicToggle(
-                            height: 50,
-                            style: const NeumorphicToggleStyle(
-                              //backgroundColor: Colors.red,
+    return ScaffoldMessenger(
+      key: scaffoldMessengerKey,
+      child: Scaffold(
+        backgroundColor: PiggyAppTheme.background,
+        appBar: AppBar(
+          title: Text(title),
+          backgroundColor: PiggyAppTheme.background,
+          elevation: 0,
+          scrolledUnderElevation: 0,
+        ),
+        body: DecoratedBox(
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [Color(0xFFF7F8FC), Color(0xFFEAF2F4), Color(0xFFF7F6FB)],
+            ),
+          ),
+          child: BlocListener<TransactionBloc, TransactionState>(
+            listener: (context, state) {
+              if (state is SavingTransaction) {
+                showProgress(context);
+              }
+
+              if (state is TransactionSaved) {
+                hideProgress(context);
+                showSuccess(
+                  context: context,
+                  message: UIData.success,
+                  icon: MaterialCommunityIcons.check,
+                );
+              }
+            },
+            child: DropdownButtonHideUnderline(
+              child: SafeArea(
+                top: false,
+                bottom: false,
+                child: Theme(
+                  data: Theme.of(context).copyWith(
+                    inputDecorationTheme: InputDecorationTheme(
+                      border: InputBorder.none,
+                      enabledBorder: InputBorder.none,
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(16),
+                        borderSide: const BorderSide(
+                          color: PiggyAppTheme.nearlyBlue,
+                          width: 1.5,
+                        ),
+                      ),
+                      errorBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(16),
+                        borderSide: const BorderSide(
+                          color: Colors.redAccent,
+                          width: 1.5,
+                        ),
+                      ),
+                      focusedErrorBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(16),
+                        borderSide: const BorderSide(
+                          color: Colors.redAccent,
+                          width: 1.5,
+                        ),
+                      ),
+                    ),
+                  ),
+                  child: Form(
+                    key: _formKey,
+                    onWillPop: _onWillPop,
+                    child: ListView(
+                      padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
+                      children: [
+                        Text(
+                          'A few details keep your finances on track.',
+                          style: Theme.of(context).textTheme.bodyMedium
+                              ?.copyWith(color: PiggyAppTheme.lightText),
+                        ),
+                        const SizedBox(height: 20),
+                        _sectionLabel(context, 'TRANSACTION TYPE'),
+                        GlassSegmentedControl(
+                          segments: const [
+                            GlassSegment(
+                              label: UIData.transaction_type_expense,
                             ),
-                            selectedIndex: _selectedTransactionTypeIndex,
-                            displayForegroundOnlyIfSelected: true,
-                            children: [
-                              ToggleElement(
-                                background: const Center(
-                                  child: Text(
-                                    UIData.transaction_type_expense,
-                                    style: TextStyle(
-                                      fontWeight: FontWeight.w500,
-                                    ),
-                                  ),
-                                ),
-                                foreground: Center(
-                                  child: Text(
-                                    UIData.transaction_type_expense,
-                                    style: _transactionTextStyle.copyWith(
-                                      fontWeight: FontWeight.w700,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                              ToggleElement(
-                                background: const Center(
-                                  child: Text(
-                                    UIData.transaction_type_income,
-                                    style: TextStyle(
-                                      fontWeight: FontWeight.w500,
-                                    ),
-                                  ),
-                                ),
-                                foreground: Center(
-                                  child: Text(
-                                    UIData.transaction_type_income,
-                                    style: _transactionTextStyle.copyWith(
-                                      fontWeight: FontWeight.w700,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                              ToggleElement(
-                                background: const Center(
-                                  child: Text(
-                                    UIData.transaction_type_transfer,
-                                    style: TextStyle(
-                                      fontWeight: FontWeight.w500,
-                                    ),
-                                  ),
-                                ),
-                                foreground: Center(
-                                  child: Text(
-                                    UIData.transaction_type_transfer,
-                                    style: _transactionTextStyle.copyWith(
-                                      fontWeight: FontWeight.w700,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ],
-                            thumb: Neumorphic(
-                              style: NeumorphicStyle(
-                                boxShape: NeumorphicBoxShape.roundRect(
-                                  const BorderRadius.all(Radius.circular(12)),
-                                ),
-                              ),
+                            GlassSegment(label: UIData.transaction_type_income),
+                            GlassSegment(
+                              label: UIData.transaction_type_transfer,
                             ),
-                            onChanged: (value) {
-                              setState(() {
-                                _selectedTransactionTypeIndex = value;
-                                _transactionType = _transactionTypes[value];
-                              });
-                            },
+                          ],
+                          selectedIndex: _selectedTransactionTypeIndex,
+                          height: 54,
+                          backgroundColor: Colors.white.withOpacity(0.32),
+                          indicatorColor: Colors.white.withOpacity(0.86),
+                          selectedTextStyle: _transactionTextStyle.copyWith(
+                            fontWeight: FontWeight.w700,
                           ),
-                          InputDecorator(
+                          unselectedTextStyle: const TextStyle(
+                            color: PiggyAppTheme.lightText,
+                            fontWeight: FontWeight.w500,
+                          ),
+                          onSegmentSelected: (value) {
+                            setState(() {
+                              _selectedTransactionTypeIndex = value;
+                              _transactionType = _transactionTypes[value];
+                            });
+                          },
+                        ),
+                        const SizedBox(height: 24),
+                        _sectionLabel(context, 'ACCOUNT'),
+                        GlassContainer.card(
+                          shape: const LiquidRoundedSuperellipse(
+                            borderRadius: 24,
+                          ),
+                          child: InputDecorator(
                             decoration: const InputDecoration(
                               labelText: 'Account',
                               hintText: 'Choose an account',
@@ -267,86 +259,96 @@ class TransactionFormPageState extends State<TransactionFormPage> {
                             isEmpty: transactionEditDto!.accountId == null,
                             child: buildAccountList(),
                           ),
-                          const SizedBox(height: 24.0),
-                          TextFormField(
-                            key: ValueKey<Object>(redrawAmountObject),
-                            initialValue: _amount.toString(),
-                            validator: _validateAmount,
-                            style: _transactionTextStyle,
-                            keyboardType: const TextInputType.numberWithOptions(
-                              decimal: true,
-                              signed: true,
-                            ),
-                            decoration: InputDecoration(
-                              border: const OutlineInputBorder(),
-                              labelText: 'Amount',
-                              prefixText: _account == null
-                                  ? null
-                                  : _account!.currencySymbol,
-                              prefixStyle: _transactionTextStyle,
-                              suffixText: _account == null
-                                  ? null
-                                  : _account!.currencyCode,
-                              suffixStyle: _transactionTextStyle,
-                            ),
-                            onChanged: (value) {
-                              _amount = double.tryParse(value) ?? _amount;
-                            },
+                        ),
+                        const SizedBox(height: 24),
+                        _sectionLabel(context, 'DETAILS'),
+                        GlassContainer.card(
+                          shape: const LiquidRoundedSuperellipse(
+                            borderRadius: 24,
                           ),
-                          InputDecorator(
-                            decoration: InputDecoration(
-                              labelText: 'Category',
-                              hintText: 'Choose a category',
-                              errorText: _categoryErrorText,
-                            ),
-                            isEmpty: transactionEditDto!.categoryId == null,
-                            child: buildCategoryList(),
-                          ),
-                          const SizedBox(height: 24.0),
-                          PrimaryColorOverride(
-                            child: TextFormField(
-                              decoration: const InputDecoration(
-                                border: OutlineInputBorder(),
-                                hintText: 'Tell us about the transaction',
-                                labelText: 'Description',
+                          child: Column(
+                            children: [
+                              TextFormField(
+                                key: ValueKey<Object>(redrawAmountObject),
+                                initialValue: _amount.toString(),
+                                validator: _validateAmount,
+                                style: _transactionTextStyle,
+                                keyboardType:
+                                    const TextInputType.numberWithOptions(
+                                      decimal: true,
+                                      signed: true,
+                                    ),
+                                decoration: InputDecoration(
+                                  labelText: 'Amount',
+                                  prefixText: _account == null
+                                      ? null
+                                      : _account!.currencySymbol,
+                                  prefixStyle: _transactionTextStyle,
+                                  suffixText: _account == null
+                                      ? null
+                                      : _account!.currencyCode,
+                                  suffixStyle: _transactionTextStyle,
+                                ),
+                                onChanged: (value) {
+                                  _amount = double.tryParse(value) ?? _amount;
+                                },
                               ),
-                              maxLines: 2,
-                              keyboardType: TextInputType.multiline,
-                              controller: _descriptionFieldController,
-                              validator: _validateDescription,
-                              textCapitalization: TextCapitalization.sentences,
-                            ),
-                          ),
-                          DateTimePicker(
-                            labelText: 'Date',
-                            selectedDate: _transactionDate,
-                            selectedTime: _transactionTime,
-                            selectDate: (DateTime date) {
-                              setState(() {
-                                _transactionDate = date;
-                              });
-                            },
-                            selectTime: (TimeOfDay time) {
-                              setState(() {
-                                _transactionTime = time;
-                              });
-                            },
-                          ),
-                          _transactionType == UIData.transaction_type_transfer
-                              ? InputDecorator(
+                              const SizedBox(height: 16),
+                              InputDecorator(
+                                decoration: InputDecoration(
+                                  labelText: 'Category',
+                                  hintText: 'Choose a category',
+                                  errorText: _categoryErrorText,
+                                ),
+                                isEmpty: transactionEditDto!.categoryId == null,
+                                child: buildCategoryList(),
+                              ),
+                              const SizedBox(height: 16),
+                              PrimaryColorOverride(
+                                child: TextFormField(
+                                  decoration: const InputDecoration(
+                                    hintText: 'Tell us about the transaction',
+                                    labelText: 'Description',
+                                  ),
+                                  maxLines: 2,
+                                  keyboardType: TextInputType.multiline,
+                                  controller: _descriptionFieldController,
+                                  validator: _validateDescription,
+                                  textCapitalization:
+                                      TextCapitalization.sentences,
+                                ),
+                              ),
+                              const SizedBox(height: 16),
+                              DateTimePicker(
+                                labelText: 'Date',
+                                selectedDate: _transactionDate,
+                                selectedTime: _transactionTime,
+                                selectDate: (DateTime date) {
+                                  setState(() {
+                                    _transactionDate = date;
+                                  });
+                                },
+                                selectTime: (TimeOfDay time) {
+                                  setState(() {
+                                    _transactionTime = time;
+                                  });
+                                },
+                              ),
+                              if (_transactionType ==
+                                  UIData.transaction_type_transfer) ...[
+                                const SizedBox(height: 16),
+                                InputDecorator(
                                   decoration: const InputDecoration(
                                     labelText: 'To Account',
                                     hintText: 'Choose an account',
                                   ),
                                   isEmpty: _toAccount == null,
                                   child: buildAccountList(true),
-                                )
-                              : null,
-                          _showReceivingAmount
-                              ? const SizedBox(height: 24.0)
-                              : null,
-                          _showReceivingAmount
-                              ? TextFormField(
+                                ),
+                              ],
+                              if (_showReceivingAmount) ...[
+                                const SizedBox(height: 16),
+                                TextFormField(
                                   key: ValueKey<Object>(
                                     redrawReceivingAmountObject,
                                   ),
@@ -358,7 +360,6 @@ class TransactionFormPageState extends State<TransactionFormPage> {
                                         signed: true,
                                       ),
                                   decoration: InputDecoration(
-                                    border: const OutlineInputBorder(),
                                     labelText: 'Converted Amount',
                                     prefixText: _toAccount == null
                                         ? null
@@ -378,37 +379,49 @@ class TransactionFormPageState extends State<TransactionFormPage> {
                                         double.tryParse(value) ??
                                         _receivingAmount;
                                   },
-                                )
-                              : null,
-                          const SizedBox(height: 24.0),
-                          NeumorphicButton(
-                            style: NeumorphicStyle(
-                              shape: NeumorphicShape.flat,
-                              boxShape: NeumorphicBoxShape.roundRect(
-                                BorderRadius.circular(12),
-                              ),
-                            ),
-                            padding: const EdgeInsets.symmetric(
-                              vertical: 18,
-                              horizontal: 18,
-                            ),
-                            child: const Center(
-                              child: Text(
-                                "SAVE",
-                                style: TextStyle(fontWeight: FontWeight.w800),
-                              ),
-                            ),
-                            onPressed: () {
-                              onSave();
-                            },
+                                ),
+                              ],
+                            ],
                           ),
-                          const SizedBox(height: 24.0),
-                          Text(
-                            '* all fields are mandatory',
-                            style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                        const SizedBox(height: 24),
+                        GlassButton.custom(
+                          label: 'Save transaction',
+                          width: double.infinity,
+                          height: 58,
+                          stretch: 0,
+                          shape: const LiquidRoundedSuperellipse(
+                            borderRadius: 18,
                           ),
-                        ].whereType<Widget>().toList(),
-                      ),
+                          onTap: onSave,
+                          child: const Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text(
+                                'SAVE TRANSACTION',
+                                style: TextStyle(
+                                  color: PiggyAppTheme.darkText,
+                                  fontWeight: FontWeight.w700,
+                                  letterSpacing: 0.5,
+                                ),
+                              ),
+                              SizedBox(width: 8),
+                              Icon(
+                                MaterialCommunityIcons.check,
+                                size: 18,
+                                color: PiggyAppTheme.darkText,
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: 16),
+                        Text(
+                          '* all fields are mandatory',
+                          textAlign: TextAlign.center,
+                          style: Theme.of(context).textTheme.bodySmall
+                              ?.copyWith(color: PiggyAppTheme.lightText),
+                        ),
+                      ],
                     ),
                   ),
                 ),
@@ -419,6 +432,18 @@ class TransactionFormPageState extends State<TransactionFormPage> {
       ),
     );
   }
+
+  Widget _sectionLabel(BuildContext context, String label) => Padding(
+    padding: const EdgeInsets.only(left: 4, bottom: 10),
+    child: Text(
+      label,
+      style: Theme.of(context).textTheme.labelSmall?.copyWith(
+        color: PiggyAppTheme.lightText,
+        fontWeight: FontWeight.w700,
+        letterSpacing: 1.1,
+      ),
+    ),
+  );
 
   @override
   void dispose() {

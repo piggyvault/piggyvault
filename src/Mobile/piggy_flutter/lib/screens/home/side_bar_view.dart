@@ -11,6 +11,7 @@ class SideBarView extends StatefulWidget {
     required this.tabIconsList,
     required this.changeIndex,
     required this.addClick,
+    this.addTooltip = 'Add new transaction',
     this.floating = false,
   });
 
@@ -20,6 +21,7 @@ class SideBarView extends StatefulWidget {
   final List<TabIconData> tabIconsList;
   final ValueChanged<int> changeIndex;
   final VoidCallback addClick;
+  final String addTooltip;
   final bool floating;
 
   @override
@@ -94,6 +96,7 @@ class _SideBarViewState extends State<SideBarView>
                         child: AddButton(
                           animationController: animationController,
                           onTap: widget.addClick,
+                          tooltip: widget.addTooltip,
                         ),
                       ),
                     ),

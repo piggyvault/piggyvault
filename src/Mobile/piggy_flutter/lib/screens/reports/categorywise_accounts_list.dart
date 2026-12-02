@@ -24,12 +24,15 @@ class CategorywiseAccountsList extends StatelessWidget {
       ),
     );
 
-    return AnimatedOpacity(
-      duration: const Duration(milliseconds: 300),
-      opacity: visible ? 1.0 : 0.0,
-      child: ListView(
-        padding: const EdgeInsets.all(0),
-        children: groupedItems.toList(),
+    return Material(
+      color: Colors.transparent,
+      child: AnimatedOpacity(
+        duration: const Duration(milliseconds: 300),
+        opacity: visible ? 1.0 : 0.0,
+        child: ListView(
+          padding: const EdgeInsets.all(0),
+          children: groupedItems.toList(),
+        ),
       ),
     );
   }

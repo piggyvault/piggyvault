@@ -26,12 +26,24 @@ class TabIconData {
     this.index = 0,
     this.isSelected = false,
     this.iconData,
+    String? label,
     this.animationController,
-  });
+  }) : _label = label;
 
   bool isSelected;
   int index;
   IconData? iconData;
+  final String? _label;
+
+  String get label =>
+      _label ??
+      switch (index) {
+        0 => 'Overview',
+        1 => 'Transactions',
+        2 => 'Accounts',
+        3 => 'Profile',
+        _ => 'Tab',
+      };
 
   AnimationController? animationController;
 
@@ -40,24 +52,28 @@ class TabIconData {
       iconData: MaterialCommunityIcons.desktop_mac_dashboard,
       index: 0,
       isSelected: true,
+      label: 'Overview',
       animationController: null,
     ),
     TabIconData(
-      iconData: MaterialCommunityIcons.calendar_month_outline,
+      iconData: Icons.receipt_long,
       index: 1,
       isSelected: false,
+      label: 'Transactions',
       animationController: null,
     ),
     TabIconData(
       iconData: MaterialCommunityIcons.bank,
       index: 2,
       isSelected: false,
+      label: 'Accounts',
       animationController: null,
     ),
     TabIconData(
       iconData: MaterialCommunityIcons.account,
       index: 3,
       isSelected: false,
+      label: 'Profile',
       animationController: null,
     ),
   ];
@@ -86,6 +102,8 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
 
   @override
   void initState() {
+    super.initState();
+
     for (TabIconData tab in tabIconsList) {
       tab.isSelected = false;
     }
@@ -95,19 +113,22 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
       vsync: this,
     );
 
-    if (widget.startpage == StartPage.Dashboard) {
-      tabBody = OverviewScreen(animationController: animationController);
-      tabIconsList[0].isSelected = true;
-    } else if (widget.startpage == StartPage.Accounts) {
-      tabBody = AccountListPage(animationController: animationController);
-      tabIconsList[2].isSelected = true;
-    } else {
-      tabIconsList[0].isSelected = true;
-    }
+    _selectedNavIndex = widget.startpage.tabIndex;
+    tabIconsList[_selectedNavIndex].isSelected = true;
+    tabBody = switch (widget.startpage) {
+      StartPage.Overview || StartPage.Dashboard => OverviewScreen(
+        animationController: animationController,
+      ),
+      StartPage.Recent => RecentTransactionsPage(
+        animationController: animationController,
+      ),
+      StartPage.Accounts => AccountListPage(
+        animationController: animationController,
+      ),
+    };
 
     initPlatformState();
 
-    super.initState();
     getSharedText();
   }
 
@@ -144,6 +165,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                         side: controlsSide,
                         tabIconsList: tabIconsList,
                         addClick: _onAddClick,
+                        addTooltip: _addActionLabel,
                         changeIndex: _onChangeIndex,
                         floating: true,
                       ),
@@ -174,6 +196,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
       side: controlsSide,
       tabIconsList: tabIconsList,
       addClick: _onAddClick,
+      addTooltip: _addActionLabel,
       changeIndex: _onChangeIndex,
     );
     final page = Expanded(
@@ -275,6 +298,9 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     );
   }
 
+  String get _addActionLabel =>
+      _selectedNavIndex == 2 ? 'Add new account' : 'Add new transaction';
+
   void _onChangeIndex(int index) {
     if (index == 0) {
       animationController!.reverse().then<dynamic>((data) {
@@ -328,6 +354,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
         BottomBarView(
           tabIconsList: tabIconsList,
           addClick: _onAddClick,
+          addTooltip: _addActionLabel,
           changeIndex: _onChangeIndex,
         ),
       ],

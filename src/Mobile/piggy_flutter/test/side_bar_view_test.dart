@@ -25,9 +25,45 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(TabIcons), findsNWidgets(4));
+    expect(find.byTooltip('Overview'), findsOneWidget);
+    expect(find.byTooltip('Transactions'), findsOneWidget);
+    expect(find.byTooltip('Accounts'), findsOneWidget);
+    expect(find.byTooltip('Profile'), findsOneWidget);
+    expect(find.bySemanticsLabel('Overview'), findsOneWidget);
+    expect(find.bySemanticsLabel('Transactions'), findsOneWidget);
+    expect(find.bySemanticsLabel('Accounts'), findsOneWidget);
+    expect(find.bySemanticsLabel('Profile'), findsOneWidget);
     expect(find.byType(AddButton), findsOneWidget);
     expect(find.byType(GlassIconButton), findsOneWidget);
     expect(find.byType(GlassContainer), findsOneWidget);
+  });
+
+  testWidgets('side rail supports tab data without explicit labels', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: SizedBox(
+          height: 400,
+          child: SideBarView(
+            side: VerticalControlsSide.right,
+            tabIconsList: List.generate(
+              4,
+              (index) => TabIconData(index: index, iconData: Icons.home),
+            ),
+            changeIndex: (_) {},
+            addClick: () {},
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+    expect(find.byTooltip('Overview'), findsOneWidget);
+    expect(find.byTooltip('Transactions'), findsOneWidget);
+    expect(find.byTooltip('Accounts'), findsOneWidget);
+    expect(find.byTooltip('Profile'), findsOneWidget);
   });
 
   testWidgets('bottom tabs use a liquid glass surface and remain interactive', (
@@ -110,8 +146,13 @@ void main() {
 }
 
 List<TabIconData> _tabIcons() => [
-  TabIconData(index: 0, isSelected: true, iconData: Icons.home),
-  TabIconData(index: 1, iconData: Icons.calendar_month),
-  TabIconData(index: 2, iconData: Icons.account_balance),
-  TabIconData(index: 3, iconData: Icons.person),
+  TabIconData(
+    index: 0,
+    isSelected: true,
+    iconData: Icons.home,
+    label: 'Overview',
+  ),
+  TabIconData(index: 1, iconData: Icons.receipt, label: 'Transactions'),
+  TabIconData(index: 2, iconData: Icons.account_balance, label: 'Accounts'),
+  TabIconData(index: 3, iconData: Icons.person, label: 'Profile'),
 ];

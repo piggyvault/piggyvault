@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:piggy_flutter/widgets/liquid_glass_add_button.dart';
 
 void main() {
@@ -23,7 +24,7 @@ void main() {
     );
 
     expect(find.byTooltip('Add item'), findsOneWidget);
-    expect(find.byType(BackdropFilter), findsOneWidget);
+    expect(find.byType(GlassIconButton), findsOneWidget);
     expect(find.byIcon(CupertinoIcons.add), findsOneWidget);
 
     await tester.tap(find.byTooltip('Add item'));

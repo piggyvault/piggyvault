@@ -1,5 +1,7 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:piggy_flutter/screens/home/bottom_bar_view.dart';
 import 'package:piggy_flutter/screens/home/home_screen.dart';
 import 'package:piggy_flutter/screens/home/side_bar_view.dart';
@@ -24,6 +26,7 @@ void main() {
 
     expect(find.byType(TabIcons), findsNWidgets(4));
     expect(find.byType(AddButton), findsOneWidget);
+    expect(find.byType(GlassIconButton), findsOneWidget);
   });
 
   testWidgets('tapping add invokes addClick', (tester) async {
@@ -43,7 +46,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byIcon(Icons.add));
+    await tester.tap(find.byIcon(CupertinoIcons.add));
     expect(addClickCount, 1);
   });
 

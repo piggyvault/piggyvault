@@ -1,7 +1,9 @@
 import 'dart:math' as math;
 
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_font_icons/flutter_font_icons.dart';
+import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:piggy_flutter/theme/piggy_app_theme.dart';
 
 import 'home_screen.dart';
@@ -205,36 +207,15 @@ class AddButton extends StatelessWidget {
             curve: Curves.fastOutSlowIn,
           ),
         ),
-        child: Container(
-          decoration: BoxDecoration(
-            color: PiggyAppTheme.nearlyDarkBlue,
-            gradient: LinearGradient(
-              colors: [PiggyAppTheme.nearlyDarkBlue, HexColor('#6A88E5')],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ),
-            shape: BoxShape.circle,
-            boxShadow: <BoxShadow>[
-              BoxShadow(
-                color: PiggyAppTheme.nearlyDarkBlue.withOpacity(0.4),
-                offset: const Offset(8.0, 16.0),
-                blurRadius: 16.0,
-              ),
-            ],
-          ),
-          child: Material(
-            color: Colors.transparent,
-            child: InkWell(
-              splashColor: Colors.white.withOpacity(0.1),
-              highlightColor: Colors.transparent,
-              focusColor: Colors.transparent,
-              onTap: onTap,
-              child: const Icon(
-                Icons.add,
-                color: PiggyAppTheme.white,
-                size: 32,
-              ),
-            ),
+        child: Tooltip(
+          message: 'Add new transaction',
+          child: GlassIconButton(
+            icon: const Icon(CupertinoIcons.add),
+            iconSize: 32,
+            onPressed: onTap,
+            semanticLabel: 'Add new transaction',
+            size: 60,
+            useOwnLayer: true,
           ),
         ),
       ),

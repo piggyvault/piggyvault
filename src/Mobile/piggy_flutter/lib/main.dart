@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart'
     as flutter_localizations;
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:piggy_flutter/blocs/accounts/accounts_bloc.dart';
 import 'package:piggy_flutter/blocs/auth/auth.dart';
 import 'package:piggy_flutter/blocs/categories/categories_bloc.dart';
@@ -30,6 +31,7 @@ import 'package:flutter_timezone/flutter_timezone.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await LiquidGlassWidgets.initialize();
 
   await _configureLocalTimeZone();
 
@@ -117,11 +119,14 @@ Future<void> main() async {
           ),
         ),
       ],
-      child: App(
-        transactionRepository: transactionRepository,
-        userRepository: userRepository,
-        accountRepository: accountRepository,
-        reportRepository: reportRepository,
+      child: LiquidGlassWidgets.wrap(
+        brightnessResolver: Theme.maybeBrightnessOf,
+        child: App(
+          transactionRepository: transactionRepository,
+          userRepository: userRepository,
+          accountRepository: accountRepository,
+          reportRepository: reportRepository,
+        ),
       ),
     ),
   );

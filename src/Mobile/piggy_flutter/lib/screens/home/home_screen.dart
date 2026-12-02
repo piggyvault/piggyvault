@@ -63,7 +63,7 @@ class TabIconData {
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({Key? key, this.startpage = StartPage.Dashboard})
-      : super(key: key);
+    : super(key: key);
 
   final StartPage startpage;
 
@@ -77,9 +77,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
   List<TabIconData> tabIconsList = TabIconData.tabIconsList;
   int _selectedNavIndex = 0;
 
-  Widget tabBody = Container(
-    color: PiggyAppTheme.background,
-  );
+  Widget tabBody = Container(color: PiggyAppTheme.background);
 
   static const platform = const MethodChannel('app.channel.shared.data');
   String dataShared = "No data";
@@ -91,15 +89,15 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     }
 
     animationController = AnimationController(
-        duration: const Duration(milliseconds: 600), vsync: this);
+      duration: const Duration(milliseconds: 600),
+      vsync: this,
+    );
 
     if (widget.startpage == StartPage.Dashboard) {
       tabBody = OverviewScreen(animationController: animationController);
       tabIconsList[0].isSelected = true;
     } else if (widget.startpage == StartPage.Accounts) {
-      tabBody = AccountListPage(
-        animationController: animationController,
-      );
+      tabBody = AccountListPage(animationController: animationController);
       tabIconsList[2].isSelected = true;
     } else {
       tabIconsList[0].isSelected = true;
@@ -123,18 +121,11 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
             if (!snapshot.hasData) {
               return const SizedBox();
             } else {
-              return Stack(
-                children: <Widget>[
-                  tabBody,
-                  bottomBar(),
-                ],
-              );
+              return Stack(children: <Widget>[tabBody, bottomBar()]);
             }
           },
         ),
-        drawer: CommonDrawer(
-          animationController: animationController,
-        ),
+        drawer: CommonDrawer(animationController: animationController),
       ),
     );
   }
@@ -162,32 +153,35 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
   Future<void> initPlatformState() async {
     if (!mounted) return;
 
-    OneSignal.shared
-        .setNotificationOpenedHandler((OSNotificationOpenedResult result) {
-      final Map<String, dynamic> transactionData =
-          result.notification.additionalData!;
+    OneSignal.Notifications.addClickListener((event) {
+      final Map<String, dynamic>? transactionData =
+          event.notification.additionalData;
+      if (transactionData == null) return;
 
       try {
         final Transaction transaction = Transaction(
-            id: transactionData['TransactionId'],
-            transactionTime: transactionData['TransactionTime'],
-            description: transactionData['Description'],
-            amount: double.tryParse(transactionData['Amount']),
-            categoryName: transactionData['CategoryName'],
-            creatorUserName: transactionData['CreatorUserName'],
-            accountName: transactionData['AccountName']);
+          id: transactionData['TransactionId'],
+          transactionTime: transactionData['TransactionTime'],
+          description: transactionData['Description'],
+          amount: double.tryParse(transactionData['Amount']),
+          categoryName: transactionData['CategoryName'],
+          creatorUserName: transactionData['CreatorUserName'],
+          accountName: transactionData['AccountName'],
+        );
         // TODO(abhith): get data from Id rather than sending over notification
 
         Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (BuildContext context) => TransactionDetailPage(
-                transaction: transaction,
-                transactionDetailBloc:
-                    BlocProvider.of<TransactionDetailBloc>(context),
+          context,
+          MaterialPageRoute(
+            builder: (BuildContext context) => TransactionDetailPage(
+              transaction: transaction,
+              transactionDetailBloc: BlocProvider.of<TransactionDetailBloc>(
+                context,
               ),
-              fullscreenDialog: true,
-            ));
+            ),
+            fullscreenDialog: true,
+          ),
+        );
       } catch (e) {
         print(e);
       }
@@ -202,19 +196,16 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
   Widget bottomBar() {
     return Column(
       children: <Widget>[
-        const Expanded(
-          child: SizedBox(),
-        ),
+        const Expanded(child: SizedBox()),
         BottomBarView(
           tabIconsList: tabIconsList,
           addClick: () {
             if (_selectedNavIndex == 2) {
-              return Navigator.of(context)
-                  .push(MaterialPageRoute<DismissDialogAction>(
-                builder: (_) => const AccountFormScreen(
-                  title: 'Add Account',
+              return Navigator.of(context).push(
+                MaterialPageRoute<DismissDialogAction>(
+                  builder: (_) => const AccountFormScreen(title: 'Add Account'),
                 ),
-              ));
+              );
             }
             return Navigator.of(context).push(
               MaterialPageRoute<DismissDialogAction>(
@@ -231,8 +222,9 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                   return;
                 }
                 setState(() {
-                  tabBody =
-                      OverviewScreen(animationController: animationController);
+                  tabBody = OverviewScreen(
+                    animationController: animationController,
+                  );
                   _selectedNavIndex = index;
                 });
               });

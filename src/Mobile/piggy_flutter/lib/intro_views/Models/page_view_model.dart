@@ -52,28 +52,31 @@ class PageViewModel {
   /// gets overriden by [iconImageAssetPath]
   final Widget? bubble;
 
-  PageViewModel(
-      {this.pageColor,
-      this.iconImageAssetPath,
-      this.bubbleBackgroundColor = const Color(0x88FFFFFF),
-      this.iconColor,
-      required this.title,
-      required this.body,
-      required this.mainImage,
-      this.bubble,
-      this.textStyle,
-      this.titleTextStyle,
-      this.bodyTextStyle});
+  PageViewModel({
+    this.pageColor,
+    this.iconImageAssetPath,
+    this.bubbleBackgroundColor = const Color(0x88FFFFFF),
+    this.iconColor,
+    required this.title,
+    required this.body,
+    required this.mainImage,
+    this.bubble,
+    this.textStyle,
+    this.titleTextStyle,
+    this.bodyTextStyle,
+  });
 
   TextStyle get mergedTitleTextStyle {
-    return TextStyle(color: Colors.white, fontSize: 50.0)
-        .merge(this.textStyle)
-        .merge(this.titleTextStyle);
+    return TextStyle(
+      color: Colors.white,
+      fontSize: 50.0,
+    ).merge(this.textStyle).merge(this.titleTextStyle);
   }
 
   TextStyle get mergedBodyTextStyle {
-    return TextStyle(color: Colors.white, fontSize: 24.0)
-        .merge(this.textStyle)
-        .merge(this.bodyTextStyle);
+    return TextStyle(
+      color: Colors.white,
+      fontSize: 24.0,
+    ).merge(this.textStyle).merge(this.bodyTextStyle);
   }
 }

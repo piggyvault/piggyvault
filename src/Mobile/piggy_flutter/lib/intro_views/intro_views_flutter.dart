@@ -129,11 +129,10 @@ class IntroViewsFlutter extends StatefulWidget {
 class _IntroViewsFlutterState extends State<IntroViewsFlutter>
     with TickerProviderStateMixin {
   StreamController<SlideUpdate>?
-      // ignore: close_sinks
-      slideUpdateStream; //Stream controller is used to get all the updates when user slides across screen.
+  // ignore: close_sinks
+  slideUpdateStream; //Stream controller is used to get all the updates when user slides across screen.
 
-  AnimatedPageDragger?
-      animatedPageDragger; //When user stops dragging then by using this page automatically drags.
+  AnimatedPageDragger? animatedPageDragger; //When user stops dragging then by using this page automatically drags.
 
   int activePageIndex = 0; //active page index
   int nextPageIndex = 0; //next page index
@@ -225,10 +224,10 @@ class _IntroViewsFlutterState extends State<IntroViewsFlutter>
   @override
   Widget build(BuildContext context) {
     TextStyle textStyle = TextStyle(
-            fontSize: widget.pageButtonTextSize,
-            color: widget.pageButtonsColor ?? const Color(0x88FFFFFF),
-            fontFamily: widget.pageButtonFontFamily)
-        .merge(widget.pageButtonTextStyles);
+      fontSize: widget.pageButtonTextSize,
+      color: widget.pageButtonsColor ?? const Color(0x88FFFFFF),
+      fontFamily: widget.pageButtonFontFamily,
+    ).merge(widget.pageButtonTextStyles);
 
     List<PageViewModel> pages = widget.pages;
 
@@ -246,9 +245,10 @@ class _IntroViewsFlutterState extends State<IntroViewsFlutter>
             //next page reveal
             revealPercent: slidePercent,
             child: introPage.Page(
-                pageViewModel: pages[nextPageIndex],
-                percentVisible: slidePercent,
-                columnMainAxisAlignment: widget.columnMainAxisAlignment),
+              pageViewModel: pages[nextPageIndex],
+              percentVisible: slidePercent,
+              columnMainAxisAlignment: widget.columnMainAxisAlignment,
+            ),
           ), //PageReveal
 
           PagerIndicator(

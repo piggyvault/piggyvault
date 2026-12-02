@@ -6,7 +6,7 @@ import 'package:piggy_flutter/repositories/piggy_api_client.dart';
 
 class AccountRepository {
   AccountRepository({required this.piggyApiClient})
-      : assert(piggyApiClient != null);
+    : assert(piggyApiClient != null);
 
   final PiggyApiClient piggyApiClient;
 
@@ -19,7 +19,8 @@ class AccountRepository {
   }
 
   Future<ApiResponse<dynamic>> createOrUpdateAccount(
-      AccountFormModel input) async {
+    AccountFormModel input,
+  ) async {
     return await piggyApiClient.createOrUpdateAccount(input);
   }
 

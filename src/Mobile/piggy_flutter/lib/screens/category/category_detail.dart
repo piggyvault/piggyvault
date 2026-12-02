@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:auto_size_text/auto_size_text.dart';
+import 'package:auto_size_text_plus/auto_size_text_plus.dart';
 import 'package:flutter/material.dart' hide SearchBar;
 import 'package:flutter/rendering.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -27,12 +27,12 @@ import 'package:piggy_flutter/utils/common.dart';
 import 'category_form.dart';
 
 class CategoryDetailPage extends StatefulWidget {
-  const CategoryDetailPage(
-      {Key? key,
-      required this.category,
-      required this.transactionRepository,
-      required this.animationController})
-      : super(key: key);
+  const CategoryDetailPage({
+    Key? key,
+    required this.category,
+    required this.transactionRepository,
+    required this.animationController,
+  }) : super(key: key);
 
   final Category category;
   final TransactionRepository transactionRepository;
@@ -60,8 +60,10 @@ class _CategoryDetailPageState extends State<CategoryDetailPage>
 
   @override
   void initState() {
-    _hideFabAnimation =
-        AnimationController(vsync: this, duration: kThemeAnimationDuration);
+    _hideFabAnimation = AnimationController(
+      vsync: this,
+      duration: kThemeAnimationDuration,
+    );
     _hideFabAnimation.forward();
     topBarAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
       CurvedAnimation(
@@ -70,9 +72,12 @@ class _CategoryDetailPageState extends State<CategoryDetailPage>
       ),
     );
 
-    listAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(CurvedAnimation(
+    listAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
+      CurvedAnimation(
         parent: widget.animationController!,
-        curve: Interval(0.5, 1.0, curve: Curves.fastOutSlowIn)));
+        curve: Interval(0.5, 1.0, curve: Curves.fastOutSlowIn),
+      ),
+    );
 
     scrollController.addListener(() {
       if (scrollController.offset >= 24) {
@@ -100,17 +105,19 @@ class _CategoryDetailPageState extends State<CategoryDetailPage>
     _refreshCompleter = Completer<void>();
 
     categoryTransactionsBloc = CategoryTransactionsBloc(
-        transactionRepository: widget.transactionRepository,
-        transactionBloc: BlocProvider.of<TransactionBloc>(context));
+      transactionRepository: widget.transactionRepository,
+      transactionBloc: BlocProvider.of<TransactionBloc>(context),
+    );
 
     categoryTransactionsBloc!.add(
       FetchCategoryTransactions(
         input: GetTransactionsInput(
-            type: 'category',
-            categoryId: widget.category.id,
-            startDate: startDate,
-            endDate: endDate,
-            groupBy: TransactionsGroupBy.Date),
+          type: 'category',
+          categoryId: widget.category.id,
+          startDate: startDate,
+          endDate: endDate,
+          groupBy: TransactionsGroupBy.Date,
+        ),
       ),
     );
 
@@ -125,18 +132,13 @@ class _CategoryDetailPageState extends State<CategoryDetailPage>
         color: PiggyAppTheme.background,
         child: Scaffold(
           backgroundColor: Colors.transparent,
-          body: Stack(
-            children: <Widget>[
-              getMainListViewUI(),
-              getAppBarUI(),
-            ],
-          ),
+          body: Stack(children: <Widget>[getMainListViewUI(), getAppBarUI()]),
           floatingActionButton: ScaleTransition(
             scale: _hideFabAnimation,
             alignment: Alignment.bottomCenter,
             child: AddTransactionFab(
-                // account: widget.category,
-                ),
+              // account: widget.category,
+            ),
           ),
         ),
       ),
@@ -188,7 +190,10 @@ class _CategoryDetailPageState extends State<CategoryDetailPage>
                 opacity: listAnimation,
                 child: Transform(
                   transform: Matrix4.translationValues(
-                      0.0, 30 * (1.0 - listAnimation.value), 0.0),
+                    0.0,
+                    30 * (1.0 - listAnimation.value),
+                    0.0,
+                  ),
                   child: InkWell(
                     splashColor: Colors.transparent,
                     focusColor: Colors.transparent,
@@ -199,7 +204,8 @@ class _CategoryDetailPageState extends State<CategoryDetailPage>
                     },
                     child: Padding(
                       padding: EdgeInsets.only(
-                        top: AppBar().preferredSize.height +
+                        top:
+                            AppBar().preferredSize.height +
                             MediaQuery.of(context).padding.top,
                       ),
                       child: Column(
@@ -207,115 +213,143 @@ class _CategoryDetailPageState extends State<CategoryDetailPage>
                           Expanded(
                             child: NestedScrollView(
                               controller: scrollController,
-                              headerSliverBuilder: (BuildContext context,
-                                  bool innerBoxIsScrolled) {
-                                return <Widget>[
-                                  SliverList(
-                                    delegate: SliverChildBuilderDelegate(
-                                        (BuildContext context, int index) {
-                                      return Column(
-                                        children: <Widget>[
-                                          SearchBar(
-                                            onSearchTextChanged: (txt) {
-                                              categoryTransactionsBloc!.add(
-                                                  FilterCategoryTransactions(
-                                                      txt));
-                                            },
-                                          ),
-                                          getTimeDateUI(
-                                              categoryTransactionsBloc),
-                                        ],
-                                      );
-                                    }, childCount: 1),
-                                  ),
-                                  SliverPersistentHeader(
-                                    pinned: true,
-                                    floating: true,
-                                    delegate: ContestTabHeader(
-                                      getFilterBarUI(),
-                                    ),
-                                  ),
-                                ];
-                              },
-                              body: Container(
-                                color: PiggyAppTheme.buildLightTheme()
-                                    .backgroundColor,
-                                child: BlocBuilder<CategoryTransactionsBloc,
-                                    CategoryTransactionsState>(
-                                  bloc: categoryTransactionsBloc,
-                                  builder: (BuildContext context,
-                                      CategoryTransactionsState state) {
-                                    if (state is CategoryTransactionsLoaded) {
-                                      _refreshCompleter?.complete();
-                                      _refreshCompleter = Completer();
-                                    }
-
-                                    if (state is CategoryTransactionsEmpty) {
-                                      _refreshCompleter?.complete();
-                                      _refreshCompleter = Completer();
-                                    }
-
-                                    return RefreshIndicator(
-                                      onRefresh: () {
-                                        categoryTransactionsBloc!.add(
-                                          FetchCategoryTransactions(
-                                            input: GetTransactionsInput(
-                                                type: 'category',
-                                                categoryId: widget.category.id,
-                                                startDate: startDate,
-                                                endDate: endDate,
-                                                groupBy:
-                                                    TransactionsGroupBy.Date),
-                                          ),
-                                        );
-                                        return _refreshCompleter!.future;
-                                      },
-                                      child: SafeArea(
-                                        top: false,
-                                        bottom: false,
-                                        child: Column(
-                                          children: <Widget>[
-                                            Expanded(
-                                              child: Stack(
-                                                children: <Widget>[
-                                                  // Fade in a loading screen when results are being fetched
-                                                  LoadingWidget(
-                                                      visible: state
-                                                          is CategoryTransactionsLoading),
-
-                                                  // Fade in an Empty Result screen if the search contained
-                                                  // no items
-                                                  EmptyResultWidget(
-                                                      visible: state
-                                                          is CategoryTransactionsEmpty),
-
-                                                  // Fade in an error if something went wrong when fetching
-                                                  // the results
-                                                  ErrorDisplayWidget(
-                                                      visible: state
-                                                          is CategoryTransactionsError),
-
-                                                  // Fade in the Result if available
-                                                  TransactionList(
-                                                    items: state
-                                                            is CategoryTransactionsLoaded
-                                                        ? state
-                                                            .filterdCategoryTransactions
-                                                            .sections
-                                                        : [],
-                                                  ),
-                                                ],
+                              headerSliverBuilder:
+                                  (
+                                    BuildContext context,
+                                    bool innerBoxIsScrolled,
+                                  ) {
+                                    return <Widget>[
+                                      SliverList(
+                                        delegate: SliverChildBuilderDelegate((
+                                          BuildContext context,
+                                          int index,
+                                        ) {
+                                          return Column(
+                                            children: <Widget>[
+                                              SearchBar(
+                                                onSearchTextChanged: (txt) {
+                                                  categoryTransactionsBloc!.add(
+                                                    FilterCategoryTransactions(
+                                                      txt,
+                                                    ),
+                                                  );
+                                                },
                                               ),
-                                            ),
-                                          ],
+                                              getTimeDateUI(
+                                                categoryTransactionsBloc,
+                                              ),
+                                            ],
+                                          );
+                                        }, childCount: 1),
+                                      ),
+                                      SliverPersistentHeader(
+                                        pinned: true,
+                                        floating: true,
+                                        delegate: ContestTabHeader(
+                                          getFilterBarUI(),
                                         ),
                                       ),
-                                    );
+                                    ];
                                   },
-                                ),
+                              body: Container(
+                                color: PiggyAppTheme.buildLightTheme()
+                                    .colorScheme
+                                    .surface,
+                                child:
+                                    BlocBuilder<
+                                      CategoryTransactionsBloc,
+                                      CategoryTransactionsState
+                                    >(
+                                      bloc: categoryTransactionsBloc,
+                                      builder:
+                                          (
+                                            BuildContext context,
+                                            CategoryTransactionsState state,
+                                          ) {
+                                            if (state
+                                                is CategoryTransactionsLoaded) {
+                                              _refreshCompleter?.complete();
+                                              _refreshCompleter = Completer();
+                                            }
+
+                                            if (state
+                                                is CategoryTransactionsEmpty) {
+                                              _refreshCompleter?.complete();
+                                              _refreshCompleter = Completer();
+                                            }
+
+                                            return RefreshIndicator(
+                                              onRefresh: () {
+                                                categoryTransactionsBloc!.add(
+                                                  FetchCategoryTransactions(
+                                                    input: GetTransactionsInput(
+                                                      type: 'category',
+                                                      categoryId:
+                                                          widget.category.id,
+                                                      startDate: startDate,
+                                                      endDate: endDate,
+                                                      groupBy:
+                                                          TransactionsGroupBy
+                                                              .Date,
+                                                    ),
+                                                  ),
+                                                );
+                                                return _refreshCompleter!
+                                                    .future;
+                                              },
+                                              child: SafeArea(
+                                                top: false,
+                                                bottom: false,
+                                                child: Column(
+                                                  children: <Widget>[
+                                                    Expanded(
+                                                      child: Stack(
+                                                        children: <Widget>[
+                                                          // Fade in a loading screen when results are being fetched
+                                                          LoadingWidget(
+                                                            visible:
+                                                                state
+                                                                    is CategoryTransactionsLoading,
+                                                          ),
+
+                                                          // Fade in an Empty Result screen if the search contained
+                                                          // no items
+                                                          EmptyResultWidget(
+                                                            visible:
+                                                                state
+                                                                    is CategoryTransactionsEmpty,
+                                                          ),
+
+                                                          // Fade in an error if something went wrong when fetching
+                                                          // the results
+                                                          ErrorDisplayWidget(
+                                                            visible:
+                                                                state
+                                                                    is CategoryTransactionsError,
+                                                          ),
+
+                                                          // Fade in the Result if available
+                                                          TransactionList(
+                                                            items:
+                                                                state
+                                                                    is CategoryTransactionsLoaded
+                                                                ? state
+                                                                      .filterdCategoryTransactions
+                                                                      .sections
+                                                                : [],
+                                                          ),
+                                                        ],
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
+                                            );
+                                          },
+                                    ),
                               ),
                             ),
-                          )
+                          ),
                         ],
                       ),
                     ),
@@ -339,7 +373,10 @@ class _CategoryDetailPageState extends State<CategoryDetailPage>
               opacity: topBarAnimation,
               child: Transform(
                 transform: Matrix4.translationValues(
-                    0.0, 30 * (1.0 - topBarAnimation.value), 0.0),
+                  0.0,
+                  30 * (1.0 - topBarAnimation.value),
+                  0.0,
+                ),
                 child: Container(
                   decoration: BoxDecoration(
                     color: PiggyAppTheme.white.withOpacity(topBarOpacity),
@@ -348,23 +385,24 @@ class _CategoryDetailPageState extends State<CategoryDetailPage>
                     ),
                     boxShadow: <BoxShadow>[
                       BoxShadow(
-                          color: PiggyAppTheme.grey
-                              .withOpacity(0.4 * topBarOpacity),
-                          offset: const Offset(1.1, 1.1),
-                          blurRadius: 10.0),
+                        color: PiggyAppTheme.grey.withOpacity(
+                          0.4 * topBarOpacity,
+                        ),
+                        offset: const Offset(1.1, 1.1),
+                        blurRadius: 10.0,
+                      ),
                     ],
                   ),
                   child: Column(
                     children: <Widget>[
-                      SizedBox(
-                        height: MediaQuery.of(context).padding.top,
-                      ),
+                      SizedBox(height: MediaQuery.of(context).padding.top),
                       Padding(
                         padding: EdgeInsets.only(
-                            left: 16,
-                            right: 16,
-                            top: 16 - 8.0 * topBarOpacity,
-                            bottom: 12 - 8.0 * topBarOpacity),
+                          left: 16,
+                          right: 16,
+                          top: 16 - 8.0 * topBarOpacity,
+                          bottom: 12 - 8.0 * topBarOpacity,
+                        ),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: <Widget>[
@@ -386,10 +424,7 @@ class _CategoryDetailPageState extends State<CategoryDetailPage>
                               ),
                             ),
                             Padding(
-                              padding: const EdgeInsets.only(
-                                left: 8,
-                                right: 8,
-                              ),
+                              padding: const EdgeInsets.only(left: 8, right: 8),
                               child: PopupMenuButton<String>(
                                 padding: EdgeInsets.zero,
                                 onSelected: (String value) {
@@ -399,14 +434,17 @@ class _CategoryDetailPageState extends State<CategoryDetailPage>
                                         Navigator.push(
                                           context,
                                           MaterialPageRoute<
-                                              DismissDialogAction>(
+                                            DismissDialogAction
+                                          >(
                                             builder: (BuildContext context) =>
                                                 CategoryFormPage(
-                                              category: widget.category,
-                                              title: 'Edit Category',
-                                              categoriesBloc: BlocProvider.of<
-                                                  CategoriesBloc>(context),
-                                            ),
+                                                  category: widget.category,
+                                                  title: 'Edit Category',
+                                                  categoriesBloc:
+                                                      BlocProvider.of<
+                                                        CategoriesBloc
+                                                      >(context),
+                                                ),
                                             fullscreenDialog: true,
                                           ),
                                         );
@@ -416,26 +454,26 @@ class _CategoryDetailPageState extends State<CategoryDetailPage>
                                 },
                                 itemBuilder: (BuildContext context) =>
                                     <PopupMenuEntry<String>>[
-                                  const PopupMenuItem<String>(
-                                    value: UIData.category_edit,
-                                    child: ListTile(
-                                      leading: Icon(Icons.edit),
-                                      title: Text(UIData.edit),
-                                    ),
-                                  ),
-                                ],
+                                      const PopupMenuItem<String>(
+                                        value: UIData.category_edit,
+                                        child: ListTile(
+                                          leading: Icon(Icons.edit),
+                                          title: Text(UIData.edit),
+                                        ),
+                                      ),
+                                    ],
                               ),
                             ),
                           ],
                         ),
-                      )
+                      ),
                     ],
                   ),
                 ),
               ),
             );
           },
-        )
+        ),
       ],
     );
   }
@@ -455,17 +493,21 @@ class _CategoryDetailPageState extends State<CategoryDetailPage>
                     highlightColor: Colors.transparent,
                     hoverColor: Colors.transparent,
                     splashColor: Colors.grey.withOpacity(0.2),
-                    borderRadius: const BorderRadius.all(
-                      Radius.circular(4.0),
-                    ),
+                    borderRadius: const BorderRadius.all(Radius.circular(4.0)),
                     onTap: () {
                       FocusScope.of(context).requestFocus(FocusNode());
                       showDemoDialog(
-                          context: context, bloc: categoryTransactionsBloc);
+                        context: context,
+                        bloc: categoryTransactionsBloc,
+                      );
                     },
                     child: Padding(
                       padding: const EdgeInsets.only(
-                          left: 8, right: 8, top: 4, bottom: 4),
+                        left: 8,
+                        right: 8,
+                        top: 4,
+                        bottom: 4,
+                      ),
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -473,13 +515,12 @@ class _CategoryDetailPageState extends State<CategoryDetailPage>
                           Text(
                             'Choose date',
                             style: TextStyle(
-                                fontWeight: FontWeight.w100,
-                                fontSize: 16,
-                                color: Colors.grey.withOpacity(0.8)),
+                              fontWeight: FontWeight.w100,
+                              fontSize: 16,
+                              color: Colors.grey.withOpacity(0.8),
+                            ),
                           ),
-                          const SizedBox(
-                            height: 8,
-                          ),
+                          const SizedBox(height: 8),
                           Text(
                             '${DateFormat("dd, MMM").format(startDate)} - ${DateFormat("dd, MMM").format(endDate)}',
                             style: TextStyle(
@@ -513,15 +554,17 @@ class _CategoryDetailPageState extends State<CategoryDetailPage>
                     highlightColor: Colors.transparent,
                     hoverColor: Colors.transparent,
                     splashColor: Colors.grey.withOpacity(0.2),
-                    borderRadius: const BorderRadius.all(
-                      Radius.circular(4.0),
-                    ),
+                    borderRadius: const BorderRadius.all(Radius.circular(4.0)),
                     onTap: () {
                       FocusScope.of(context).requestFocus(FocusNode());
                     },
                     child: Padding(
                       padding: const EdgeInsets.only(
-                          left: 8, right: 8, top: 4, bottom: 4),
+                        left: 8,
+                        right: 8,
+                        top: 4,
+                        bottom: 4,
+                      ),
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -529,61 +572,69 @@ class _CategoryDetailPageState extends State<CategoryDetailPage>
                           Text(
                             'Period summary',
                             style: TextStyle(
-                                fontWeight: FontWeight.w100,
-                                fontSize: 16,
-                                color: Colors.grey.withOpacity(0.8)),
+                              fontWeight: FontWeight.w100,
+                              fontSize: 16,
+                              color: Colors.grey.withOpacity(0.8),
+                            ),
                           ),
-                          const SizedBox(
-                            height: 8,
-                          ),
-                          BlocBuilder<CategoryTransactionsBloc,
-                                  CategoryTransactionsState>(
-                              bloc: categoryTransactionsBloc,
-                              builder: (BuildContext context,
-                                  CategoryTransactionsState state) {
-                                if (state is CategoryTransactionsLoaded) {
+                          const SizedBox(height: 8),
+                          BlocBuilder<
+                            CategoryTransactionsBloc,
+                            CategoryTransactionsState
+                          >(
+                            bloc: categoryTransactionsBloc,
+                            builder:
+                                (
+                                  BuildContext context,
+                                  CategoryTransactionsState state,
+                                ) {
+                                  if (state is CategoryTransactionsLoaded) {
+                                    return Text(
+                                      '${state.filterdCategoryTransactions.totalIncome} | ${state.filterdCategoryTransactions.totalExpense}',
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.w100,
+                                        fontSize: 16,
+                                      ),
+                                    );
+                                  }
+                                  if (state is CategoryTransactionsLoading) {
+                                    return Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceEvenly,
+                                      children: [
+                                        SpinKitWave(
+                                          size: 16,
+                                          color: PiggyAppTheme.buildLightTheme()
+                                              .colorScheme
+                                              .secondary,
+                                          type: SpinKitWaveType.start,
+                                        ),
+                                        SpinKitWave(
+                                          size: 16,
+                                          color: PiggyAppTheme.buildLightTheme()
+                                              .colorScheme
+                                              .secondary,
+                                          type: SpinKitWaveType.center,
+                                        ),
+                                        SpinKitWave(
+                                          size: 16,
+                                          color: PiggyAppTheme.buildLightTheme()
+                                              .colorScheme
+                                              .secondary,
+                                          type: SpinKitWaveType.end,
+                                        ),
+                                      ],
+                                    );
+                                  }
                                   return Text(
-                                    '${state.filterdCategoryTransactions.totalIncome} | ${state.filterdCategoryTransactions.totalExpense}',
+                                    '---',
                                     style: TextStyle(
                                       fontWeight: FontWeight.w100,
                                       fontSize: 16,
                                     ),
                                   );
-                                }
-                                if (state is CategoryTransactionsLoading) {
-                                  return Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceEvenly,
-                                    children: [
-                                      SpinKitWave(
-                                          size: 16,
-                                          color: PiggyAppTheme.buildLightTheme()
-                                              .colorScheme
-                                              .secondary,
-                                          type: SpinKitWaveType.start),
-                                      SpinKitWave(
-                                          size: 16,
-                                          color: PiggyAppTheme.buildLightTheme()
-                                              .colorScheme
-                                              .secondary,
-                                          type: SpinKitWaveType.center),
-                                      SpinKitWave(
-                                          size: 16,
-                                          color: PiggyAppTheme.buildLightTheme()
-                                              .colorScheme
-                                              .secondary,
-                                          type: SpinKitWaveType.end),
-                                    ],
-                                  );
-                                }
-                                return Text(
-                                  '---',
-                                  style: TextStyle(
-                                    fontWeight: FontWeight.w100,
-                                    fontSize: 16,
-                                  ),
-                                );
-                              })
+                                },
+                          ),
                         ],
                       ),
                     ),
@@ -607,74 +658,83 @@ class _CategoryDetailPageState extends State<CategoryDetailPage>
           child: Container(
             height: 24,
             decoration: BoxDecoration(
-              color: PiggyAppTheme.buildLightTheme().backgroundColor,
+              color: PiggyAppTheme.buildLightTheme().colorScheme.surface,
               boxShadow: <BoxShadow>[
                 BoxShadow(
-                    color: Colors.grey.withOpacity(0.2),
-                    offset: const Offset(0, -2),
-                    blurRadius: 8.0),
+                  color: Colors.grey.withOpacity(0.2),
+                  offset: const Offset(0, -2),
+                  blurRadius: 8.0,
+                ),
               ],
             ),
           ),
         ),
         Container(
-          color: PiggyAppTheme.buildLightTheme().backgroundColor,
+          color: PiggyAppTheme.buildLightTheme().colorScheme.surface,
           child: Padding(
-            padding:
-                const EdgeInsets.only(left: 16, right: 16, top: 8, bottom: 4),
+            padding: const EdgeInsets.only(
+              left: 16,
+              right: 16,
+              top: 8,
+              bottom: 4,
+            ),
             child: Row(
               children: <Widget>[
                 Expanded(
-                  child: BlocBuilder<CategoryTransactionsBloc,
-                          CategoryTransactionsState>(
-                      bloc: categoryTransactionsBloc,
-                      builder: (context, state) {
-                        if (state is CategoryTransactionsLoaded) {
-                          return Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: Text(
-                              '${state.filterdCategoryTransactions.transactions.length} transactions found',
-                              style: TextStyle(
-                                fontWeight: FontWeight.w100,
-                                fontSize: 16,
+                  child:
+                      BlocBuilder<
+                        CategoryTransactionsBloc,
+                        CategoryTransactionsState
+                      >(
+                        bloc: categoryTransactionsBloc,
+                        builder: (context, state) {
+                          if (state is CategoryTransactionsLoaded) {
+                            return Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: Text(
+                                '${state.filterdCategoryTransactions.transactions.length} transactions found',
+                                style: TextStyle(
+                                  fontWeight: FontWeight.w100,
+                                  fontSize: 16,
+                                ),
                               ),
-                            ),
-                          );
-                        }
-                        if (state is CategoryTransactionsEmpty) {
-                          return Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: Text(
-                              '0 transactions found',
-                              style: TextStyle(
-                                fontWeight: FontWeight.w100,
-                                fontSize: 16,
+                            );
+                          }
+                          if (state is CategoryTransactionsEmpty) {
+                            return Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: Text(
+                                '0 transactions found',
+                                style: TextStyle(
+                                  fontWeight: FontWeight.w100,
+                                  fontSize: 16,
+                                ),
                               ),
-                            ),
-                          );
-                        }
+                            );
+                          }
 
-                        if (state is CategoryTransactionsLoading) {
+                          if (state is CategoryTransactionsLoading) {
+                            return Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: SpinKitThreeBounce(
+                                color: PiggyAppTheme.buildLightTheme()
+                                    .primaryColor,
+                                size: 16,
+                              ),
+                            );
+                          }
                           return Padding(
                             padding: const EdgeInsets.all(8.0),
-                            child: SpinKitThreeBounce(
-                              color:
-                                  PiggyAppTheme.buildLightTheme().primaryColor,
-                              size: 16,
+                            child: Text(
+                              '---',
+                              style: TextStyle(
+                                fontWeight: FontWeight.w100,
+                                fontSize: 16,
+                              ),
                             ),
                           );
-                        }
-                        return Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          child: Text(
-                            '---',
-                            style: TextStyle(
-                              fontWeight: FontWeight.w100,
-                              fontSize: 16,
-                            ),
-                          ),
-                        );
-                      }),
+                        },
+                      ),
                 ),
                 Material(
                   color: Colors.transparent,
@@ -683,9 +743,7 @@ class _CategoryDetailPageState extends State<CategoryDetailPage>
                     highlightColor: Colors.transparent,
                     hoverColor: Colors.transparent,
                     splashColor: Colors.grey.withOpacity(0.2),
-                    borderRadius: const BorderRadius.all(
-                      Radius.circular(4.0),
-                    ),
+                    borderRadius: const BorderRadius.all(Radius.circular(4.0)),
                     // onTap: () {
                     //   FocusScope.of(context).requestFocus(FocusNode());
                     //   Navigator.push<dynamic>(
@@ -708,9 +766,11 @@ class _CategoryDetailPageState extends State<CategoryDetailPage>
                           ),
                           Padding(
                             padding: const EdgeInsets.all(8.0),
-                            child: Icon(Icons.sort,
-                                color: PiggyAppTheme.buildLightTheme()
-                                    .primaryColor),
+                            child: Icon(
+                              Icons.sort,
+                              color:
+                                  PiggyAppTheme.buildLightTheme().primaryColor,
+                            ),
                           ),
                         ],
                       ),
@@ -721,20 +781,15 @@ class _CategoryDetailPageState extends State<CategoryDetailPage>
             ),
           ),
         ),
-        const Positioned(
-          top: 0,
-          left: 0,
-          right: 0,
-          child: Divider(
-            height: 1,
-          ),
-        )
+        const Positioned(top: 0, left: 0, right: 0, child: Divider(height: 1)),
       ],
     );
   }
 
-  void showDemoDialog(
-      {required BuildContext context, CategoryTransactionsBloc? bloc}) {
+  void showDemoDialog({
+    required BuildContext context,
+    CategoryTransactionsBloc? bloc,
+  }) {
     showDialog<dynamic>(
       context: context,
       builder: (BuildContext context) => CalendarPopupView(
@@ -750,13 +805,17 @@ class _CategoryDetailPageState extends State<CategoryDetailPage>
               endDate = endData;
             }
           });
-          bloc!.add(FetchCategoryTransactions(
+          bloc!.add(
+            FetchCategoryTransactions(
               input: GetTransactionsInput(
-                  type: 'category',
-                  categoryId: widget.category.id,
-                  startDate: startDate,
-                  endDate: endDate,
-                  groupBy: TransactionsGroupBy.Date)));
+                type: 'category',
+                categoryId: widget.category.id,
+                startDate: startDate,
+                endDate: endDate,
+                groupBy: TransactionsGroupBy.Date,
+              ),
+            ),
+          );
         },
         onCancelClick: () {},
       ),

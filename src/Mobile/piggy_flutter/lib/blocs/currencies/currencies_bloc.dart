@@ -1,6 +1,9 @@
 import 'dart:async';
+
 import 'package:bloc/bloc.dart';
+import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:piggy_flutter/repositories/repositories.dart';
+
 import './bloc.dart';
 
 class CurrenciesBloc extends Bloc<CurrenciesEvent, CurrenciesState> {
@@ -8,21 +11,18 @@ class CurrenciesBloc extends Bloc<CurrenciesEvent, CurrenciesState> {
   final AccountRepository accountRepository;
 
   CurrenciesBloc({required this.accountRepository})
-      : super(CurrenciesLoading());
+    : super(CurrenciesLoading()) {
+    on<CurrenciesEvent>((event, emit) async {
+      if (event is LoadCurrencies) {
+        emit(CurrenciesLoading());
 
-  @override
-  Stream<CurrenciesState> mapEventToState(
-    CurrenciesEvent event,
-  ) async* {
-    if (event is LoadCurrencies) {
-      yield CurrenciesLoading();
-
-      try {
-        var currencies = await accountRepository.getCurrencies();
-        yield CurrenciesLoaded(currencies: currencies);
-      } catch (e) {
-        yield CurrenciesError();
+        try {
+          var currencies = await accountRepository.getCurrencies();
+          emit(CurrenciesLoaded(currencies: currencies));
+        } catch (e) {
+          emit(CurrenciesError());
+        }
       }
-    }
+    }, transformer: sequential());
   }
 }

@@ -9,7 +9,7 @@ import 'package:piggy_flutter/repositories/piggy_api_client.dart';
 
 class TransactionRepository {
   TransactionRepository({required this.piggyApiClient})
-      : assert(piggyApiClient != null);
+    : assert(piggyApiClient != null);
 
   final PiggyApiClient piggyApiClient;
 
@@ -18,7 +18,8 @@ class TransactionRepository {
   }
 
   Future<ApiResponse<dynamic>> createOrUpdateTransaction(
-      TransactionEditDto input) async {
+    TransactionEditDto input,
+  ) async {
     return await piggyApiClient.createOrUpdateTransaction(input);
   }
 
@@ -27,13 +28,17 @@ class TransactionRepository {
   }
 
   Future<TransactionsResult> getTransactions(GetTransactionsInput input) async {
-    final List<Transaction> transactions =
-        await piggyApiClient.getTransactions(input);
+    final List<Transaction> transactions = await piggyApiClient.getTransactions(
+      input,
+    );
 
     return TransactionsResult(
-        sections: groupTransactions(
-            transactions: transactions, groupBy: input.groupBy),
-        transactions: transactions);
+      sections: groupTransactions(
+        transactions: transactions,
+        groupBy: input.groupBy,
+      ),
+      transactions: transactions,
+    );
   }
 
   Future<void> deleteTransaction(String id) async {
@@ -41,9 +46,13 @@ class TransactionRepository {
   }
 
   Future<void> createOrUpdateTransactionComment(
-      String transactionId, String content) async {
+    String transactionId,
+    String content,
+  ) async {
     await piggyApiClient.createOrUpdateTransactionComment(
-        transactionId, content);
+      transactionId,
+      content,
+    );
   }
 
   Future<List<TransactionComment>> getTransactionComments(String id) async {
@@ -52,9 +61,10 @@ class TransactionRepository {
 
   // Utils
 
-  List<TransactionGroupItem> groupTransactions(
-      {required List<Transaction> transactions,
-      TransactionsGroupBy? groupBy = TransactionsGroupBy.Date}) {
+  List<TransactionGroupItem> groupTransactions({
+    required List<Transaction> transactions,
+    TransactionsGroupBy? groupBy = TransactionsGroupBy.Date,
+  }) {
     List<TransactionGroupItem> sections = [];
     var formatter = DateFormat("EEE, MMM d, ''yy");
     String? key;
@@ -66,8 +76,9 @@ class TransactionRepository {
         key = transaction.categoryName;
       }
 
-      TransactionGroupItem? section =
-          sections.firstWhereOrNull((TransactionGroupItem o) => o.title == key);
+      TransactionGroupItem? section = sections.firstWhereOrNull(
+        (TransactionGroupItem o) => o.title == key,
+      );
 
       if (section == null) {
         section = TransactionGroupItem(title: key, groupby: groupBy);

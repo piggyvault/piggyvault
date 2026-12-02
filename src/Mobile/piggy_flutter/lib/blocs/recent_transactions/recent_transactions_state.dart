@@ -24,12 +24,12 @@ class RecentTransactionsLoaded extends RecentTransactionsState {
   final String latestTransactionDate;
   final GetTransactionsInput? filters;
 
-  RecentTransactionsLoaded(
-      {required this.allTransactions,
-      required this.filteredTransactions,
-      required this.latestTransactionDate,
-      required this.filters})
-      : super(filters);
+  RecentTransactionsLoaded({
+    required this.allTransactions,
+    required this.filteredTransactions,
+    required this.latestTransactionDate,
+    required this.filters,
+  }) : super(filters);
 
   @override
   List<Object?> get props => [allTransactions, filteredTransactions, filters];

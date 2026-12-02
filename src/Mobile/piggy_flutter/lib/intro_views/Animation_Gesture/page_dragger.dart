@@ -63,16 +63,18 @@ class _PageDraggerState extends State<PageDragger> {
       }
 
       // Adding to slideUpdateStream
-      widget.slideUpdateStream!
-          .add(SlideUpdate(slideDirection, slidePercent, UpdateType.dragging));
+      widget.slideUpdateStream!.add(
+        SlideUpdate(slideDirection, slidePercent, UpdateType.dragging),
+      );
     }
   }
 
   // This method executes when user ends dragging.
   onDragEnd(DragEndDetails details) {
     // Adding to slideUpdateStream
-    widget.slideUpdateStream!.add(SlideUpdate(
-        SlideDirection.none, slidePercent, UpdateType.doneDragging));
+    widget.slideUpdateStream!.add(
+      SlideUpdate(SlideDirection.none, slidePercent, UpdateType.doneDragging),
+    );
 
     //Making dragStart to null for the reallocation
     dragStart = null;

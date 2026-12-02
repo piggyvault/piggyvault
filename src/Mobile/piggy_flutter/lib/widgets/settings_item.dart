@@ -28,8 +28,8 @@ class SettingsIcon extends StatelessWidget {
     this.foregroundColor = CupertinoColors.white,
     this.backgroundColor = CupertinoColors.black,
     Key? key,
-  })  : assert(icon != null),
-        super(key: key);
+  }) : assert(icon != null),
+       super(key: key);
 
   final Color backgroundColor;
   final Color foregroundColor;
@@ -42,13 +42,7 @@ class SettingsIcon extends StatelessWidget {
         borderRadius: BorderRadius.circular(5),
         color: backgroundColor,
       ),
-      child: Center(
-        child: Icon(
-          icon,
-          color: foregroundColor,
-          size: 20,
-        ),
-      ),
+      child: Center(child: Icon(icon, color: foregroundColor, size: 20)),
     );
   }
 }
@@ -61,8 +55,8 @@ class SettingsItem extends StatefulWidget {
     this.subtitle,
     this.onPress,
     Key? key,
-  })  : assert(label != null),
-        super(key: key);
+  }) : assert(label != null),
+       super(key: key);
 
   final String label;
   final Widget? icon;
@@ -90,14 +84,11 @@ class SettingsItemState extends State<SettingsItem> {
               pressed = true;
             });
             await widget.onPress!();
-            Future.delayed(
-              Duration(milliseconds: 150),
-              () {
-                setState(() {
-                  pressed = false;
-                });
-              },
-            );
+            Future.delayed(Duration(milliseconds: 150), () {
+              setState(() {
+                pressed = false;
+              });
+            });
           }
         },
         child: SizedBox(
@@ -106,21 +97,12 @@ class SettingsItemState extends State<SettingsItem> {
             children: [
               if (widget.icon != null)
                 Padding(
-                  padding: const EdgeInsets.only(
-                    left: 15,
-                    bottom: 2,
-                  ),
-                  child: SizedBox(
-                    height: 29,
-                    width: 29,
-                    child: widget.icon,
-                  ),
+                  padding: const EdgeInsets.only(left: 15, bottom: 2),
+                  child: SizedBox(height: 29, width: 29, child: widget.icon),
                 ),
               Expanded(
                 child: Padding(
-                  padding: const EdgeInsets.only(
-                    left: 15,
-                  ),
+                  padding: const EdgeInsets.only(left: 15),
                   child: widget.subtitle != null
                       ? Column(
                           crossAxisAlignment: CrossAxisAlignment.start,

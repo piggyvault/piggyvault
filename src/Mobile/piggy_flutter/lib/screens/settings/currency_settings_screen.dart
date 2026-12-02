@@ -9,12 +9,12 @@ import 'package:piggy_flutter/theme/theme.dart';
 import 'package:piggy_flutter/widgets/widgets.dart';
 
 class CurrencySettingsScreen extends StatefulWidget {
-  const CurrencySettingsScreen(
-      {Key? key,
-      required this.selectedCurrencyCode,
-      required this.settingsBloc,
-      required this.animationController})
-      : super(key: key);
+  const CurrencySettingsScreen({
+    Key? key,
+    required this.selectedCurrencyCode,
+    required this.settingsBloc,
+    required this.animationController,
+  }) : super(key: key);
 
   final AnimationController? animationController;
   final String? selectedCurrencyCode;
@@ -38,7 +38,8 @@ class _CurrencySettingsScreenState extends State<CurrencySettingsScreen>
   @override
   void initState() {
     currenciesBloc = CurrenciesBloc(
-        accountRepository: RepositoryProvider.of<AccountRepository>(context));
+      accountRepository: RepositoryProvider.of<AccountRepository>(context),
+    );
     currenciesBloc!.add(LoadCurrencies());
 
     topBarAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
@@ -93,9 +94,7 @@ class _CurrencySettingsScreenState extends State<CurrencySettingsScreen>
           children: <Widget>[
             getMainListViewUI(),
             getAppBarUI(),
-            SizedBox(
-              height: MediaQuery.of(context).padding.bottom,
-            )
+            SizedBox(height: MediaQuery.of(context).padding.bottom),
           ],
         ),
       ),
@@ -115,29 +114,34 @@ class _CurrencySettingsScreenState extends State<CurrencySettingsScreen>
           if (state is CurrenciesLoaded) {
             // final steps = <SettingsItem>[];
             final steps = state.currencies
-                .map((currency) => SettingsItem(
+                .map(
+                  (currency) => SettingsItem(
                     label: currency.name!,
                     icon: SettingsIcon(
                       icon: Styles.checkIcon,
                       foregroundColor:
                           widget.selectedCurrencyCode == currency.code
-                              ? CupertinoColors.activeBlue
-                              : Styles.transparentColor,
+                          ? CupertinoColors.activeBlue
+                          : Styles.transparentColor,
                       backgroundColor: Styles.transparentColor,
                     ),
                     onPress: () {
                       widget.settingsBloc!.add(
-                          ChangeDefaultCurrency(currencyCode: currency.code!));
+                        ChangeDefaultCurrency(currencyCode: currency.code!),
+                      );
                       Navigator.pop(context);
-                    }))
+                    },
+                  ),
+                )
                 .toList();
 
             return SettingsGroup(
               items: steps,
               header: SettingsGroupHeader('Default Currency'),
               footer: SettingsGroupFooter(
-                  'This will be used for calculating sum in case there are multiple currencies'
-                  'calculations'),
+                'This will be used for calculating sum in case there are multiple currencies'
+                'calculations',
+              ),
             );
           } else {
             return const LinearProgressIndicator();
@@ -157,7 +161,8 @@ class _CurrencySettingsScreenState extends State<CurrencySettingsScreen>
           return ListView.builder(
             controller: scrollController,
             padding: EdgeInsets.only(
-              top: AppBar().preferredSize.height +
+              top:
+                  AppBar().preferredSize.height +
                   MediaQuery.of(context).padding.top +
                   24,
               bottom: 62 + MediaQuery.of(context).padding.bottom,
@@ -184,7 +189,10 @@ class _CurrencySettingsScreenState extends State<CurrencySettingsScreen>
               opacity: topBarAnimation,
               child: Transform(
                 transform: Matrix4.translationValues(
-                    0.0, 30 * (1.0 - topBarAnimation.value), 0.0),
+                  0.0,
+                  30 * (1.0 - topBarAnimation.value),
+                  0.0,
+                ),
                 child: Container(
                   decoration: BoxDecoration(
                     color: PiggyAppTheme.white.withOpacity(topBarOpacity),
@@ -193,23 +201,24 @@ class _CurrencySettingsScreenState extends State<CurrencySettingsScreen>
                     ),
                     boxShadow: <BoxShadow>[
                       BoxShadow(
-                          color: PiggyAppTheme.grey
-                              .withOpacity(0.4 * topBarOpacity),
-                          offset: const Offset(1.1, 1.1),
-                          blurRadius: 10.0),
+                        color: PiggyAppTheme.grey.withOpacity(
+                          0.4 * topBarOpacity,
+                        ),
+                        offset: const Offset(1.1, 1.1),
+                        blurRadius: 10.0,
+                      ),
                     ],
                   ),
                   child: Column(
                     children: <Widget>[
-                      SizedBox(
-                        height: MediaQuery.of(context).padding.top,
-                      ),
+                      SizedBox(height: MediaQuery.of(context).padding.top),
                       Padding(
                         padding: EdgeInsets.only(
-                            left: 16,
-                            right: 16,
-                            top: 16 - 8.0 * topBarOpacity,
-                            bottom: 12 - 8.0 * topBarOpacity),
+                          left: 16,
+                          right: 16,
+                          top: 16 - 8.0 * topBarOpacity,
+                          bottom: 12 - 8.0 * topBarOpacity,
+                        ),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: <Widget>[
@@ -230,10 +239,7 @@ class _CurrencySettingsScreenState extends State<CurrencySettingsScreen>
                               ),
                             ),
                             Padding(
-                              padding: const EdgeInsets.only(
-                                left: 8,
-                                right: 8,
-                              ),
+                              padding: const EdgeInsets.only(left: 8, right: 8),
                               child: Row(
                                 children: <Widget>[
                                   Padding(
@@ -266,10 +272,11 @@ class _CurrencySettingsScreenState extends State<CurrencySettingsScreen>
                                       },
                                       child: Padding(
                                         padding: const EdgeInsets.only(
-                                            left: 8,
-                                            right: 8,
-                                            top: 4,
-                                            bottom: 4),
+                                          left: 8,
+                                          right: 8,
+                                          top: 4,
+                                          bottom: 4,
+                                        ),
                                         child: Column(
                                           mainAxisAlignment:
                                               MainAxisAlignment.center,
@@ -293,20 +300,20 @@ class _CurrencySettingsScreenState extends State<CurrencySettingsScreen>
                                         ),
                                       ),
                                     ),
-                                  )
+                                  ),
                                 ],
                               ),
                             ),
                           ],
                         ),
-                      )
+                      ),
                     ],
                   ),
                 ),
               ),
             );
           },
-        )
+        ),
       ],
     );
   }

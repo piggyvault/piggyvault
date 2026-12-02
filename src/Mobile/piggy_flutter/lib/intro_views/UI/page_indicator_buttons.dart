@@ -13,11 +13,7 @@ class DefaultButton extends StatelessWidget {
   final Widget? child;
 
   //Constructor
-  DefaultButton({
-    this.onTap,
-    this.pageButtonViewModel,
-    this.child,
-  });
+  DefaultButton({this.onTap, this.pageButtonViewModel, this.child});
 
   @override
   Widget build(BuildContext context) {
@@ -38,10 +34,7 @@ class DefaultButton extends StatelessWidget {
       onPressed: onTap,
       child: Opacity(
         opacity: opacity!,
-        child: DefaultTextStyle.merge(
-          style: style,
-          child: child!,
-        ),
+        child: DefaultTextStyle.merge(style: style, child: child!),
       ),
     );
   }
@@ -58,11 +51,7 @@ class DoneButton extends StatelessWidget {
   final Widget? child;
 
   //Constructor
-  DoneButton({
-    this.onTap,
-    this.pageButtonViewModel,
-    this.child,
-  });
+  DoneButton({this.onTap, this.pageButtonViewModel, this.child});
 
   @override
   Widget build(BuildContext context) {
@@ -182,24 +171,25 @@ class PageIndicatorButtons extends StatelessWidget {
   }
 
   //Constructor
-  PageIndicatorButtons(
-      {required this.activePageIndex,
-      required this.totalPages,
-      this.onPressedDoneButton,
-      this.slideDirection,
-      this.slidePercent,
-      this.onPressedSkipButton,
-      this.onPressedNextButton,
-      this.onPressedBackButton,
-      this.showSkipButton,
-      this.skipText,
-      this.nextText,
-      this.doneText,
-      this.textStyle,
-      this.doneButtonPersist,
-      this.showNextButton = true,
-      this.showBackButton = true,
-      this.backText});
+  PageIndicatorButtons({
+    required this.activePageIndex,
+    required this.totalPages,
+    this.onPressedDoneButton,
+    this.slideDirection,
+    this.slidePercent,
+    this.onPressedSkipButton,
+    this.onPressedNextButton,
+    this.onPressedBackButton,
+    this.showSkipButton,
+    this.skipText,
+    this.nextText,
+    this.doneText,
+    this.textStyle,
+    this.doneButtonPersist,
+    this.showNextButton = true,
+    this.showBackButton = true,
+    this.backText,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -215,13 +205,13 @@ class PageIndicatorButtons extends StatelessWidget {
           mainAxisSize: MainAxisSize.max,
           children: <Widget>[
             Padding(
-                padding: const EdgeInsets.only(bottom: 10.0),
-                child: _getSkipORBackButton() //Row
-                ), //Padding
+              padding: const EdgeInsets.only(bottom: 10.0),
+              child: _getSkipORBackButton(), //Row
+            ), //Padding
             Padding(
-                padding: const EdgeInsets.only(bottom: 10.0),
-                child: _getDoneORNextButton() //Row
-                )
+              padding: const EdgeInsets.only(bottom: 10.0),
+              child: _getDoneORNextButton(), //Row
+            ),
           ],
         ),
       ),

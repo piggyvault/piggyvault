@@ -13,7 +13,7 @@ class AccountTypesLoading extends AccountTypesState {
 
 class AccountTypesLoaded extends AccountTypesState {
   const AccountTypesLoaded({required this.accountTypes})
-      : assert(accountTypes != null);
+    : assert(accountTypes != null);
 
   final List<AccountType> accountTypes;
 

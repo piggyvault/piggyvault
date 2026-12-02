@@ -6,7 +6,7 @@ import 'package:piggy_flutter/repositories/piggy_api_client.dart';
 
 class CategoryRepository {
   CategoryRepository({required this.piggyApiClient})
-      : assert(piggyApiClient != null);
+    : assert(piggyApiClient != null);
 
   final PiggyApiClient piggyApiClient;
 

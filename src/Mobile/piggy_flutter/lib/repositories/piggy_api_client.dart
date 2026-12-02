@@ -15,7 +15,8 @@ class PiggyApiClient {
   // ACCOUNT
   Future<AccountFormModel?> getAccountForEdit(String? id) async {
     final ApiResponse<dynamic> result = await getAsync<dynamic>(
-        '$baseUrl/api/services/app/account/getAccountForEdit?id=$id');
+      '$baseUrl/api/services/app/account/getAccountForEdit?id=$id',
+    );
 
     if (result.success!) {
       return AccountFormModel.fromJson(result.result);
@@ -27,8 +28,9 @@ class PiggyApiClient {
   // CATEGORY
   Future<bool> createOrUpdateCategory(Category input) async {
     final response = await postAsync<dynamic>(
-        '$baseUrl/api/services/app/Category/CreateOrUpdateCategory',
-        {'id': input.id, 'name': input.name, 'icon': input.icon});
+      '$baseUrl/api/services/app/Category/CreateOrUpdateCategory',
+      {'id': input.id, 'name': input.name, 'icon': input.icon},
+    );
     if (!response.success!) {
       throw Exception(response.error);
     }
@@ -38,8 +40,9 @@ class PiggyApiClient {
 
   Future<IsTenantAvailableResult> isTenantAvailable(String tenancyName) async {
     final tenantUrl = '$baseUrl/api/services/app/Account/IsTenantAvailable';
-    final response =
-        await this.postAsync<dynamic>(tenantUrl, {"tenancyName": tenancyName});
+    final response = await this.postAsync<dynamic>(tenantUrl, {
+      "tenancyName": tenancyName,
+    });
 
     if (!response.success!) {
       throw Exception('invalid credentials');
@@ -48,14 +51,15 @@ class PiggyApiClient {
     return IsTenantAvailableResult.fromJson(response.result);
   }
 
-  Future<AuthenticateResult> authenticate(
-      {required String usernameOrEmailAddress,
-      required String password}) async {
+  Future<AuthenticateResult> authenticate({
+    required String usernameOrEmailAddress,
+    required String password,
+  }) async {
     final loginUrl = '$baseUrl/api/TokenAuth/Authenticate';
     final loginResult = await this.postAsync<dynamic>(loginUrl, {
       "usernameOrEmailAddress": usernameOrEmailAddress,
       "password": password,
-      "rememberClient": true
+      "rememberClient": true,
     });
 
     if (!loginResult.success!) {
@@ -71,8 +75,9 @@ class PiggyApiClient {
 
     if (response.success! && response.result['user'] != null) {
       return LoginInformationResult(
-          user: User.fromJson(response.result['user']),
-          tenant: Tenant.fromJson(response.result['tenant']));
+        user: User.fromJson(response.result['user']),
+        tenant: Tenant.fromJson(response.result['tenant']),
+      );
     }
 
     return null;
@@ -80,7 +85,8 @@ class PiggyApiClient {
 
   Future<TransactionSummary> getTransactionSummary(String duration) async {
     var result = await getAsync<dynamic>(
-        '$baseUrl/api/services/app/Transaction/GetSummary?duration=$duration');
+      '$baseUrl/api/services/app/Transaction/GetSummary?duration=$duration',
+    );
 
     return TransactionSummary.fromJson(result.result);
   }
@@ -89,7 +95,8 @@ class PiggyApiClient {
     List<Account> userAccountItems = [];
     List<Account> familyAccountItems = [];
     var result = await getAsync<dynamic>(
-        '$baseUrl/api/services/app/account/GetTenantAccounts');
+      '$baseUrl/api/services/app/account/GetTenantAccounts',
+    );
 
     if (result.success!) {
       result.result['userAccounts']['items'].forEach((account) {
@@ -101,49 +108,58 @@ class PiggyApiClient {
     }
 
     return TenantAccountsResult(
-        familyAccounts: familyAccountItems, userAccounts: userAccountItems);
+      familyAccounts: familyAccountItems,
+      userAccounts: userAccountItems,
+    );
   }
 
   Future<List<Category>> getTenantCategories() async {
     List<Category> tenantCategories = [];
 
     var result = await getAsync(
-        '$baseUrl/api/services/app/Category/GetTenantCategories');
+      '$baseUrl/api/services/app/Category/GetTenantCategories',
+    );
 
     if (result.success!) {
       result.result['items'].forEach(
-          (category) => tenantCategories.add(Category.fromJson(category)));
+        (category) => tenantCategories.add(Category.fromJson(category)),
+      );
     }
     return tenantCategories;
   }
 
   Future<ApiResponse<dynamic>> createOrUpdateTransaction(
-      TransactionEditDto input) async {
+    TransactionEditDto input,
+  ) async {
     final result = await postAsync(
-        '$baseUrl/api/services/app/transaction/CreateOrUpdateTransaction', {
-      "id": input.id,
-      "description": input.description,
-      "amount": input.amount,
-      "categoryId": input.categoryId,
-      "accountId": input.accountId,
-      "transactionTime": input.transactionTime
-    });
+      '$baseUrl/api/services/app/transaction/CreateOrUpdateTransaction',
+      {
+        "id": input.id,
+        "description": input.description,
+        "amount": input.amount,
+        "categoryId": input.categoryId,
+        "accountId": input.accountId,
+        "transactionTime": input.transactionTime,
+      },
+    );
 
     return result;
   }
 
   Future<ApiResponse<dynamic>> transfer(TransferInput input) async {
-    final result =
-        await postAsync('$baseUrl/api/services/app/transaction/transfer', {
-      "id": input.id,
-      "description": input.description,
-      "amount": input.amount,
-      "toAmount": input.toAmount,
-      "categoryId": input.categoryId,
-      "accountId": input.accountId,
-      "toAccountId": input.toAccountId,
-      "transactionTime": input.transactionTime
-    });
+    final result = await postAsync(
+      '$baseUrl/api/services/app/transaction/transfer',
+      {
+        "id": input.id,
+        "description": input.description,
+        "amount": input.amount,
+        "toAmount": input.toAmount,
+        "categoryId": input.categoryId,
+        "accountId": input.accountId,
+        "toAccountId": input.toAccountId,
+        "transactionTime": input.transactionTime,
+      },
+    );
 
     return result;
   }
@@ -172,7 +188,8 @@ class PiggyApiClient {
       params += '&endDate=${input.endDate}';
 
     final ApiResponse<dynamic> result = await getAsync<dynamic>(
-        '$baseUrl/api/services/app/transaction/GetTransactions?$params');
+      '$baseUrl/api/services/app/transaction/GetTransactions?$params',
+    );
 
     if (result.success!) {
       result.result['items'].forEach((dynamic transaction) {
@@ -184,30 +201,35 @@ class PiggyApiClient {
 
   Future<Account> getAccountDetails(String accountId) async {
     var result = await getAsync<dynamic>(
-        '$baseUrl/api/services/app/account/GetAccountDetails?id=$accountId');
+      '$baseUrl/api/services/app/account/GetAccountDetails?id=$accountId',
+    );
 
     return Account.fromJson(result.result);
   }
 
   Future<ApiResponse<dynamic>> createOrUpdateAccount(
-      AccountFormModel input) async {
+    AccountFormModel input,
+  ) async {
     final result = await postAsync(
-        '$baseUrl/api/services/app/account/CreateOrUpdateAccount', {
-      "account": {
-        "id": input.id,
-        "name": input.name,
-        "currencyId": input.currencyId,
-        "accountTypeId": input.accountTypeId,
-        "isArchived": input.isArchived
-      }
-    });
+      '$baseUrl/api/services/app/account/CreateOrUpdateAccount',
+      {
+        "account": {
+          "id": input.id,
+          "name": input.name,
+          "currencyId": input.currencyId,
+          "accountTypeId": input.accountTypeId,
+          "isArchived": input.isArchived,
+        },
+      },
+    );
 
     return result;
   }
 
   Future<List<Currency>> getCurrencies() async {
-    var result =
-        await getAsync('$baseUrl/api/services/app/currency/GetCurrencies');
+    var result = await getAsync(
+      '$baseUrl/api/services/app/currency/GetCurrencies',
+    );
 
     return result.result['items']
         .map<Currency>((currency) => Currency.fromJson(currency))
@@ -216,7 +238,8 @@ class PiggyApiClient {
 
   Future<List<AccountType>> getAccountTypes() async {
     var result = await getAsync<dynamic>(
-        '$baseUrl/api/services/app/account/GetAccountTypes');
+      '$baseUrl/api/services/app/account/GetAccountTypes',
+    );
 
     return result.result['items']
         .map<AccountType>((item) => AccountType.fromJson(item))
@@ -225,27 +248,32 @@ class PiggyApiClient {
 
   // Reports
   Future<List<CategoryWiseRecentMonthsReportItem>>
-      getCategoryWiseTransactionSummaryHistory() async {
+  getCategoryWiseTransactionSummaryHistory() async {
     List<CategoryWiseRecentMonthsReportItem> data = [];
     var result = await getAsync(
-        '$baseUrl/api/services/app/Report/GetCategoryWiseTransactionSummaryHistory?numberOfIteration=3&periodOfIteration=month&typeOfTransaction=expense');
+      '$baseUrl/api/services/app/Report/GetCategoryWiseTransactionSummaryHistory?numberOfIteration=3&periodOfIteration=month&typeOfTransaction=expense',
+    );
 
     if (result.success!) {
-      result.result['items'].forEach((item) =>
-          data.add(CategoryWiseRecentMonthsReportItem.fromJson(item)));
+      result.result['items'].forEach(
+        (item) => data.add(CategoryWiseRecentMonthsReportItem.fromJson(item)),
+      );
     }
     return data;
   }
 
   Future<List<CategoryReportListDto>> getCategoryReport(
-      GetCategoryReportInput input) async {
+    GetCategoryReportInput input,
+  ) async {
     final List<CategoryReportListDto> data = [];
     final ApiResponse result = await getAsync<dynamic>(
-        '$baseUrl/api/services/app/Report/GetCategoryReport?startDate=${input.startDate}&endDate=${input.endDate}');
+      '$baseUrl/api/services/app/Report/GetCategoryReport?startDate=${input.startDate}&endDate=${input.endDate}',
+    );
 
     if (result.success!) {
-      result.result['items']
-          .forEach((item) => data.add(CategoryReportListDto.fromJson(item)));
+      result.result['items'].forEach(
+        (item) => data.add(CategoryReportListDto.fromJson(item)),
+      );
     }
     return data;
   }
@@ -253,23 +281,25 @@ class PiggyApiClient {
   // Transaction
   Future<void> deleteTransaction(String id) async {
     await deleteAsync<dynamic>(
-        '$baseUrl/api/services/app/transaction/DeleteTransaction?id=$id');
+      '$baseUrl/api/services/app/transaction/DeleteTransaction?id=$id',
+    );
   }
 
   Future<void> createOrUpdateTransactionComment(
-      String transactionId, String content) async {
+    String transactionId,
+    String content,
+  ) async {
     await postAsync<dynamic>(
-        '$baseUrl/api/services/app/transaction/CreateOrUpdateTransactionComment',
-        {
-          "transactionId": transactionId,
-          "content": content,
-        });
+      '$baseUrl/api/services/app/transaction/CreateOrUpdateTransactionComment',
+      {"transactionId": transactionId, "content": content},
+    );
   }
 
   Future<List<TransactionComment>> getTransactionComments(String id) async {
     List<TransactionComment> comments = [];
     var result = await getAsync<dynamic>(
-        '$baseUrl/api/services/app/transaction/GetTransactionComments?id=$id');
+      '$baseUrl/api/services/app/transaction/GetTransactionComments?id=$id',
+    );
     if (result.success!) {
       result.result['items'].forEach((comment) {
         comments.add(TransactionComment.fromJson(comment));
@@ -281,19 +311,21 @@ class PiggyApiClient {
 
   // USER
   Future<UserSettings> getUserSettings() async {
-    var result =
-        await getAsync<dynamic>('$baseUrl/api/services/app/User/GetSettings');
+    var result = await getAsync<dynamic>(
+      '$baseUrl/api/services/app/User/GetSettings',
+    );
 
     return UserSettings.fromJson(result.result);
   }
 
   Future<void> changeDefaultCurrency(String currencyCode) async {
     await postAsync<dynamic>(
-        '$baseUrl/api/services/app/User/ChangeDefaultCurrency',
-        {"currencyCode": currencyCode});
+      '$baseUrl/api/services/app/User/ChangeDefaultCurrency',
+      {"currencyCode": currencyCode},
+    );
   }
 
-// utils
+  // utils
 
   Future<ApiResponse<T?>> getAsync<T>(String resourcePath) async {
     final prefs = await SharedPreferences.getInstance();
@@ -301,17 +333,22 @@ class PiggyApiClient {
     var tenantId = prefs.getInt(UIData.tenantId);
     var url = Uri.parse(resourcePath);
 
-    var response = await this.httpClient.get(url, headers: {
-      'Content-type': 'application/json',
-      'Accept': 'application/json',
-      'Authorization': 'Bearer $token',
-      'Piggy-TenantId': tenantId.toString()
-    });
+    var response = await this.httpClient.get(
+      url,
+      headers: {
+        'Content-type': 'application/json',
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+        'Piggy-TenantId': tenantId.toString(),
+      },
+    );
     return processResponse<T>(response);
   }
 
   Future<ApiResponse<T?>> postAsync<T>(
-      String resourcePath, dynamic data) async {
+    String resourcePath,
+    dynamic data,
+  ) async {
     final prefs = await SharedPreferences.getInstance();
     var token = prefs.getString(UIData.authToken);
     var tenantId = prefs.getInt(UIData.tenantId);
@@ -323,14 +360,14 @@ class PiggyApiClient {
       headers = {
         'Content-type': 'application/json',
         'Accept': 'application/json',
-        'Piggy-TenantId': tenantId.toString()
+        'Piggy-TenantId': tenantId.toString(),
       };
     } else {
       headers = {
         'Content-type': 'application/json',
         'Accept': 'application/json',
         'Authorization': 'Bearer $token',
-        'Piggy-TenantId': tenantId.toString()
+        'Piggy-TenantId': tenantId.toString(),
       };
     }
 
@@ -352,14 +389,14 @@ class PiggyApiClient {
       headers = {
         'Content-type': 'application/json',
         'Accept': 'application/json',
-        'Piggy-TenantId': tenantId.toString()
+        'Piggy-TenantId': tenantId.toString(),
       };
     } else {
       headers = {
         'Content-type': 'application/json',
         'Accept': 'application/json',
         'Authorization': 'Bearer $token',
-        'Piggy-TenantId': tenantId.toString()
+        'Piggy-TenantId': tenantId.toString(),
       };
     }
 
@@ -390,10 +427,11 @@ class PiggyApiClient {
       return output;
     } catch (e) {
       return ApiResponse<T?>(
-          result: null,
-          success: false,
-          unAuthorizedRequest: false,
-          error: 'Something went wrong. Please try again');
+        result: null,
+        success: false,
+        unAuthorizedRequest: false,
+        error: 'Something went wrong. Please try again',
+      );
     }
   }
 }

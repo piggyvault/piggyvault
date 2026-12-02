@@ -8,10 +8,8 @@ typedef SearchBarCallback = FutureOr<void> Function(String searchText);
 class SearchBar extends StatelessWidget {
   final SearchBarCallback onSearchTextChanged;
 
-  const SearchBar({
-    Key? key,
-    required this.onSearchTextChanged,
-  }) : super(key: key);
+  const SearchBar({Key? key, required this.onSearchTextChanged})
+    : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -24,15 +22,14 @@ class SearchBar extends StatelessWidget {
               padding: const EdgeInsets.only(top: 8, bottom: 8),
               child: Container(
                 decoration: BoxDecoration(
-                  color: PiggyAppTheme.buildLightTheme().backgroundColor,
-                  borderRadius: const BorderRadius.all(
-                    Radius.circular(38.0),
-                  ),
+                  color: PiggyAppTheme.buildLightTheme().colorScheme.surface,
+                  borderRadius: const BorderRadius.all(Radius.circular(38.0)),
                   boxShadow: <BoxShadow>[
                     BoxShadow(
-                        color: Colors.grey.withOpacity(0.2),
-                        offset: const Offset(0, 2),
-                        blurRadius: 8.0),
+                      color: Colors.grey.withOpacity(0.2),
+                      offset: const Offset(0, 2),
+                      blurRadius: 8.0,
+                    ),
                   ],
                 ),
                 child: Padding(
@@ -41,9 +38,7 @@ class SearchBar extends StatelessWidget {
                     onChanged: (String txt) async {
                       await this.onSearchTextChanged(txt);
                     },
-                    style: const TextStyle(
-                      fontSize: 18,
-                    ),
+                    style: const TextStyle(fontSize: 18),
                     cursorColor: PiggyAppTheme.buildLightTheme().primaryColor,
                     decoration: InputDecoration(
                       border: InputBorder.none,

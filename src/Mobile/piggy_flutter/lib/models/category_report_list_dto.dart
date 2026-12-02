@@ -9,12 +9,12 @@ class CategoryReportListDto {
   });
 
   CategoryReportListDto.fromJson(Map<String, dynamic> json)
-      : accountName = json['accountName'],
-        amount = json['amount'],
-        amountInDefaultCurrency = json['amountInDefaultCurrency'],
-        categoryIcon = json['categoryIcon'],
-        categoryName = json['categoryName'],
-        currencyCode = json['currencyCode'];
+    : accountName = json['accountName'],
+      amount = json['amount'],
+      amountInDefaultCurrency = json['amountInDefaultCurrency'],
+      categoryIcon = json['categoryIcon'],
+      categoryName = json['categoryName'],
+      currencyCode = json['currencyCode'];
 
   final String? accountName, categoryIcon, categoryName, currencyCode;
   final double? amount, amountInDefaultCurrency;

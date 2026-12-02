@@ -8,7 +8,7 @@ abstract class CategorywiseAccountsReportEvent extends Equatable {
 
 class CategorywiseAccountsReportLoad extends CategorywiseAccountsReportEvent {
   const CategorywiseAccountsReportLoad({required this.input})
-      : assert(input != null);
+    : assert(input != null);
 
   final GetCategoryReportInput input;
 

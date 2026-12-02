@@ -1,17 +1,18 @@
 import 'dart:async';
+
 import 'package:intl/intl.dart';
 import 'package:flutter/material.dart';
 import 'package:piggy_flutter/widgets/input_dropdown.dart';
 
 class DateTimePicker extends StatelessWidget {
-  const DateTimePicker(
-      {Key? key,
-      this.labelText,
-      this.selectedDate,
-      this.selectedTime,
-      this.selectDate,
-      this.selectTime})
-      : super(key: key);
+  const DateTimePicker({
+    Key? key,
+    this.labelText,
+    this.selectedDate,
+    this.selectedTime,
+    this.selectDate,
+    this.selectTime,
+  }) : super(key: key);
 
   final String? labelText;
   final DateTime? selectedDate;
@@ -21,22 +22,25 @@ class DateTimePicker extends StatelessWidget {
 
   Future<Null> _selectDate(BuildContext context) async {
     final DateTime? picked = await showDatePicker(
-        context: context,
-        initialDate: selectedDate!,
-        firstDate: DateTime(2015, 8),
-        lastDate: DateTime(2101));
+      context: context,
+      initialDate: selectedDate!,
+      firstDate: DateTime(2015, 8),
+      lastDate: DateTime(2101),
+    );
     if (picked != null && picked != selectedDate) selectDate!(picked);
   }
 
   Future<Null> _selectTime(BuildContext context) async {
-    final TimeOfDay? picked =
-        await showTimePicker(context: context, initialTime: selectedTime!);
+    final TimeOfDay? picked = await showTimePicker(
+      context: context,
+      initialTime: selectedTime!,
+    );
     if (picked != null && picked != selectedTime) selectTime!(picked);
   }
 
   @override
   Widget build(BuildContext context) {
-    final TextStyle? valueStyle = Theme.of(context).textTheme.headline6;
+    final TextStyle? valueStyle = Theme.of(context).textTheme.titleLarge;
     return Theme(
       child: Builder(
         builder: (context) => Row(

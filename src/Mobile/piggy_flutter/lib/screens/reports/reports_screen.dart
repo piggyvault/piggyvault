@@ -15,7 +15,7 @@ import 'categorywise_recent_months_report_screen.dart';
 
 class ReportsScreen extends StatefulWidget {
   const ReportsScreen({Key? key, required this.animationController})
-      : super(key: key);
+    : super(key: key);
   final AnimationController? animationController;
 
   @override
@@ -73,7 +73,8 @@ class _ReportsScreenState extends State<ReportsScreen>
     });
 
     settingsBloc = SettingsBloc(
-        userRepository: RepositoryProvider.of<UserRepository>(context));
+      userRepository: RepositoryProvider.of<UserRepository>(context),
+    );
 
     addAllListData();
 
@@ -90,9 +91,7 @@ class _ReportsScreenState extends State<ReportsScreen>
           children: <Widget>[
             getMainListViewUI(),
             getAppBarUI(),
-            SizedBox(
-              height: MediaQuery.of(context).padding.bottom,
-            )
+            SizedBox(height: MediaQuery.of(context).padding.bottom),
           ],
         ),
       ),
@@ -112,18 +111,20 @@ class _ReportsScreenState extends State<ReportsScreen>
       TitleView(
         titleTxt: 'Categorywise Accounts',
         subTxt: 'Expenses',
-        animation: Tween<double>(begin: 0.0, end: 1.0).animate(CurvedAnimation(
+        animation: Tween<double>(begin: 0.0, end: 1.0).animate(
+          CurvedAnimation(
             parent: widget.animationController!,
-            curve:
-                Interval((1 / count) * 0, 1.0, curve: Curves.fastOutSlowIn))),
+            curve: Interval((1 / count) * 0, 1.0, curve: Curves.fastOutSlowIn),
+          ),
+        ),
         animationController: widget.animationController,
         onPress: () {
           Navigator.of(context).push<void>(
             MaterialPageRoute(
               builder: (BuildContext context) =>
                   CategorywiseAccountsReportScreen(
-                animationController: widget.animationController,
-              ),
+                    animationController: widget.animationController,
+                  ),
             ),
           );
         },
@@ -133,17 +134,19 @@ class _ReportsScreenState extends State<ReportsScreen>
       TitleView(
         titleTxt: 'Monthly Categorywise',
         subTxt: 'Last 3 Months',
-        animation: Tween<double>(begin: 0.0, end: 1.0).animate(CurvedAnimation(
+        animation: Tween<double>(begin: 0.0, end: 1.0).animate(
+          CurvedAnimation(
             parent: widget.animationController!,
-            curve:
-                Interval((1 / count) * 0, 1.0, curve: Curves.fastOutSlowIn))),
+            curve: Interval((1 / count) * 0, 1.0, curve: Curves.fastOutSlowIn),
+          ),
+        ),
         animationController: widget.animationController,
         onPress: () => Navigator.of(context).push(
           MaterialPageRoute(
             builder: (BuildContext context) =>
                 CategoryWiseRecentMonthsReportScreen(
-              animationController: widget.animationController,
-            ),
+                  animationController: widget.animationController,
+                ),
           ),
         ),
       ),
@@ -165,7 +168,8 @@ class _ReportsScreenState extends State<ReportsScreen>
           return ListView.builder(
             controller: scrollController,
             padding: EdgeInsets.only(
-              top: AppBar().preferredSize.height +
+              top:
+                  AppBar().preferredSize.height +
                   MediaQuery.of(context).padding.top +
                   24,
               bottom: 62 + MediaQuery.of(context).padding.bottom,
@@ -192,7 +196,10 @@ class _ReportsScreenState extends State<ReportsScreen>
               opacity: topBarAnimation,
               child: Transform(
                 transform: Matrix4.translationValues(
-                    0.0, 30 * (1.0 - topBarAnimation.value), 0.0),
+                  0.0,
+                  30 * (1.0 - topBarAnimation.value),
+                  0.0,
+                ),
                 child: Container(
                   decoration: BoxDecoration(
                     color: PiggyAppTheme.white.withOpacity(topBarOpacity),
@@ -201,23 +208,24 @@ class _ReportsScreenState extends State<ReportsScreen>
                     ),
                     boxShadow: <BoxShadow>[
                       BoxShadow(
-                          color: PiggyAppTheme.grey
-                              .withOpacity(0.4 * topBarOpacity),
-                          offset: const Offset(1.1, 1.1),
-                          blurRadius: 10.0),
+                        color: PiggyAppTheme.grey.withOpacity(
+                          0.4 * topBarOpacity,
+                        ),
+                        offset: const Offset(1.1, 1.1),
+                        blurRadius: 10.0,
+                      ),
                     ],
                   ),
                   child: Column(
                     children: <Widget>[
-                      SizedBox(
-                        height: MediaQuery.of(context).padding.top,
-                      ),
+                      SizedBox(height: MediaQuery.of(context).padding.top),
                       Padding(
                         padding: EdgeInsets.only(
-                            left: 16,
-                            right: 16,
-                            top: 16 - 8.0 * topBarOpacity,
-                            bottom: 12 - 8.0 * topBarOpacity),
+                          left: 16,
+                          right: 16,
+                          top: 16 - 8.0 * topBarOpacity,
+                          bottom: 12 - 8.0 * topBarOpacity,
+                        ),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: <Widget>[
@@ -238,10 +246,7 @@ class _ReportsScreenState extends State<ReportsScreen>
                               ),
                             ),
                             Padding(
-                              padding: const EdgeInsets.only(
-                                left: 8,
-                                right: 8,
-                              ),
+                              padding: const EdgeInsets.only(left: 8, right: 8),
                               child: Row(
                                 children: <Widget>[
                                   Padding(
@@ -274,10 +279,11 @@ class _ReportsScreenState extends State<ReportsScreen>
                                       },
                                       child: Padding(
                                         padding: const EdgeInsets.only(
-                                            left: 8,
-                                            right: 8,
-                                            top: 4,
-                                            bottom: 4),
+                                          left: 8,
+                                          right: 8,
+                                          top: 4,
+                                          bottom: 4,
+                                        ),
                                         child: Column(
                                           mainAxisAlignment:
                                               MainAxisAlignment.center,
@@ -301,20 +307,20 @@ class _ReportsScreenState extends State<ReportsScreen>
                                         ),
                                       ),
                                     ),
-                                  )
+                                  ),
                                 ],
                               ),
                             ),
                           ],
                         ),
-                      )
+                      ),
                     ],
                   ),
                 ),
               ),
             );
           },
-        )
+        ),
       ],
     );
   }

@@ -19,11 +19,9 @@ class MessagePlaceholder extends StatelessWidget {
           Icon(
             this.icon,
             size: 100.0,
-//              color: iconColor,
+            //              color: iconColor,
           ),
-          SizedBox(
-            height: 20.0,
-          ),
+          SizedBox(height: 20.0),
           Column(
             // crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisAlignment: MainAxisAlignment.center,
@@ -31,22 +29,22 @@ class MessagePlaceholder extends StatelessWidget {
               Text(
                 title,
                 style: TextStyle(
-                  fontSize: 20.0, fontWeight: FontWeight.w700,
-//                  color: textColor
+                  fontSize: 20.0,
+                  fontWeight: FontWeight.w700,
+                  //                  color: textColor
                 ),
               ),
-              SizedBox(
-                height: 5.0,
-              ),
+              SizedBox(height: 5.0),
               Text(
                 message,
                 style: TextStyle(
-                  fontSize: 15.0, fontWeight: FontWeight.normal,
-//                  color: textColor
+                  fontSize: 15.0,
+                  fontWeight: FontWeight.normal,
+                  //                  color: textColor
                 ),
               ),
             ],
-          )
+          ),
         ],
       ),
     );

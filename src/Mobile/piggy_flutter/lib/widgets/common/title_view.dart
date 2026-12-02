@@ -12,14 +12,14 @@ class TitleView extends StatelessWidget {
   final Animation? animation;
   final TitleViewCallback? onPress;
 
-  const TitleView(
-      {Key? key,
-      this.titleTxt: "",
-      this.subTxt: "",
-      this.animationController,
-      this.animation,
-      this.onPress})
-      : super(key: key);
+  const TitleView({
+    Key? key,
+    this.titleTxt = "",
+    this.subTxt = "",
+    this.animationController,
+    this.animation,
+    this.onPress,
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +30,10 @@ class TitleView extends StatelessWidget {
           opacity: animation as Animation<double>,
           child: Transform(
             transform: Matrix4.translationValues(
-                0.0, 30 * (1.0 - animation!.value), 0.0),
+              0.0,
+              30 * (1.0 - animation!.value),
+              0.0,
+            ),
             child: Container(
               child: Padding(
                 padding: const EdgeInsets.only(left: 24, right: 24),
@@ -84,7 +87,7 @@ class TitleView extends StatelessWidget {
                           ],
                         ),
                       ),
-                    )
+                    ),
                   ],
                 ),
               ),

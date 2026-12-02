@@ -6,6 +6,7 @@ import 'package:piggy_flutter/repositories/repositories.dart';
 import 'package:piggy_flutter/screens/category/category_detail.dart';
 import 'package:piggy_flutter/screens/category/category_form.dart';
 import 'package:piggy_flutter/theme/piggy_app_theme.dart';
+import 'package:piggy_flutter/utils/adaptive_layout.dart';
 import 'package:piggy_flutter/widgets/common/common_drawer.dart';
 import 'package:piggy_flutter/widgets/common/message_placeholder.dart';
 import 'package:piggy_flutter/utils/common.dart';
@@ -17,6 +18,33 @@ class CategoryListPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final controlsSide = AdaptiveLayout.verticalControlsSide(context);
+    final useSideStrip =
+        controlsSide != null &&
+        AdaptiveLayout.sideStripWidth(context, controlsSide) >=
+            AdaptiveLayout.minSideStripWidth;
+
+    Future<void> addCategory() async {
+      await Navigator.push(
+        context,
+        MaterialPageRoute<DismissDialogAction>(
+          builder: (BuildContext context) => CategoryFormPage(
+            title: 'Add Category',
+            categoriesBloc: BlocProvider.of<CategoriesBloc>(context),
+          ),
+          fullscreenDialog: true,
+        ),
+      );
+    }
+
+    final addCategoryButton = FloatingActionButton(
+      key: ValueKey<Color>(Theme.of(context).colorScheme.primary),
+      tooltip: 'Add new category',
+      backgroundColor: PiggyAppTheme.nearlyDarkBlue,
+      onPressed: addCategory,
+      child: Icon(Icons.add, color: Theme.of(context).primaryColor),
+    );
+
     return NeumorphicTheme(
       themeMode: ThemeMode.light,
       theme: const NeumorphicThemeData(
@@ -30,27 +58,43 @@ class CategoryListPage extends StatelessWidget {
         depth: 4,
         intensity: 0.9,
       ),
-      child: Scaffold(
-        appBar: NeumorphicAppBar(title: const Text('Categories')),
-        body: _categoryListBuilder(),
-        drawer: CommonDrawer(animationController: animationController),
-        floatingActionButton: FloatingActionButton(
-          key: ValueKey<Color>(Theme.of(context).colorScheme.primary),
-          tooltip: 'Add new category',
-          backgroundColor: PiggyAppTheme.nearlyDarkBlue,
-          child: Icon(Icons.add, color: Theme.of(context).primaryColor),
-          onPressed: () async {
-            await Navigator.push(
-              context,
-              MaterialPageRoute<DismissDialogAction>(
-                builder: (BuildContext context) => CategoryFormPage(
-                  title: 'Add Category',
-                  categoriesBloc: BlocProvider.of<CategoriesBloc>(context),
+      child: Container(
+        color: PiggyAppTheme.background,
+        child: Scaffold(
+          backgroundColor: Colors.transparent,
+          appBar: NeumorphicAppBar(title: const Text('Categories')),
+          body: Stack(
+            children: [
+              _categoryListBuilder(),
+              if (useSideStrip)
+                SideStripPortal(
+                  side: controlsSide,
+                  child: SizedBox(
+                    width: AdaptiveLayout.minSideStripWidth,
+                    height: double.infinity,
+                    child: SafeArea(
+                      child: Padding(
+                        padding: const EdgeInsets.only(top: 80),
+                        child: Align(
+                          alignment: Alignment.bottomCenter,
+                          child: Material(
+                            color: Colors.white,
+                            elevation: 8,
+                            shape: const StadiumBorder(),
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 8),
+                              child: addCategoryButton,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
                 ),
-                fullscreenDialog: true,
-              ),
-            );
-          },
+            ],
+          ),
+          drawer: CommonDrawer(animationController: animationController),
+          floatingActionButton: useSideStrip ? null : addCategoryButton,
         ),
       ),
     );
@@ -65,13 +109,17 @@ class CategoryListPage extends StatelessWidget {
           ) {
             return MergeSemantics(
               child: ListTile(
-                leading: Padding(
-                  padding: const EdgeInsets.all(18.0),
-                  child: NeumorphicIcon(
-                    getIconOrDefault(category.icon),
-                    style: const NeumorphicStyle(
-                      shape: NeumorphicShape.convex,
-                      surfaceIntensity: 1.0,
+                leading: SizedBox(
+                  width: 40,
+                  height: 40,
+                  child: Center(
+                    child: NeumorphicIcon(
+                      getIconOrDefault(category.icon),
+                      size: 24,
+                      style: const NeumorphicStyle(
+                        shape: NeumorphicShape.convex,
+                        surfaceIntensity: 1.0,
+                      ),
                     ),
                   ),
                 ),

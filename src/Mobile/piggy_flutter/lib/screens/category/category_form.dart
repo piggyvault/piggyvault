@@ -8,6 +8,7 @@ import 'package:flutter_iconpicker/flutter_iconpicker.dart';
 import 'package:flutter_iconpicker/Models/configuration.dart';
 import 'package:piggy_flutter/blocs/categories/categories.dart';
 import 'package:piggy_flutter/models/category.dart';
+import 'package:piggy_flutter/theme/piggy_app_theme.dart';
 import 'package:piggy_flutter/utils/common.dart';
 import 'package:piggy_flutter/utils/font_awesome_icon_catalog.dart';
 import 'package:piggy_flutter/utils/uidata.dart';
@@ -81,102 +82,108 @@ class CategoryFormPageState extends State<CategoryFormPage> {
         depth: 4,
         intensity: 0.9,
       ),
-      child: ScaffoldMessenger(
-        key: scaffoldMessengerKey,
-        child: Scaffold(
-          appBar: NeumorphicAppBar(title: Text(widget.title)),
-          body: BlocListener<CategoriesBloc, CategoriesState>(
-            listener: (BuildContext context, CategoriesState state) {
-              if (state is CategorySaveFailure) {
-                hideProgress(context);
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text(state.errorMessage),
-                    backgroundColor: Colors.red,
-                  ),
-                );
-              }
-              if (state is CategoriesLoading) {
-                showProgress(context);
-              }
+      child: Container(
+        color: PiggyAppTheme.background,
+        child: ScaffoldMessenger(
+          key: scaffoldMessengerKey,
+          child: Scaffold(
+            backgroundColor: Colors.transparent,
+            appBar: NeumorphicAppBar(title: Text(widget.title)),
+            body: BlocListener<CategoriesBloc, CategoriesState>(
+              listener: (BuildContext context, CategoriesState state) {
+                if (state is CategorySaveFailure) {
+                  hideProgress(context);
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text(state.errorMessage),
+                      backgroundColor: Colors.red,
+                    ),
+                  );
+                }
+                if (state is CategoriesLoading) {
+                  showProgress(context);
+                }
 
-              if (state is CategorySaved) {
-                hideProgress(context);
-                showSuccess(
-                  context: context,
-                  message: UIData.success,
-                  icon: MaterialCommunityIcons.check,
-                );
-              }
-            },
-            child: DropdownButtonHideUnderline(
-              child: SafeArea(
-                top: false,
-                bottom: false,
-                child: Form(
-                  key: _formKey,
-                  autovalidateMode: AutovalidateMode.onUserInteraction,
-                  onWillPop: _onWillPop,
-                  child: ListView(
-                    padding: const EdgeInsets.all(16.0),
-                    children: <Widget>[
-                      SizedBox(
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.end,
-                          children: <Widget>[
-                            Material(
-                              child: Container(
-                                margin: const EdgeInsets.symmetric(
-                                  horizontal: 1.0,
-                                ),
-                                child: IconButton(
-                                  icon: AnimatedSwitcher(
-                                    duration: const Duration(milliseconds: 300),
-                                    child: Icon(
-                                      _icon?.data ??
-                                          getCategoryIconOrDefault(null).data,
+                if (state is CategorySaved) {
+                  hideProgress(context);
+                  showSuccess(
+                    context: context,
+                    message: UIData.success,
+                    icon: MaterialCommunityIcons.check,
+                  );
+                }
+              },
+              child: DropdownButtonHideUnderline(
+                child: SafeArea(
+                  top: false,
+                  bottom: false,
+                  child: Form(
+                    key: _formKey,
+                    autovalidateMode: AutovalidateMode.onUserInteraction,
+                    onWillPop: _onWillPop,
+                    child: ListView(
+                      padding: const EdgeInsets.all(16.0),
+                      children: <Widget>[
+                        SizedBox(
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.end,
+                            children: <Widget>[
+                              SizedBox(
+                                key: const Key('category-icon-picker-control'),
+                                width: 64,
+                                height: 64,
+                                child: Material(
+                                  color: Colors.white,
+                                  child: IconButton(
+                                    icon: AnimatedSwitcher(
+                                      duration: const Duration(
+                                        milliseconds: 300,
+                                      ),
+                                      child: Icon(
+                                        _icon?.data ??
+                                            getCategoryIconOrDefault(null).data,
+                                      ),
                                     ),
+                                    onPressed: _pickIcon,
+                                    color: Colors.blueGrey,
                                   ),
-                                  onPressed: _pickIcon,
-                                  color: Colors.blueGrey,
                                 ),
                               ),
-                              color: Colors.white,
+                              const SizedBox(width: 10.0),
+                              Flexible(child: _categoryField(theme)),
+                            ],
+                          ),
+                          width: double.infinity,
+                        ),
+                        const SizedBox(height: 24.0),
+                        NeumorphicButton(
+                          style: NeumorphicStyle(
+                            shape: NeumorphicShape.flat,
+                            boxShape: NeumorphicBoxShape.roundRect(
+                              BorderRadius.circular(12),
                             ),
-                            const SizedBox(width: 10.0),
-                            Flexible(child: _categoryField(theme)),
-                          ],
-                        ),
-                        width: double.infinity,
-                      ),
-                      const SizedBox(height: 24.0),
-                      NeumorphicButton(
-                        style: NeumorphicStyle(
-                          shape: NeumorphicShape.flat,
-                          boxShape: NeumorphicBoxShape.roundRect(
-                            BorderRadius.circular(12),
                           ),
-                        ),
-                        padding: const EdgeInsets.symmetric(
-                          vertical: 18,
-                          horizontal: 18,
-                        ),
-                        child: const Center(
-                          child: Text(
-                            "SAVE",
-                            style: TextStyle(fontWeight: FontWeight.w800),
+                          padding: const EdgeInsets.symmetric(
+                            vertical: 18,
+                            horizontal: 18,
                           ),
+                          child: const Center(
+                            child: Text(
+                              "SAVE",
+                              style: TextStyle(fontWeight: FontWeight.w800),
+                            ),
+                          ),
+                          onPressed: () {
+                            saveCategory();
+                          },
                         ),
-                        onPressed: () {
-                          saveCategory();
-                        },
-                      ),
-                      const SizedBox(height: 24.0),
-                      Text(
-                        '* all fields are mandatory',
-                        style: Theme.of(context).textTheme.bodySmall,
-                      ),
-                    ].toList(),
+                        const SizedBox(height: 24.0),
+                        Text(
+                          '* all fields are mandatory',
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                      ].toList(),
+                    ),
                   ),
                 ),
               ),

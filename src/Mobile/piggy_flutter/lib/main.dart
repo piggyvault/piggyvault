@@ -3,6 +3,8 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart'
+    as flutter_localizations;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:piggy_flutter/blocs/accounts/accounts_bloc.dart';
 import 'package:piggy_flutter/blocs/auth/auth.dart';
@@ -178,6 +180,9 @@ class App extends StatelessWidget {
       ],
       child: MaterialApp(
         title: 'Piggy',
+        localizationsDelegates: const [
+          flutter_localizations.GlobalMaterialLocalizations.delegate,
+        ],
         builder: (context, child) => AdaptiveFrame(
           backgroundColor: PiggyAppTheme.background,
           child: child ?? const SizedBox.shrink(),

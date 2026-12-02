@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_neumorphic_plus/flutter_neumorphic.dart';
 import 'package:piggy_flutter/blocs/categories/categories.dart';
@@ -11,6 +10,7 @@ import 'package:piggy_flutter/utils/adaptive_layout.dart';
 import 'package:piggy_flutter/widgets/common/common_drawer.dart';
 import 'package:piggy_flutter/widgets/common/message_placeholder.dart';
 import 'package:piggy_flutter/utils/common.dart';
+import 'package:piggy_flutter/widgets/liquid_glass_add_button.dart';
 
 class CategoryListPage extends StatelessWidget {
   const CategoryListPage({Key? key, required this.animationController})
@@ -38,15 +38,9 @@ class CategoryListPage extends StatelessWidget {
       );
     }
 
-    final addCategoryButton = FloatingActionButton(
-      key: ValueKey<Color>(Theme.of(context).colorScheme.primary),
+    final addCategoryButton = LiquidGlassAddButton(
       tooltip: 'Add new category',
-      backgroundColor: PiggyAppTheme.nearlyDarkBlue,
       onPressed: addCategory,
-      child: Icon(
-        CupertinoIcons.add,
-        color: PiggyAppTheme.white,
-      ),
     );
 
     return NeumorphicTheme(

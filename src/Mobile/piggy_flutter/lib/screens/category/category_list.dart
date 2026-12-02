@@ -1,7 +1,4 @@
-import 'dart:convert';
-
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_iconpicker/flutter_iconpicker.dart';
 import 'package:flutter_neumorphic_plus/flutter_neumorphic.dart';
 import 'package:piggy_flutter/blocs/categories/categories.dart';
 import 'package:piggy_flutter/models/category.dart';
@@ -71,7 +68,7 @@ class CategoryListPage extends StatelessWidget {
                 leading: Padding(
                   padding: const EdgeInsets.all(18.0),
                   child: NeumorphicIcon(
-                    getIconOrDefault(category.icon!),
+                    getIconOrDefault(category.icon),
                     style: const NeumorphicStyle(
                       shape: NeumorphicShape.convex,
                       surfaceIntensity: 1.0,

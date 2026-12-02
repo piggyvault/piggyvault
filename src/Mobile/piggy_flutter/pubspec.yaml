@@ -42,7 +42,7 @@ dependencies:
   flutter_iconpicker: ^4.0.3
   flutter_neumorphic_plus: ^3.5.0
   flutter_spinkit: ^5.2.2
-  font_awesome_flutter: ^10.7.0
+  font_awesome_flutter: ^11.0.0
   http: ^1.6.0
   intl: ^0.20.3
   shared_preferences: ^2.5.6
@@ -109,3 +109,6 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/custom-fonts/#from-packages
+
+dependency_overrides:
+  font_awesome_flutter: ^11.0.0

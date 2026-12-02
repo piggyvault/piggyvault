@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_iconpicker/flutter_iconpicker.dart';
 import 'package:intl/intl.dart';
+import 'package:piggy_flutter/utils/font_awesome_icon_catalog.dart';
 
 enum DismissDialogAction { cancel, discard, save }
 
@@ -16,9 +17,23 @@ extension MoneyFormatting on double? {
   }
 }
 
-IconData getIconOrDefault(String iconData) {
-  final icon = deserializeIcon(
-    Map<String, dynamic>.from(json.decode(iconData)),
-  );
-  return icon?.data ?? Icons.question_mark;
+IconPickerIcon getCategoryIconOrDefault(String? serializedIcon) {
+  final defaultIcon = fontAwesomeIcons['question']!;
+  if (serializedIcon == null) return defaultIcon;
+
+  try {
+    final decoded = json.decode(serializedIcon);
+    if (decoded is Map<String, dynamic> &&
+        decoded['pack'] == 'fontAwesomeIcons' &&
+        decoded['key'] is String) {
+      return fontAwesomeIcons[decoded['key'] as String] ?? defaultIcon;
+    }
+  } on FormatException {
+    return defaultIcon;
+  }
+
+  return defaultIcon;
 }
+
+IconData getIconOrDefault(String? serializedIcon) =>
+    getCategoryIconOrDefault(serializedIcon).data;

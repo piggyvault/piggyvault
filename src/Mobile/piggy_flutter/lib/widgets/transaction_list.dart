@@ -140,7 +140,7 @@ class TransactionList extends StatelessWidget {
         leading: Padding(
           padding: const EdgeInsets.all(6.0),
           child: NeumorphicIcon(
-            getIconOrDefault(transaction.categoryIcon!),
+            getIconOrDefault(transaction.categoryIcon),
             size: 24,
             style: NeumorphicStyle(
               shape: NeumorphicShape.convex,

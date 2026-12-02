@@ -8,6 +8,8 @@ import 'package:flutter_iconpicker/flutter_iconpicker.dart';
 import 'package:flutter_iconpicker/Models/configuration.dart';
 import 'package:piggy_flutter/blocs/categories/categories.dart';
 import 'package:piggy_flutter/models/category.dart';
+import 'package:piggy_flutter/utils/common.dart';
+import 'package:piggy_flutter/utils/font_awesome_icon_catalog.dart';
 import 'package:piggy_flutter/utils/uidata.dart';
 import 'package:piggy_flutter/widgets/common/common.dart';
 import 'package:piggy_flutter/widgets/primary_color_override.dart';
@@ -41,8 +43,9 @@ class CategoryFormPageState extends State<CategoryFormPage> {
   Future<void> _pickIcon() async {
     final IconPickerIcon? icon = await showIconPicker(
       context,
-      configuration: const SinglePickerConfiguration(
-        iconPackModes: [IconPack.fontAwesomeIcons],
+      configuration: SinglePickerConfiguration(
+        iconPackModes: [IconPack.custom],
+        customIconPack: fontAwesomeIcons,
       ),
     );
 
@@ -55,21 +58,10 @@ class CategoryFormPageState extends State<CategoryFormPage> {
   void initState() {
     super.initState();
 
-    if (widget.category == null) {
-      _categoryNameFieldController = TextEditingController();
-      _icon = deserializeIcon(
-        Map<String, dynamic>.from(
-          json.decode('{"pack":"fontAwesomeIcons","key":"question"}'),
-        ),
-      );
-    } else {
-      _categoryNameFieldController = TextEditingController(
-        text: widget.category!.name,
-      );
-      _icon = deserializeIcon(
-        Map<String, dynamic>.from(json.decode(widget.category!.icon!)),
-      );
-    }
+    _categoryNameFieldController = TextEditingController(
+      text: widget.category?.name,
+    );
+    _icon = getCategoryIconOrDefault(widget.category?.icon);
   }
 
   @override
@@ -140,9 +132,10 @@ class CategoryFormPageState extends State<CategoryFormPage> {
                                 child: IconButton(
                                   icon: AnimatedSwitcher(
                                     duration: const Duration(milliseconds: 300),
-                                    child: _icon == null
-                                        ? const SizedBox.shrink()
-                                        : Icon(_icon!.data),
+                                    child: Icon(
+                                      _icon?.data ??
+                                          getCategoryIconOrDefault(null).data,
+                                    ),
                                   ),
                                   onPressed: _pickIcon,
                                   color: Colors.blueGrey,
@@ -219,18 +212,15 @@ class CategoryFormPageState extends State<CategoryFormPage> {
     Category? category;
 
     if (widget.category == null) {
-      category = Category(
-        id: null,
-        icon: '{"pack":"fontAwesomeIcons","key":"question"}',
-      );
+      category = Category(id: null);
     } else {
       category = widget.category;
     }
 
     category!.name = _categoryNameFieldController!.text;
-    if (_icon != null) {
-      category.icon = json.encode(serializeIcon(_icon!));
-    }
+    category.icon = json.encode(
+      serializeIcon(_icon ?? getCategoryIconOrDefault(null)),
+    );
     widget.categoriesBloc.add(CategorySave(category: category));
   }
 

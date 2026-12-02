@@ -16,7 +16,7 @@ import 'package:piggy_flutter/screens/transaction/transaction_form.dart';
 
 void main() {
   testWidgets(
-    'transaction form uses glass controls and shows transfer fields',
+    'transaction form uses glass surfaces and shows transfer fields',
     (tester) async {
       final httpClient = http.Client();
       final apiClient = PiggyApiClient(httpClient: httpClient);
@@ -80,7 +80,21 @@ void main() {
 
       expect(find.byType(GlassContainer), findsNWidgets(2));
       expect(find.byType(GlassSegmentedControl), findsOneWidget);
+      expect(
+        find.text('A few details keep your finances on track.'),
+        findsNothing,
+      );
       expect(find.text('Add transaction'), findsOneWidget);
+      expect(find.byType(GlassButton), findsOneWidget);
+      final formScrollable = tester.state<ScrollableState>(
+        find
+            .descendant(
+              of: find.byType(ListView),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
+      expect(formScrollable.position.maxScrollExtent, lessThan(200));
 
       await tester.tap(find.text('Transfer'));
       await tester.pumpAndSettle();

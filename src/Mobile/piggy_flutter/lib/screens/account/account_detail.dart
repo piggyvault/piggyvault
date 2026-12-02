@@ -160,15 +160,7 @@ class _AccountDetailPageState extends State<AccountDetailPage>
                         padding: const EdgeInsets.only(top: 80),
                         child: Align(
                           alignment: Alignment.bottomCenter,
-                          child: Material(
-                            color: Colors.white,
-                            elevation: 8,
-                            shape: const StadiumBorder(),
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(vertical: 8),
-                              child: AddTransactionFab(account: widget.account),
-                            ),
-                          ),
+                          child: AddTransactionFab(account: widget.account),
                         ),
                       ),
                     ),

@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_neumorphic_plus/flutter_neumorphic.dart';
 import 'package:piggy_flutter/blocs/categories/categories.dart';
@@ -42,7 +43,10 @@ class CategoryListPage extends StatelessWidget {
       tooltip: 'Add new category',
       backgroundColor: PiggyAppTheme.nearlyDarkBlue,
       onPressed: addCategory,
-      child: Icon(Icons.add, color: Theme.of(context).primaryColor),
+      child: Icon(
+        CupertinoIcons.add,
+        color: PiggyAppTheme.white,
+      ),
     );
 
     return NeumorphicTheme(
@@ -77,15 +81,7 @@ class CategoryListPage extends StatelessWidget {
                         padding: const EdgeInsets.only(top: 80),
                         child: Align(
                           alignment: Alignment.bottomCenter,
-                          child: Material(
-                            color: Colors.white,
-                            elevation: 8,
-                            shape: const StadiumBorder(),
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(vertical: 8),
-                              child: addCategoryButton,
-                            ),
-                          ),
+                          child: addCategoryButton,
                         ),
                       ),
                     ),

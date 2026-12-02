@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:piggy_flutter/blocs/transaction/transaction.dart';
@@ -17,7 +18,7 @@ class AddTransactionFab extends StatelessWidget {
       tooltip: 'Add new transaction',
       backgroundColor: PiggyAppTheme.nearlyDarkBlue,
       child: Icon(
-        Icons.add,
+        CupertinoIcons.add,
         color: PiggyAppTheme.buildLightTheme().indicatorColor,
       ),
       onPressed: () async {

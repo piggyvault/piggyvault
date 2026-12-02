@@ -12,6 +12,7 @@ import 'package:piggy_flutter/models/models.dart';
 import 'package:piggy_flutter/services/transaction_service.dart';
 import 'package:piggy_flutter/theme/piggy_app_theme.dart';
 import 'package:piggy_flutter/utils/uidata.dart';
+import 'package:piggy_flutter/widgets/amount_calculator_sheet.dart';
 import 'package:piggy_flutter/widgets/common/common_dialogs.dart';
 import 'package:piggy_flutter/widgets/date_time_picker.dart';
 import 'package:piggy_flutter/widgets/primary_color_override.dart';
@@ -48,6 +49,7 @@ class TransactionFormPageState extends State<TransactionFormPage> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   bool _formWasEdited = false;
   bool _showReceivingAmount = false;
+  bool _hasAmount = false;
   String? _categoryErrorText, _accountErrorText, _toAccountId;
   DateTime _transactionDate = DateTime.now();
   TimeOfDay? _transactionTime;
@@ -95,6 +97,7 @@ class TransactionFormPageState extends State<TransactionFormPage> {
           transactionEditDto = result;
 
           _amount = transactionEditDto!.amount!;
+          _hasAmount = true;
           redrawAmountObject = Object(); // fix to show amount in case of edit
 
           if (widget.isCopy) {
@@ -250,16 +253,17 @@ class TransactionFormPageState extends State<TransactionFormPage> {
                           children: [
                             TextFormField(
                               key: ValueKey<Object>(redrawAmountObject),
-                              initialValue: _amount.toString(),
+                              initialValue: _hasAmount
+                                  ? formatAmount(_amount)
+                                  : '',
                               validator: _validateAmount,
                               style: _transactionTextStyle,
-                              keyboardType:
-                                  const TextInputType.numberWithOptions(
-                                    decimal: true,
-                                    signed: true,
-                                  ),
+                              readOnly: true,
+                              showCursor: false,
+                              onTap: _openAmountCalculator,
                               decoration: InputDecoration(
                                 labelText: 'Amount',
+                                hintText: 'Tap to enter amount',
                                 prefixText: _account == null
                                     ? null
                                     : _account!.currencySymbol,
@@ -268,10 +272,12 @@ class TransactionFormPageState extends State<TransactionFormPage> {
                                     ? null
                                     : _account!.currencyCode,
                                 suffixStyle: _transactionTextStyle,
+                                suffixIcon: IconButton(
+                                  tooltip: 'Open calculator',
+                                  onPressed: _openAmountCalculator,
+                                  icon: const Icon(Icons.calculate_outlined),
+                                ),
                               ),
-                              onChanged: (value) {
-                                _amount = double.tryParse(value) ?? _amount;
-                              },
                             ),
                             const SizedBox(height: 12),
                             InputDecorator(
@@ -619,6 +625,20 @@ class TransactionFormPageState extends State<TransactionFormPage> {
     _formWasEdited = true;
     if (value!.isEmpty) return 'Amount is required.';
     return null;
+  }
+
+  Future<void> _openAmountCalculator() async {
+    final amount = await showAmountCalculator(
+      context,
+      initialAmount: _hasAmount ? _amount : null,
+      currencySymbol: _account?.currencySymbol,
+    );
+    if (amount == null || !mounted) return;
+    setState(() {
+      _amount = amount;
+      _hasAmount = true;
+      redrawAmountObject = Object();
+    });
   }
 
   bool _isValidCategory() {

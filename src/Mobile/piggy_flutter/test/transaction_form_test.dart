@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_simple_calculator/flutter_simple_calculator.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
@@ -18,6 +19,15 @@ void main() {
   testWidgets(
     'transaction form uses glass surfaces and shows transfer fields',
     (tester) async {
+      final originalPhysicalSize = tester.view.physicalSize;
+      final originalDevicePixelRatio = tester.view.devicePixelRatio;
+      tester.view.physicalSize = const Size(390, 844);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(() {
+        tester.view.physicalSize = originalPhysicalSize;
+        tester.view.devicePixelRatio = originalDevicePixelRatio;
+      });
+
       final httpClient = http.Client();
       final apiClient = PiggyApiClient(httpClient: httpClient);
       final transactionRepository = TransactionRepository(
@@ -76,6 +86,66 @@ void main() {
           ),
         ),
       );
+      await tester.pumpAndSettle();
+
+      final amountField = tester.widget<TextFormField>(
+        find.byType(TextFormField).first,
+      );
+      expect(amountField.initialValue, isEmpty);
+
+      await tester.tap(find.byType(TextFormField).first);
+      await tester.pumpAndSettle();
+      expect(find.text('Enter amount'), findsOneWidget);
+      expect(find.byType(SimpleCalculator), findsOneWidget);
+
+      Future<void> tapCalculatorKey(String key) async {
+        final keyFinder = find
+            .descendant(
+              of: find.byKey(const ValueKey('amount-calculator')),
+              matching: find.text(key),
+            )
+            .last;
+        await tester.ensureVisible(keyFinder);
+        await tester.tap(keyFinder);
+        await tester.pump();
+      }
+
+      for (final key in ['1', '2', '+', '3', '×', '2', '=']) {
+        await tapCalculatorKey(key);
+      }
+      expect(
+        find.descendant(
+          of: find.byKey(const ValueKey('amount-calculator')),
+          matching: find.text('18'),
+        ),
+        findsOneWidget,
+      );
+      await tester.ensureVisible(
+        find.byKey(const ValueKey('calculator-use-amount')),
+      );
+      await tester.tap(find.byKey(const ValueKey('calculator-use-amount')));
+      await tester.pumpAndSettle();
+      expect(
+        tester
+            .widget<TextFormField>(find.byType(TextFormField).first)
+            .initialValue,
+        '18',
+      );
+
+      await tester.tap(find.byType(TextFormField).first);
+      await tester.pumpAndSettle();
+      await tapCalculatorKey('C');
+      await tapCalculatorKey('AC');
+      await tapCalculatorKey('÷');
+      await tapCalculatorKey('0');
+      await tapCalculatorKey('=');
+      await tester.tap(find.byKey(const ValueKey('calculator-use-amount')));
+      await tester.pumpAndSettle();
+      expect(find.text('Enter a valid amount or calculation.'), findsOneWidget);
+
+      await tapCalculatorKey('AC');
+      await tapCalculatorKey('2');
+      await tester.tap(find.byKey(const ValueKey('calculator-use-amount')));
       await tester.pumpAndSettle();
 
       expect(find.byType(GlassContainer), findsNWidgets(2));

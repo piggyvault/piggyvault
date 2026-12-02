@@ -54,6 +54,7 @@ dependencies:
   flutter_timezone: ^5.1.1
   collection: ^1.19.1
   liquid_glass_widgets: ^1.25.0
+  flutter_simple_calculator: ^2.7.1
 
 dev_dependencies:
   flutter_test:

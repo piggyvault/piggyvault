@@ -10,6 +10,7 @@ import 'package:piggy_flutter/screens/category/category_list.dart';
 import 'package:piggy_flutter/screens/reports/reports_screen.dart';
 import 'package:piggy_flutter/screens/settings/settings_screen.dart';
 import 'package:piggy_flutter/theme/theme.dart';
+import 'package:piggy_flutter/utils/adaptive_layout.dart';
 import 'package:piggy_flutter/utils/uidata.dart';
 
 import 'home_screen.dart';
@@ -90,7 +91,7 @@ class _UserScreenState extends State<UserScreen> with TickerProviderStateMixin {
               child: getMainListViewUI(),
             ),
             getAppBarUI(),
-            SizedBox(height: MediaQuery.of(context).padding.bottom),
+            SizedBox(height: MediaQuery.paddingOf(context).bottom),
           ],
         ),
       ),
@@ -153,9 +154,11 @@ class _UserScreenState extends State<UserScreen> with TickerProviderStateMixin {
             padding: EdgeInsets.only(
               top:
                   AppBar().preferredSize.height +
-                  MediaQuery.of(context).padding.top +
+                  MediaQuery.paddingOf(context).top +
                   24,
-              bottom: 62 + MediaQuery.of(context).padding.bottom,
+              bottom:
+                  BottomBarInset.of(context) +
+                  MediaQuery.paddingOf(context).bottom,
             ),
             itemCount: listViews.length,
             scrollDirection: Axis.vertical,
@@ -201,7 +204,7 @@ class _UserScreenState extends State<UserScreen> with TickerProviderStateMixin {
                   ),
                   child: Column(
                     children: <Widget>[
-                      SizedBox(height: MediaQuery.of(context).padding.top),
+                      SizedBox(height: MediaQuery.paddingOf(context).top),
                       Padding(
                         padding: EdgeInsets.only(
                           left: 16,
@@ -215,12 +218,32 @@ class _UserScreenState extends State<UserScreen> with TickerProviderStateMixin {
                             Expanded(
                               child: Padding(
                                 padding: const EdgeInsets.all(8.0),
-                                child: BlocBuilder<AuthBloc, AuthState>(
-                                  builder:
-                                      (BuildContext context, AuthState state) {
-                                        if (state is AuthAuthenticated) {
+                                child: FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  alignment: Alignment.centerLeft,
+                                  child: BlocBuilder<AuthBloc, AuthState>(
+                                    builder:
+                                        (
+                                          BuildContext context,
+                                          AuthState state,
+                                        ) {
+                                          if (state is AuthAuthenticated) {
+                                            return Text(
+                                              '${state.tenant!.tenancyName}',
+                                              textAlign: TextAlign.left,
+                                              style: TextStyle(
+                                                fontFamily:
+                                                    PiggyAppTheme.fontName,
+                                                fontWeight: FontWeight.w700,
+                                                fontSize:
+                                                    22 + 6 - 6 * topBarOpacity,
+                                                letterSpacing: 1.2,
+                                                color: PiggyAppTheme.darkerText,
+                                              ),
+                                            );
+                                          }
                                           return Text(
-                                            '${state.tenant!.tenancyName}',
+                                            'User not logged in',
                                             textAlign: TextAlign.left,
                                             style: TextStyle(
                                               fontFamily:
@@ -232,20 +255,8 @@ class _UserScreenState extends State<UserScreen> with TickerProviderStateMixin {
                                               color: PiggyAppTheme.darkerText,
                                             ),
                                           );
-                                        }
-                                        return Text(
-                                          'User not logged in',
-                                          textAlign: TextAlign.left,
-                                          style: TextStyle(
-                                            fontFamily: PiggyAppTheme.fontName,
-                                            fontWeight: FontWeight.w700,
-                                            fontSize:
-                                                22 + 6 - 6 * topBarOpacity,
-                                            letterSpacing: 1.2,
-                                            color: PiggyAppTheme.darkerText,
-                                          ),
-                                        );
-                                      },
+                                        },
+                                  ),
                                 ),
                               ),
                             ),

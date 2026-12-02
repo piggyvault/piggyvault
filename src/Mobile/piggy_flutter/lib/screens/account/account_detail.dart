@@ -13,6 +13,7 @@ import 'package:piggy_flutter/blocs/transaction_detail/bloc.dart';
 import 'package:piggy_flutter/models/models.dart';
 import 'package:piggy_flutter/repositories/repositories.dart';
 import 'package:piggy_flutter/theme/piggy_app_theme.dart';
+import 'package:piggy_flutter/utils/adaptive_layout.dart';
 import 'package:piggy_flutter/utils/common.dart';
 import 'package:piggy_flutter/utils/uidata.dart';
 import 'package:piggy_flutter/widgets/add_transaction_fab.dart';
@@ -132,15 +133,51 @@ class _AccountDetailPageState extends State<AccountDetailPage>
 
   @override
   Widget build(BuildContext context) {
+    final controlsSide = AdaptiveLayout.verticalControlsSide(context);
+    final useSideStrip =
+        controlsSide != null &&
+        AdaptiveLayout.sideStripWidth(context, controlsSide) >=
+            AdaptiveLayout.minSideStripWidth;
+
     return NotificationListener<ScrollNotification>(
       onNotification: _handleScrollNotification,
       child: Container(
         color: PiggyAppTheme.background,
         child: Scaffold(
           backgroundColor: Colors.transparent,
-          body: Stack(children: <Widget>[getMainListViewUI(), getAppBarUI()]),
-          floatingActionButton: widget.account.isArchived
-              ? Container()
+          body: Stack(
+            children: <Widget>[
+              getMainListViewUI(),
+              getAppBarUI(),
+              if (!widget.account.isArchived && useSideStrip)
+                SideStripPortal(
+                  side: controlsSide,
+                  child: SizedBox(
+                    width: AdaptiveLayout.minSideStripWidth,
+                    height: double.infinity,
+                    child: SafeArea(
+                      child: Padding(
+                        padding: const EdgeInsets.only(top: 80),
+                        child: Align(
+                          alignment: Alignment.bottomCenter,
+                          child: Material(
+                            color: Colors.white,
+                            elevation: 8,
+                            shape: const StadiumBorder(),
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 8),
+                              child: AddTransactionFab(account: widget.account),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+          floatingActionButton: widget.account.isArchived || useSideStrip
+              ? null
               : ScaleTransition(
                   scale: _hideFabAnimation,
                   alignment: Alignment.bottomCenter,
@@ -212,7 +249,7 @@ class _AccountDetailPageState extends State<AccountDetailPage>
                       padding: EdgeInsets.only(
                         top:
                             AppBar().preferredSize.height +
-                            MediaQuery.of(context).padding.top,
+                            MediaQuery.paddingOf(context).top,
                       ),
                       child: Column(
                         children: <Widget>[
@@ -393,7 +430,7 @@ class _AccountDetailPageState extends State<AccountDetailPage>
                   ),
                   child: Column(
                     children: <Widget>[
-                      SizedBox(height: MediaQuery.of(context).padding.top),
+                      SizedBox(height: MediaQuery.paddingOf(context).top),
                       Padding(
                         padding: EdgeInsets.only(
                           left: 16,
@@ -407,17 +444,21 @@ class _AccountDetailPageState extends State<AccountDetailPage>
                             Expanded(
                               child: Padding(
                                 padding: const EdgeInsets.all(8.0),
-                                child: AutoSizeText(
-                                  widget.account.name!,
-                                  textAlign: TextAlign.left,
-                                  style: TextStyle(
-                                    fontFamily: PiggyAppTheme.fontName,
-                                    fontWeight: FontWeight.w700,
-                                    fontSize: 22 + 6 - 6 * topBarOpacity,
-                                    letterSpacing: 1.2,
-                                    color: PiggyAppTheme.darkerText,
+                                child: FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  alignment: Alignment.centerLeft,
+                                  child: AutoSizeText(
+                                    widget.account.name!,
+                                    textAlign: TextAlign.left,
+                                    style: TextStyle(
+                                      fontFamily: PiggyAppTheme.fontName,
+                                      fontWeight: FontWeight.w700,
+                                      fontSize: 22 + 6 - 6 * topBarOpacity,
+                                      letterSpacing: 1.2,
+                                      color: PiggyAppTheme.darkerText,
+                                    ),
+                                    maxLines: 1,
                                   ),
-                                  maxLines: 1,
                                 ),
                               ),
                             ),

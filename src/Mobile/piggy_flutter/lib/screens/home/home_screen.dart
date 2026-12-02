@@ -14,10 +14,12 @@ import 'package:piggy_flutter/screens/home/user_screen.dart';
 import 'package:piggy_flutter/screens/transaction/transaction_detail.dart';
 import 'package:piggy_flutter/screens/transaction/transaction_form.dart';
 import 'package:piggy_flutter/theme/piggy_app_theme.dart';
+import 'package:piggy_flutter/utils/adaptive_layout.dart';
 import 'package:piggy_flutter/utils/common.dart';
 import 'package:piggy_flutter/widgets/common/common.dart';
 
 import 'bottom_bar_view.dart';
+import 'side_bar_view.dart';
 
 class TabIconData {
   TabIconData({
@@ -111,6 +113,8 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
+    final controlsSide = AdaptiveLayout.verticalControlsSide(context);
+
     return Container(
       color: PiggyAppTheme.background,
       child: Scaffold(
@@ -121,12 +125,68 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
             if (!snapshot.hasData) {
               return const SizedBox();
             } else {
-              return Stack(children: <Widget>[tabBody, bottomBar()]);
+              if (controlsSide == null) {
+                return Stack(
+                  children: <Widget>[
+                    BottomBarInset(height: 62, child: tabBody),
+                    bottomBar(),
+                  ],
+                );
+              }
+              if (AdaptiveLayout.sideStripWidth(context, controlsSide) >=
+                  AdaptiveLayout.minSideStripWidth) {
+                return Stack(
+                  children: [
+                    BottomBarInset(height: 0, child: tabBody),
+                    SideStripPortal(
+                      side: controlsSide,
+                      child: SideBarView(
+                        side: controlsSide,
+                        tabIconsList: tabIconsList,
+                        addClick: _onAddClick,
+                        changeIndex: _onChangeIndex,
+                        floating: true,
+                      ),
+                    ),
+                  ],
+                );
+              }
+              return _sideLayout(controlsSide);
             }
           },
         ),
         drawer: CommonDrawer(animationController: animationController),
       ),
+    );
+  }
+
+  Widget _sideLayout(VerticalControlsSide controlsSide) {
+    final mediaQuery = MediaQuery.of(context);
+    final tabBodyMediaQuery = mediaQuery.copyWith(
+      size: Size(
+        (mediaQuery.size.width - SideBarView.width)
+            .clamp(0, double.infinity)
+            .toDouble(),
+        mediaQuery.size.height,
+      ),
+    );
+    final sideBar = SideBarView(
+      side: controlsSide,
+      tabIconsList: tabIconsList,
+      addClick: _onAddClick,
+      changeIndex: _onChangeIndex,
+    );
+    final page = Expanded(
+      child: BottomBarInset(
+        height: 0,
+        child: MediaQuery(data: tabBodyMediaQuery, child: tabBody),
+      ),
+    );
+
+    return Row(
+      children: controlsSide == VerticalControlsSide.left
+          ? <Widget>[sideBar, page]
+          : <Widget>[page, sideBar],
     );
   }
 
@@ -136,10 +196,12 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     super.dispose();
   }
 
-  getSharedText() async {
-    var sharedData = await platform.invokeMethod("getSharedText");
-    if (sharedData != null) {
-      return Navigator.of(context).push(
+  Future<void> getSharedText() async {
+    try {
+      final sharedData = await platform.invokeMethod<String>('getSharedText');
+      if (sharedData == null || !mounted) return;
+
+      await Navigator.of(context).push(
         MaterialPageRoute<DismissDialogAction>(
           builder: (_) => TransactionFormPage(
             transactionsBloc: BlocProvider.of<TransactionBloc>(context),
@@ -147,6 +209,8 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
           ),
         ),
       );
+    } on MissingPluginException {
+      return;
     }
   }
 
@@ -193,79 +257,78 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     return true;
   }
 
+  void _onAddClick() {
+    if (_selectedNavIndex == 2) {
+      Navigator.of(context).push(
+        MaterialPageRoute<DismissDialogAction>(
+          builder: (_) => const AccountFormScreen(title: 'Add Account'),
+        ),
+      );
+      return;
+    }
+    Navigator.of(context).push(
+      MaterialPageRoute<DismissDialogAction>(
+        builder: (_) => TransactionFormPage(
+          transactionsBloc: BlocProvider.of<TransactionBloc>(context),
+        ),
+      ),
+    );
+  }
+
+  void _onChangeIndex(int index) {
+    if (index == 0) {
+      animationController!.reverse().then<dynamic>((data) {
+        if (!mounted) {
+          return;
+        }
+        setState(() {
+          tabBody = OverviewScreen(animationController: animationController);
+          _selectedNavIndex = index;
+        });
+      });
+    } else if (index == 1) {
+      animationController!.reverse().then<dynamic>((data) {
+        if (!mounted) {
+          return;
+        }
+        setState(() {
+          tabBody = RecentTransactionsPage(
+            animationController: animationController,
+          );
+          _selectedNavIndex = index;
+        });
+      });
+    } else if (index == 2) {
+      animationController!.reverse().then<dynamic>((data) {
+        if (!mounted) {
+          return;
+        }
+        setState(() {
+          tabBody = AccountListPage(animationController: animationController);
+          _selectedNavIndex = index;
+        });
+      });
+    } else if (index == 3) {
+      animationController!.reverse().then<dynamic>((data) {
+        if (!mounted) {
+          return;
+        }
+        setState(() {
+          tabBody = UserScreen(animationController: animationController);
+          _selectedNavIndex = index;
+        });
+      });
+    }
+  }
+
   Widget bottomBar() {
     return Column(
       children: <Widget>[
         const Expanded(child: SizedBox()),
         BottomBarView(
           tabIconsList: tabIconsList,
-          addClick: () {
-            if (_selectedNavIndex == 2) {
-              return Navigator.of(context).push(
-                MaterialPageRoute<DismissDialogAction>(
-                  builder: (_) => const AccountFormScreen(title: 'Add Account'),
-                ),
-              );
-            }
-            return Navigator.of(context).push(
-              MaterialPageRoute<DismissDialogAction>(
-                builder: (_) => TransactionFormPage(
-                  transactionsBloc: BlocProvider.of<TransactionBloc>(context),
-                ),
-              ),
-            );
-          },
-          changeIndex: (int index) {
-            if (index == 0) {
-              animationController!.reverse().then<dynamic>((data) {
-                if (!mounted) {
-                  return;
-                }
-                setState(() {
-                  tabBody = OverviewScreen(
-                    animationController: animationController,
-                  );
-                  _selectedNavIndex = index;
-                });
-              });
-            } else if (index == 1) {
-              animationController!.reverse().then<dynamic>((data) {
-                if (!mounted) {
-                  return;
-                }
-                setState(() {
-                  tabBody = RecentTransactionsPage(
-                    animationController: animationController,
-                  );
-                  _selectedNavIndex = index;
-                });
-              });
-            } else if (index == 2) {
-              animationController!.reverse().then<dynamic>((data) {
-                if (!mounted) {
-                  return;
-                }
-                setState(() {
-                  tabBody = AccountListPage(
-                    animationController: animationController,
-                  );
-                  _selectedNavIndex = index;
-                });
-              });
-            } else if (index == 3) {
-              animationController!.reverse().then<dynamic>((data) {
-                if (!mounted) {
-                  return;
-                }
-                setState(() {
-                  tabBody = UserScreen(
-                    animationController: animationController,
-                  );
-                  _selectedNavIndex = index;
-                });
-              });
-            }
-          },
+          addClick: _onAddClick,
+          changeIndex: _onChangeIndex,
         ),
       ],
     );

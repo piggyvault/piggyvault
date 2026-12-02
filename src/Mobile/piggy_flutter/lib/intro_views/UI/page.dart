@@ -28,13 +28,14 @@ class Page extends StatelessWidget {
       child: new Opacity(
         //Opacity is used to create fade in effect
         opacity: percentVisible!,
-        child: new OrientationBuilder(
-          builder: (BuildContext context, Orientation orientation) {
-            return orientation == Orientation.portrait
-                ? _buildPortraitPage()
-                : __buildLandscapePage();
+        child: new LayoutBuilder(
+          builder: (BuildContext context, BoxConstraints constraints) {
+            final isLandscape =
+                constraints.maxWidth > constraints.maxHeight &&
+                constraints.maxHeight < 500;
+            return isLandscape ? __buildLandscapePage() : _buildPortraitPage();
           },
-        ), //OrientationBuilder
+        ), //LayoutBuilder
       ),
     );
   }

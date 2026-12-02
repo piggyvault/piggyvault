@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:piggy_flutter/screens/home/transaction_summary_view.dart';
 import 'package:piggy_flutter/theme/theme.dart';
+import 'package:piggy_flutter/utils/adaptive_layout.dart';
 import 'package:piggy_flutter/widgets/common/common.dart';
 
 import 'overall_view.dart';
@@ -133,7 +134,7 @@ class _OverviewScreenState extends State<OverviewScreen>
           children: <Widget>[
             getMainListViewUI(),
             getAppBarUI(),
-            SizedBox(height: MediaQuery.of(context).padding.bottom),
+            SizedBox(height: MediaQuery.paddingOf(context).bottom),
           ],
         ),
       ),
@@ -152,9 +153,11 @@ class _OverviewScreenState extends State<OverviewScreen>
             padding: EdgeInsets.only(
               top:
                   AppBar().preferredSize.height +
-                  MediaQuery.of(context).padding.top +
+                  MediaQuery.paddingOf(context).top +
                   24,
-              bottom: 62 + MediaQuery.of(context).padding.bottom,
+              bottom:
+                  BottomBarInset.of(context) +
+                  MediaQuery.paddingOf(context).bottom,
             ),
             itemCount: listViews.length,
             scrollDirection: Axis.vertical,
@@ -200,7 +203,7 @@ class _OverviewScreenState extends State<OverviewScreen>
                   ),
                   child: Column(
                     children: <Widget>[
-                      SizedBox(height: MediaQuery.of(context).padding.top),
+                      SizedBox(height: MediaQuery.paddingOf(context).top),
                       Padding(
                         padding: EdgeInsets.only(
                           left: 16,
@@ -214,15 +217,19 @@ class _OverviewScreenState extends State<OverviewScreen>
                             Expanded(
                               child: Padding(
                                 padding: const EdgeInsets.all(8.0),
-                                child: Text(
-                                  'Overview',
-                                  textAlign: TextAlign.left,
-                                  style: TextStyle(
-                                    fontFamily: PiggyAppTheme.fontName,
-                                    fontWeight: FontWeight.w700,
-                                    fontSize: 22 + 6 - 6 * topBarOpacity,
-                                    letterSpacing: 1.2,
-                                    color: PiggyAppTheme.darkerText,
+                                child: FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  alignment: Alignment.centerLeft,
+                                  child: Text(
+                                    'Overview',
+                                    textAlign: TextAlign.left,
+                                    style: TextStyle(
+                                      fontFamily: PiggyAppTheme.fontName,
+                                      fontWeight: FontWeight.w700,
+                                      fontSize: 22 + 6 - 6 * topBarOpacity,
+                                      letterSpacing: 1.2,
+                                      color: PiggyAppTheme.darkerText,
+                                    ),
                                   ),
                                 ),
                               ),
@@ -258,6 +265,7 @@ class _OverviewScreenState extends State<OverviewScreen>
                                   Text(
                                     today,
                                     textAlign: TextAlign.left,
+                                    maxLines: 1,
                                     style: TextStyle(
                                       fontFamily: PiggyAppTheme.fontName,
                                       fontWeight: FontWeight.normal,

@@ -206,7 +206,7 @@ class _CategoryDetailPageState extends State<CategoryDetailPage>
                       padding: EdgeInsets.only(
                         top:
                             AppBar().preferredSize.height +
-                            MediaQuery.of(context).padding.top,
+                            MediaQuery.paddingOf(context).top,
                       ),
                       child: Column(
                         children: <Widget>[
@@ -395,7 +395,7 @@ class _CategoryDetailPageState extends State<CategoryDetailPage>
                   ),
                   child: Column(
                     children: <Widget>[
-                      SizedBox(height: MediaQuery.of(context).padding.top),
+                      SizedBox(height: MediaQuery.paddingOf(context).top),
                       Padding(
                         padding: EdgeInsets.only(
                           left: 16,
@@ -409,17 +409,21 @@ class _CategoryDetailPageState extends State<CategoryDetailPage>
                             Expanded(
                               child: Padding(
                                 padding: const EdgeInsets.all(8.0),
-                                child: AutoSizeText(
-                                  widget.category.name!,
-                                  textAlign: TextAlign.left,
-                                  style: TextStyle(
-                                    fontFamily: PiggyAppTheme.fontName,
-                                    fontWeight: FontWeight.w700,
-                                    fontSize: 22 + 6 - 6 * topBarOpacity,
-                                    letterSpacing: 1.2,
-                                    color: PiggyAppTheme.darkerText,
+                                child: FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  alignment: Alignment.centerLeft,
+                                  child: AutoSizeText(
+                                    widget.category.name!,
+                                    textAlign: TextAlign.left,
+                                    style: TextStyle(
+                                      fontFamily: PiggyAppTheme.fontName,
+                                      fontWeight: FontWeight.w700,
+                                      fontSize: 22 + 6 - 6 * topBarOpacity,
+                                      letterSpacing: 1.2,
+                                      color: PiggyAppTheme.darkerText,
+                                    ),
+                                    maxLines: 1,
                                   ),
-                                  maxLines: 1,
                                 ),
                               ),
                             ),

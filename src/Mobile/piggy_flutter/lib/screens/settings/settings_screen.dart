@@ -88,7 +88,7 @@ class _SettingsScreenState extends State<SettingsScreen>
           children: <Widget>[
             getMainListViewUI(),
             getAppBarUI(),
-            SizedBox(height: MediaQuery.of(context).padding.bottom),
+            SizedBox(height: MediaQuery.paddingOf(context).bottom),
           ],
         ),
       ),
@@ -179,9 +179,9 @@ class _SettingsScreenState extends State<SettingsScreen>
             padding: EdgeInsets.only(
               top:
                   AppBar().preferredSize.height +
-                  MediaQuery.of(context).padding.top +
+                  MediaQuery.paddingOf(context).top +
                   24,
-              bottom: 62 + MediaQuery.of(context).padding.bottom,
+              bottom: 62 + MediaQuery.paddingOf(context).bottom,
             ),
             itemCount: listViews.length,
             scrollDirection: Axis.vertical,
@@ -227,7 +227,7 @@ class _SettingsScreenState extends State<SettingsScreen>
                   ),
                   child: Column(
                     children: <Widget>[
-                      SizedBox(height: MediaQuery.of(context).padding.top),
+                      SizedBox(height: MediaQuery.paddingOf(context).top),
                       Padding(
                         padding: EdgeInsets.only(
                           left: 16,
@@ -241,15 +241,19 @@ class _SettingsScreenState extends State<SettingsScreen>
                             Expanded(
                               child: Padding(
                                 padding: const EdgeInsets.all(8.0),
-                                child: Text(
-                                  'Settings',
-                                  textAlign: TextAlign.left,
-                                  style: TextStyle(
-                                    fontFamily: PiggyAppTheme.fontName,
-                                    fontWeight: FontWeight.w700,
-                                    fontSize: 22 + 6 - 6 * topBarOpacity,
-                                    letterSpacing: 1.2,
-                                    color: PiggyAppTheme.darkerText,
+                                child: FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  alignment: Alignment.centerLeft,
+                                  child: Text(
+                                    'Settings',
+                                    textAlign: TextAlign.left,
+                                    style: TextStyle(
+                                      fontFamily: PiggyAppTheme.fontName,
+                                      fontWeight: FontWeight.w700,
+                                      fontSize: 22 + 6 - 6 * topBarOpacity,
+                                      letterSpacing: 1.2,
+                                      color: PiggyAppTheme.darkerText,
+                                    ),
                                   ),
                                 ),
                               ),

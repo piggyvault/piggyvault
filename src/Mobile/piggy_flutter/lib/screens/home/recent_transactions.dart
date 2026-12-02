@@ -8,6 +8,7 @@ import 'package:piggy_flutter/blocs/recent_transactions/bloc.dart';
 import 'package:piggy_flutter/models/models.dart';
 import 'package:piggy_flutter/models/transaction_group_item.dart';
 import 'package:piggy_flutter/theme/piggy_app_theme.dart';
+import 'package:piggy_flutter/utils/adaptive_layout.dart';
 import 'package:piggy_flutter/widgets/common/calendar_popup_view.dart';
 import 'package:piggy_flutter/widgets/common/common.dart';
 import 'package:piggy_flutter/widgets/common/empty_result_widget.dart';
@@ -97,7 +98,7 @@ class _RecentTransactionsPageState extends State<RecentTransactionsPage>
           children: <Widget>[
             getMainListViewUI(),
             getAppBarUI(),
-            SizedBox(height: MediaQuery.of(context).padding.bottom),
+            SizedBox(height: MediaQuery.paddingOf(context).bottom),
           ],
         ),
       ),
@@ -140,8 +141,11 @@ class _RecentTransactionsPageState extends State<RecentTransactionsPage>
                       padding: EdgeInsets.only(
                         top:
                             AppBar().preferredSize.height +
-                            MediaQuery.of(context).padding.top,
-                        bottom: 62 + MediaQuery.of(context).padding.bottom,
+                            MediaQuery.paddingOf(context).top,
+                        bottom: BottomBarInset.of(context) > 0
+                            ? BottomBarInset.of(context) +
+                                  MediaQuery.paddingOf(context).bottom
+                            : 0,
                       ),
                       child: Column(
                         children: <Widget>[
@@ -212,7 +216,7 @@ class _RecentTransactionsPageState extends State<RecentTransactionsPage>
                                       },
                                       child: SafeArea(
                                         top: false,
-                                        bottom: false,
+                                        bottom: BottomBarInset.of(context) == 0,
                                         child: Column(
                                           children: <Widget>[
                                             Expanded(
@@ -473,7 +477,7 @@ class _RecentTransactionsPageState extends State<RecentTransactionsPage>
                   ),
                   child: Column(
                     children: <Widget>[
-                      SizedBox(height: MediaQuery.of(context).padding.top),
+                      SizedBox(height: MediaQuery.paddingOf(context).top),
                       Padding(
                         padding: EdgeInsets.only(
                           left: 16,
@@ -487,15 +491,19 @@ class _RecentTransactionsPageState extends State<RecentTransactionsPage>
                             Expanded(
                               child: Padding(
                                 padding: const EdgeInsets.all(8.0),
-                                child: Text(
-                                  'Recent',
-                                  textAlign: TextAlign.left,
-                                  style: TextStyle(
-                                    fontFamily: PiggyAppTheme.fontName,
-                                    fontWeight: FontWeight.w700,
-                                    fontSize: 22 + 6 - 6 * topBarOpacity,
-                                    letterSpacing: 1.2,
-                                    color: PiggyAppTheme.darkerText,
+                                child: FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  alignment: Alignment.centerLeft,
+                                  child: Text(
+                                    'Recent',
+                                    textAlign: TextAlign.left,
+                                    style: TextStyle(
+                                      fontFamily: PiggyAppTheme.fontName,
+                                      fontWeight: FontWeight.w700,
+                                      fontSize: 22 + 6 - 6 * topBarOpacity,
+                                      letterSpacing: 1.2,
+                                      color: PiggyAppTheme.darkerText,
+                                    ),
                                   ),
                                 ),
                               ),

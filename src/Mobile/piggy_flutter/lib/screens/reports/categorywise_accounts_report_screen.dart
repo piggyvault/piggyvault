@@ -141,7 +141,7 @@ class _CategorywiseAccountsReportScreenState
                       padding: EdgeInsets.only(
                         top:
                             AppBar().preferredSize.height +
-                            MediaQuery.of(context).padding.top,
+                            MediaQuery.paddingOf(context).top,
                       ),
                       child: Column(
                         children: <Widget>[
@@ -522,7 +522,7 @@ class _CategorywiseAccountsReportScreenState
                   ),
                   child: Column(
                     children: <Widget>[
-                      SizedBox(height: MediaQuery.of(context).padding.top),
+                      SizedBox(height: MediaQuery.paddingOf(context).top),
                       Padding(
                         padding: EdgeInsets.only(
                           left: 16,
@@ -536,17 +536,21 @@ class _CategorywiseAccountsReportScreenState
                             Expanded(
                               child: Padding(
                                 padding: const EdgeInsets.all(8.0),
-                                child: AutoSizeText(
-                                  'Categorywise Accounts',
-                                  textAlign: TextAlign.left,
-                                  style: TextStyle(
-                                    fontFamily: PiggyAppTheme.fontName,
-                                    fontWeight: FontWeight.w700,
-                                    fontSize: 22 + 6 - 6 * topBarOpacity,
-                                    letterSpacing: 1.2,
-                                    color: PiggyAppTheme.darkerText,
+                                child: FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  alignment: Alignment.centerLeft,
+                                  child: AutoSizeText(
+                                    'Categorywise Accounts',
+                                    textAlign: TextAlign.left,
+                                    style: TextStyle(
+                                      fontFamily: PiggyAppTheme.fontName,
+                                      fontWeight: FontWeight.w700,
+                                      fontSize: 22 + 6 - 6 * topBarOpacity,
+                                      letterSpacing: 1.2,
+                                      color: PiggyAppTheme.darkerText,
+                                    ),
+                                    maxLines: 1,
                                   ),
-                                  maxLines: 1,
                                 ),
                               ),
                             ),

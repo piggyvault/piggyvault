@@ -37,177 +37,136 @@ class _BottomBarViewState extends State<BottomBarView>
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      alignment: AlignmentDirectional.bottomCenter,
-      children: <Widget>[
-        AnimatedBuilder(
-          animation: animationController,
-          builder: (BuildContext context, Widget? child) {
-            return Transform(
-              transform: Matrix4.translationValues(0.0, 0.0, 0.0),
-              child: PhysicalShape(
-                color: PiggyAppTheme.white,
-                elevation: 16.0,
-                clipper: TabClipper(
-                  radius:
-                      Tween<double>(begin: 0.0, end: 1.0)
-                          .animate(
-                            CurvedAnimation(
-                              parent: animationController,
-                              curve: Curves.fastOutSlowIn,
-                            ),
-                          )
-                          .value *
-                      38.0,
-                ),
-                child: Column(
-                  children: <Widget>[
-                    SizedBox(
-                      height: 62,
-                      child: Padding(
-                        padding: const EdgeInsets.only(
-                          left: 8,
-                          right: 8,
-                          top: 4,
-                        ),
-                        child: Row(
-                          children: <Widget>[
-                            Expanded(
-                              child: TabIcons(
-                                tabIconData: widget.tabIconsList![0],
-                                removeAllSelect: () {
-                                  setRemoveAllSelection(
-                                    widget.tabIconsList![0],
-                                  );
-                                  widget.changeIndex!(0);
-                                },
+    final padding = MediaQuery.paddingOf(context);
+
+    return Padding(
+      padding: EdgeInsets.only(left: padding.left, right: padding.right),
+      child: Stack(
+        alignment: AlignmentDirectional.bottomCenter,
+        children: <Widget>[
+          AnimatedBuilder(
+            animation: animationController,
+            builder: (BuildContext context, Widget? child) {
+              return Transform(
+                transform: Matrix4.translationValues(0.0, 0.0, 0.0),
+                child: PhysicalShape(
+                  color: PiggyAppTheme.white,
+                  elevation: 16.0,
+                  clipper: TabClipper(
+                    radius:
+                        Tween<double>(begin: 0.0, end: 1.0)
+                            .animate(
+                              CurvedAnimation(
+                                parent: animationController,
+                                curve: Curves.fastOutSlowIn,
                               ),
-                            ),
-                            Expanded(
-                              child: TabIcons(
-                                tabIconData: widget.tabIconsList![1],
-                                removeAllSelect: () {
-                                  setRemoveAllSelection(
-                                    widget.tabIconsList![1],
-                                  );
-                                  widget.changeIndex!(1);
-                                },
+                            )
+                            .value *
+                        38.0,
+                  ),
+                  child: Column(
+                    children: <Widget>[
+                      SizedBox(
+                        height: 62,
+                        child: Padding(
+                          padding: const EdgeInsets.only(
+                            left: 8,
+                            right: 8,
+                            top: 4,
+                          ),
+                          child: Row(
+                            children: <Widget>[
+                              Expanded(
+                                child: TabIcons(
+                                  tabIconData: widget.tabIconsList![0],
+                                  removeAllSelect: () {
+                                    setRemoveAllSelection(
+                                      widget.tabIconsList![0],
+                                    );
+                                    widget.changeIndex!(0);
+                                  },
+                                ),
                               ),
-                            ),
-                            SizedBox(
-                              width:
-                                  Tween<double>(begin: 0.0, end: 1.0)
-                                      .animate(
-                                        CurvedAnimation(
-                                          parent: animationController,
-                                          curve: Curves.fastOutSlowIn,
-                                        ),
-                                      )
-                                      .value *
-                                  64.0,
-                            ),
-                            Expanded(
-                              child: TabIcons(
-                                tabIconData: widget.tabIconsList![2],
-                                removeAllSelect: () {
-                                  setRemoveAllSelection(
-                                    widget.tabIconsList![2],
-                                  );
-                                  widget.changeIndex!(2);
-                                },
+                              Expanded(
+                                child: TabIcons(
+                                  tabIconData: widget.tabIconsList![1],
+                                  removeAllSelect: () {
+                                    setRemoveAllSelection(
+                                      widget.tabIconsList![1],
+                                    );
+                                    widget.changeIndex!(1);
+                                  },
+                                ),
                               ),
-                            ),
-                            Expanded(
-                              child: TabIcons(
-                                tabIconData: widget.tabIconsList![3],
-                                removeAllSelect: () {
-                                  setRemoveAllSelection(
-                                    widget.tabIconsList![3],
-                                  );
-                                  widget.changeIndex!(3);
-                                },
+                              SizedBox(
+                                width:
+                                    Tween<double>(begin: 0.0, end: 1.0)
+                                        .animate(
+                                          CurvedAnimation(
+                                            parent: animationController,
+                                            curve: Curves.fastOutSlowIn,
+                                          ),
+                                        )
+                                        .value *
+                                    64.0,
                               ),
-                            ),
-                          ],
+                              Expanded(
+                                child: TabIcons(
+                                  tabIconData: widget.tabIconsList![2],
+                                  removeAllSelect: () {
+                                    setRemoveAllSelection(
+                                      widget.tabIconsList![2],
+                                    );
+                                    widget.changeIndex!(2);
+                                  },
+                                ),
+                              ),
+                              Expanded(
+                                child: TabIcons(
+                                  tabIconData: widget.tabIconsList![3],
+                                  removeAllSelect: () {
+                                    setRemoveAllSelection(
+                                      widget.tabIconsList![3],
+                                    );
+                                    widget.changeIndex!(3);
+                                  },
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
-                    ),
-                    SizedBox(height: MediaQuery.of(context).padding.bottom),
-                  ],
+                      SizedBox(height: padding.bottom),
+                    ],
+                  ),
                 ),
-              ),
-            );
-          },
-        ),
-        Padding(
-          padding: EdgeInsets.only(
-            bottom: MediaQuery.of(context).padding.bottom,
+              );
+            },
           ),
-          child: SizedBox(
-            width: 38 * 2.0,
-            height: 38 + 62.0,
-            child: Container(
-              alignment: Alignment.topCenter,
-              color: Colors.transparent,
-              child: SizedBox(
-                width: 38 * 2.0,
-                height: 38 * 2.0,
-                child: Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: ScaleTransition(
-                    alignment: Alignment.center,
-                    scale: Tween<double>(begin: 0.0, end: 1.0).animate(
-                      CurvedAnimation(
-                        parent: animationController,
-                        curve: Curves.fastOutSlowIn,
-                      ),
-                    ),
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: PiggyAppTheme.nearlyDarkBlue,
-                        gradient: LinearGradient(
-                          colors: [
-                            PiggyAppTheme.nearlyDarkBlue,
-                            HexColor('#6A88E5'),
-                          ],
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                        ),
-                        shape: BoxShape.circle,
-                        boxShadow: <BoxShadow>[
-                          BoxShadow(
-                            color: PiggyAppTheme.nearlyDarkBlue.withOpacity(
-                              0.4,
-                            ),
-                            offset: const Offset(8.0, 16.0),
-                            blurRadius: 16.0,
-                          ),
-                        ],
-                      ),
-                      child: Material(
-                        color: Colors.transparent,
-                        child: InkWell(
-                          splashColor: Colors.white.withOpacity(0.1),
-                          highlightColor: Colors.transparent,
-                          focusColor: Colors.transparent,
-                          onTap: () {
-                            widget.addClick!();
-                          },
-                          child: const Icon(
-                            Icons.add,
-                            color: PiggyAppTheme.white,
-                            size: 32,
-                          ),
-                        ),
-                      ),
+          Padding(
+            padding: EdgeInsets.only(bottom: padding.bottom),
+            child: SizedBox(
+              width: 38 * 2.0,
+              height: 38 + 62.0,
+              child: Container(
+                alignment: Alignment.topCenter,
+                color: Colors.transparent,
+                child: SizedBox(
+                  width: 38 * 2.0,
+                  height: 38 * 2.0,
+                  child: Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: AddButton(
+                      animationController: animationController,
+                      onTap: () => widget.addClick!(),
                     ),
                   ),
                 ),
               ),
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 
@@ -221,6 +180,65 @@ class _BottomBarViewState extends State<BottomBarView>
         }
       });
     });
+  }
+}
+
+class AddButton extends StatelessWidget {
+  const AddButton({
+    super.key,
+    required this.animationController,
+    required this.onTap,
+  });
+
+  final AnimationController animationController;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox.square(
+      dimension: 60,
+      child: ScaleTransition(
+        alignment: Alignment.center,
+        scale: Tween<double>(begin: 0.0, end: 1.0).animate(
+          CurvedAnimation(
+            parent: animationController,
+            curve: Curves.fastOutSlowIn,
+          ),
+        ),
+        child: Container(
+          decoration: BoxDecoration(
+            color: PiggyAppTheme.nearlyDarkBlue,
+            gradient: LinearGradient(
+              colors: [PiggyAppTheme.nearlyDarkBlue, HexColor('#6A88E5')],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+            ),
+            shape: BoxShape.circle,
+            boxShadow: <BoxShadow>[
+              BoxShadow(
+                color: PiggyAppTheme.nearlyDarkBlue.withOpacity(0.4),
+                offset: const Offset(8.0, 16.0),
+                blurRadius: 16.0,
+              ),
+            ],
+          ),
+          child: Material(
+            color: Colors.transparent,
+            child: InkWell(
+              splashColor: Colors.white.withOpacity(0.1),
+              highlightColor: Colors.transparent,
+              focusColor: Colors.transparent,
+              onTap: onTap,
+              child: const Icon(
+                Icons.add,
+                color: PiggyAppTheme.white,
+                size: 32,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }
 

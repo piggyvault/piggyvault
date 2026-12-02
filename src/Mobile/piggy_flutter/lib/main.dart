@@ -16,6 +16,7 @@ import 'package:piggy_flutter/screens/home/home_screen.dart';
 import 'package:piggy_flutter/screens/intro_views/intro_views.dart';
 import 'package:piggy_flutter/splash/splash.dart';
 import 'package:piggy_flutter/theme/piggy_app_theme.dart';
+import 'package:piggy_flutter/utils/adaptive_layout.dart';
 import 'package:piggy_flutter/utils/uidata.dart';
 import 'package:http/http.dart' as http;
 import 'package:timezone/data/latest_all.dart' as tz;
@@ -177,6 +178,10 @@ class App extends StatelessWidget {
       ],
       child: MaterialApp(
         title: 'Piggy',
+        builder: (context, child) => AdaptiveFrame(
+          backgroundColor: PiggyAppTheme.background,
+          child: child ?? const SizedBox.shrink(),
+        ),
         theme: ThemeData(
           primarySwatch: Colors.blue,
           textTheme: PiggyAppTheme.textTheme,

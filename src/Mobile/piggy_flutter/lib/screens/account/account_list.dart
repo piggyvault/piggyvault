@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:piggy_flutter/blocs/accounts/accounts.dart';
 import 'package:piggy_flutter/screens/account/account_group_list.dart';
 import 'package:piggy_flutter/theme/theme.dart';
+import 'package:piggy_flutter/utils/adaptive_layout.dart';
 
 class AccountListPage extends StatefulWidget {
   const AccountListPage({Key? key, required this.animationController})
@@ -83,7 +84,7 @@ class _AccountListPageState extends State<AccountListPage>
           children: <Widget>[
             getMainListViewUI(),
             getAppBarUI(),
-            SizedBox(height: MediaQuery.of(context).padding.bottom),
+            SizedBox(height: MediaQuery.paddingOf(context).bottom),
           ],
         ),
       ),
@@ -126,8 +127,11 @@ class _AccountListPageState extends State<AccountListPage>
                       padding: EdgeInsets.only(
                         top:
                             AppBar().preferredSize.height +
-                            MediaQuery.of(context).padding.top,
-                        bottom: 62 + MediaQuery.of(context).padding.bottom,
+                            MediaQuery.paddingOf(context).top,
+                        bottom: BottomBarInset.of(context) > 0
+                            ? BottomBarInset.of(context) +
+                                  MediaQuery.paddingOf(context).bottom
+                            : 0,
                       ),
                       child: BlocBuilder<AccountsBloc, AccountsState>(
                         builder: (BuildContext context, AccountsState state) {
@@ -213,7 +217,7 @@ class _AccountListPageState extends State<AccountListPage>
                   ),
                   child: Column(
                     children: <Widget>[
-                      SizedBox(height: MediaQuery.of(context).padding.top),
+                      SizedBox(height: MediaQuery.paddingOf(context).top),
                       Padding(
                         padding: EdgeInsets.only(
                           left: 16,
@@ -227,15 +231,19 @@ class _AccountListPageState extends State<AccountListPage>
                             Expanded(
                               child: Padding(
                                 padding: const EdgeInsets.all(8.0),
-                                child: Text(
-                                  'Accounts',
-                                  textAlign: TextAlign.left,
-                                  style: TextStyle(
-                                    fontFamily: PiggyAppTheme.fontName,
-                                    fontWeight: FontWeight.w700,
-                                    fontSize: 22 + 6 - 6 * topBarOpacity,
-                                    letterSpacing: 1.2,
-                                    color: PiggyAppTheme.darkerText,
+                                child: FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  alignment: Alignment.centerLeft,
+                                  child: Text(
+                                    'Accounts',
+                                    textAlign: TextAlign.left,
+                                    style: TextStyle(
+                                      fontFamily: PiggyAppTheme.fontName,
+                                      fontWeight: FontWeight.w700,
+                                      fontSize: 22 + 6 - 6 * topBarOpacity,
+                                      letterSpacing: 1.2,
+                                      color: PiggyAppTheme.darkerText,
+                                    ),
                                   ),
                                 ),
                               ),

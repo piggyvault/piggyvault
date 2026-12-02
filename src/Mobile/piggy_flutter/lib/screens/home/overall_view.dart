@@ -81,58 +81,48 @@ class OverallView extends StatelessWidget {
                                     ),
                                   ),
                                 ),
-                                Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  crossAxisAlignment: CrossAxisAlignment.center,
-                                  children: <Widget>[
-                                    Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.center,
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.end,
-                                      children: <Widget>[
-                                        Padding(
-                                          padding: const EdgeInsets.only(
-                                            left: 4,
-                                            bottom: 3,
-                                          ),
-                                          child: Text(
-                                            state.summary.userNetWorth
-                                                .toMoney(),
-                                            textAlign: TextAlign.center,
-                                            style: const TextStyle(
-                                              fontFamily:
-                                                  PiggyAppTheme.fontName,
-                                              fontWeight: FontWeight.w600,
-                                              fontSize: 32,
-                                              color:
-                                                  PiggyAppTheme.nearlyDarkBlue,
-                                            ),
+                                FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  alignment: Alignment.centerLeft,
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    crossAxisAlignment: CrossAxisAlignment.end,
+                                    children: <Widget>[
+                                      Padding(
+                                        padding: const EdgeInsets.only(
+                                          left: 4,
+                                          bottom: 3,
+                                        ),
+                                        child: Text(
+                                          state.summary.userNetWorth.toMoney(),
+                                          textAlign: TextAlign.center,
+                                          style: const TextStyle(
+                                            fontFamily: PiggyAppTheme.fontName,
+                                            fontWeight: FontWeight.w600,
+                                            fontSize: 32,
+                                            color: PiggyAppTheme.nearlyDarkBlue,
                                           ),
                                         ),
-                                        Padding(
-                                          padding: const EdgeInsets.only(
-                                            left: 8,
-                                            bottom: 8,
-                                          ),
-                                          child: Text(
-                                            state.summary.currencySymbol!,
-                                            textAlign: TextAlign.center,
-                                            style: const TextStyle(
-                                              fontFamily:
-                                                  PiggyAppTheme.fontName,
-                                              fontWeight: FontWeight.w500,
-                                              fontSize: 18,
-                                              letterSpacing: -0.2,
-                                              color:
-                                                  PiggyAppTheme.nearlyDarkBlue,
-                                            ),
+                                      ),
+                                      Padding(
+                                        padding: const EdgeInsets.only(
+                                          left: 8,
+                                          bottom: 8,
+                                        ),
+                                        child: Text(
+                                          state.summary.currencySymbol!,
+                                          textAlign: TextAlign.center,
+                                          style: const TextStyle(
+                                            fontFamily: PiggyAppTheme.fontName,
+                                            fontWeight: FontWeight.w500,
+                                            fontSize: 18,
+                                            letterSpacing: -0.2,
+                                            color: PiggyAppTheme.nearlyDarkBlue,
                                           ),
                                         ),
-                                      ],
-                                    ),
-                                  ],
+                                      ),
+                                    ],
+                                  ),
                                 ),
                               ],
                             ),
@@ -169,15 +159,19 @@ class OverallView extends StatelessWidget {
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
                                     children: <Widget>[
-                                      Text(
-                                        '${state.summary.tenantNetWorth.toMoney()} ${state.summary.currencySymbol}',
-                                        textAlign: TextAlign.center,
-                                        style: const TextStyle(
-                                          fontFamily: PiggyAppTheme.fontName,
-                                          fontWeight: FontWeight.w500,
-                                          fontSize: 16,
-                                          letterSpacing: -0.2,
-                                          color: PiggyAppTheme.darkText,
+                                      FittedBox(
+                                        fit: BoxFit.scaleDown,
+                                        alignment: Alignment.centerLeft,
+                                        child: Text(
+                                          '${state.summary.tenantNetWorth.toMoney()} ${state.summary.currencySymbol}',
+                                          textAlign: TextAlign.center,
+                                          style: const TextStyle(
+                                            fontFamily: PiggyAppTheme.fontName,
+                                            fontWeight: FontWeight.w500,
+                                            fontSize: 16,
+                                            letterSpacing: -0.2,
+                                            color: PiggyAppTheme.darkText,
+                                          ),
                                         ),
                                       ),
                                       Padding(

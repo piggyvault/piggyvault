@@ -338,7 +338,7 @@ class _CustomCalendarViewState extends State<CustomCalendarView> {
                                       ? Colors.black
                                       : Colors.grey.withOpacity(0.6),
                                   fontSize:
-                                      MediaQuery.of(context).size.width > 360
+                                      MediaQuery.sizeOf(context).width > 360
                                       ? 18
                                       : 16,
                                   fontWeight: getIsItStartAndEndDate(date)

@@ -202,7 +202,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
       if (sharedData == null || !mounted) return;
 
       await Navigator.of(context).push(
-        MaterialPageRoute<DismissDialogAction>(
+        transactionFormRoute<DismissDialogAction>(
           builder: (_) => TransactionFormPage(
             transactionsBloc: BlocProvider.of<TransactionBloc>(context),
             description: sharedData,
@@ -267,7 +267,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
       return;
     }
     Navigator.of(context).push(
-      MaterialPageRoute<DismissDialogAction>(
+      transactionFormRoute<DismissDialogAction>(
         builder: (_) => TransactionFormPage(
           transactionsBloc: BlocProvider.of<TransactionBloc>(context),
         ),

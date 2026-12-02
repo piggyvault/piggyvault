@@ -17,12 +17,11 @@ class AddTransactionFab extends StatelessWidget {
       onPressed: () async {
         await Navigator.push(
           context,
-          MaterialPageRoute<DismissDialogAction>(
+          transactionFormRoute<DismissDialogAction>(
             builder: (BuildContext context) => TransactionFormPage(
               transactionsBloc: BlocProvider.of<TransactionBloc>(context),
               account: account,
             ),
-            fullscreenDialog: true,
           ),
         );
       },

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:piggy_flutter/utils/uidata.dart';
 
 class MyAboutTile extends StatelessWidget {
@@ -25,4 +25,6 @@ class MyAboutTile extends StatelessWidget {
       child: Image.asset('graphics/logo.png'),
     ),
   );
+
+  MyAboutTile({super.key});
 }

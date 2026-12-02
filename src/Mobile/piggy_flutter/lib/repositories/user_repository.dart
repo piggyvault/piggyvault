@@ -10,21 +10,25 @@ class UserRepository {
   final PiggyApiClient piggyApiClient;
 
   UserRepository({required this.piggyApiClient})
-      : assert(piggyApiClient != null);
+    : assert(piggyApiClient != null);
 
-  Future<String?> authenticate(
-      {required String tenancyName,
-      required String usernameOrEmailAddress,
-      required String password}) async {
-    final isTenantAvailableResult =
-        await piggyApiClient.isTenantAvailable(tenancyName);
+  Future<String?> authenticate({
+    required String tenancyName,
+    required String usernameOrEmailAddress,
+    required String password,
+  }) async {
+    final isTenantAvailableResult = await piggyApiClient.isTenantAvailable(
+      tenancyName,
+    );
 
     if (isTenantAvailableResult.state == 1) {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setInt(UIData.tenantId, isTenantAvailableResult.tenantId!);
 
       final authenticateResult = await piggyApiClient.authenticate(
-          usernameOrEmailAddress: usernameOrEmailAddress, password: password);
+        usernameOrEmailAddress: usernameOrEmailAddress,
+        password: password,
+      );
 
       return authenticateResult.accessToken;
     }

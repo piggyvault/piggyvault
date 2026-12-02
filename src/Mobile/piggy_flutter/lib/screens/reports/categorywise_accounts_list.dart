@@ -6,8 +6,8 @@ import 'package:piggy_flutter/utils/common.dart';
 
 class CategorywiseAccountsList extends StatelessWidget {
   CategorywiseAccountsList({Key? key, required this.items, bool? visible})
-      : visible = visible ?? items.isNotEmpty,
-        super(key: key);
+    : visible = visible ?? items.isNotEmpty,
+      super(key: key);
 
   final List<CategoryReportGroupedListItem> items;
   final DateFormat formatter = DateFormat("EEE, MMM d, ''yy");
@@ -17,8 +17,12 @@ class CategorywiseAccountsList extends StatelessWidget {
   Widget build(BuildContext context) {
     final List<Widget> groupedItems = [];
 
-    groupedItems.addAll(items.map((CategoryReportGroupedListItem item) =>
-        buildGroupedItemTile(context, item)));
+    groupedItems.addAll(
+      items.map(
+        (CategoryReportGroupedListItem item) =>
+            buildGroupedItemTile(context, item),
+      ),
+    );
 
     return AnimatedOpacity(
       duration: const Duration(milliseconds: 300),
@@ -31,12 +35,13 @@ class CategorywiseAccountsList extends StatelessWidget {
   }
 
   ExpansionTile buildGroupedItemTile(
-      BuildContext context, CategoryReportGroupedListItem item) {
-    final Iterable<Widget> accounts = item.accounts
-        .map((CategoryReportGroupedListItemAccount account) => buildAccountList(
-              context,
-              account,
-            ));
+    BuildContext context,
+    CategoryReportGroupedListItem item,
+  ) {
+    final Iterable<Widget> accounts = item.accounts.map(
+      (CategoryReportGroupedListItemAccount account) =>
+          buildAccountList(context, account),
+    );
 
     return ExpansionTile(
       key: PageStorageKey<String?>(item.categoryName),
@@ -44,10 +49,13 @@ class CategorywiseAccountsList extends StatelessWidget {
         mainAxisSize: MainAxisSize.max,
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: <Widget>[
-          Text('${item.categoryName}',
-              style: Theme.of(context).textTheme.headline6!.copyWith(
-                  fontSize: 16.0,
-                  color: Theme.of(context).colorScheme.secondary)),
+          Text(
+            '${item.categoryName}',
+            style: Theme.of(context).textTheme.titleLarge!.copyWith(
+              fontSize: 16.0,
+              color: Theme.of(context).colorScheme.secondary,
+            ),
+          ),
           Row(
             children: <Widget>[
               // Chip(
@@ -59,9 +67,9 @@ class CategorywiseAccountsList extends StatelessWidget {
                   '${item.totalAmountInDefaultCurrency.toMoney()} Rs',
                 ),
                 backgroundColor: Colors.red.shade100,
-              )
+              ),
             ],
-          )
+          ),
         ],
       ),
       initiallyExpanded: true,
@@ -70,15 +78,14 @@ class CategorywiseAccountsList extends StatelessWidget {
   }
 
   MergeSemantics buildAccountList(
-      BuildContext context, CategoryReportGroupedListItemAccount account) {
+    BuildContext context,
+    CategoryReportGroupedListItemAccount account,
+  ) {
     final TextTheme textTheme = Theme.of(context).textTheme;
     return MergeSemantics(
       child: ListTile(
         dense: true,
-        title: Text(
-          account.accountName!,
-          style: textTheme.bodyText1,
-        ),
+        title: Text(account.accountName!, style: textTheme.bodyLarge),
         subtitle: Text(
           '${account.amountInDefaultCurrency.toMoney()}',
           style: TextStyle(
@@ -87,9 +94,7 @@ class CategorywiseAccountsList extends StatelessWidget {
             fontWeight: FontWeight.w300,
           ),
         ),
-        trailing: Text(
-          '${account.amount.toMoney()} ${account.currencyCode}',
-        ),
+        trailing: Text('${account.amount.toMoney()} ${account.currencyCode}'),
       ),
     );
   }

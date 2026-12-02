@@ -7,9 +7,5 @@ class SlideUpdate {
   final SlideDirection? direction;
   final double? slidePercent;
 
-  SlideUpdate(
-    this.direction,
-    this.slidePercent,
-    this.updateType,
-  );
+  SlideUpdate(this.direction, this.slidePercent, this.updateType);
 }

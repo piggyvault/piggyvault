@@ -8,12 +8,8 @@ class MyAboutTile extends StatelessWidget {
       applicationIcon: logo,
       icon: Icon(Icons.info_outline),
       aboutBoxChildren: <Widget>[
-        SizedBox(
-          height: 10.0,
-        ),
-        Text(
-          "Developed By @AbhithRajan",
-        ),
+        SizedBox(height: 10.0),
+        Text("Developed By @AbhithRajan"),
       ],
       applicationName: UIData.appName,
       applicationVersion: UIData.appVersion,

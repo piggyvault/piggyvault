@@ -1,9 +1,11 @@
 import 'dart:async';
 import 'dart:convert';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_font_icons/flutter_font_icons.dart';
-import 'package:flutter_neumorphic/flutter_neumorphic.dart';
+import 'package:flutter_neumorphic_plus/flutter_neumorphic.dart';
 import 'package:flutter_iconpicker/flutter_iconpicker.dart';
+import 'package:flutter_iconpicker/Models/configuration.dart';
 import 'package:piggy_flutter/blocs/categories/categories.dart';
 import 'package:piggy_flutter/models/category.dart';
 import 'package:piggy_flutter/utils/uidata.dart';
@@ -34,15 +36,18 @@ class CategoryFormPageState extends State<CategoryFormPage> {
 
   TextEditingController? _categoryNameFieldController;
 
-  Icon? _icon;
+  IconPickerIcon? _icon;
 
-  _pickIcon() async {
-    IconData? icon = await FlutterIconPicker.showIconPicker(context,
-        iconPackModes: [IconPack.fontAwesomeIcons]);
+  Future<void> _pickIcon() async {
+    final IconPickerIcon? icon = await showIconPicker(
+      context,
+      configuration: const SinglePickerConfiguration(
+        iconPackModes: [IconPack.fontAwesomeIcons],
+      ),
+    );
 
     if (icon != null) {
-      _icon = Icon(icon);
-      setState(() {});
+      setState(() => _icon = icon);
     }
   }
 
@@ -52,14 +57,18 @@ class CategoryFormPageState extends State<CategoryFormPage> {
 
     if (widget.category == null) {
       _categoryNameFieldController = TextEditingController();
-      _icon = Icon(deserializeIcon(Map<String, dynamic>.from(
-          json.decode('{"pack":"fontAwesomeIcons","key":"question"}'))));
-      setState(() {});
+      _icon = deserializeIcon(
+        Map<String, dynamic>.from(
+          json.decode('{"pack":"fontAwesomeIcons","key":"question"}'),
+        ),
+      );
     } else {
-      _categoryNameFieldController =
-          TextEditingController(text: widget.category!.name);
-      _icon = Icon(deserializeIcon(
-          Map<String, dynamic>.from(json.decode(widget.category!.icon!))));
+      _categoryNameFieldController = TextEditingController(
+        text: widget.category!.name,
+      );
+      _icon = deserializeIcon(
+        Map<String, dynamic>.from(json.decode(widget.category!.icon!)),
+      );
     }
   }
 
@@ -83,9 +92,7 @@ class CategoryFormPageState extends State<CategoryFormPage> {
       child: ScaffoldMessenger(
         key: scaffoldMessengerKey,
         child: Scaffold(
-          appBar: NeumorphicAppBar(
-            title: Text(widget.title),
-          ),
+          appBar: NeumorphicAppBar(title: Text(widget.title)),
           body: BlocListener<CategoriesBloc, CategoriesState>(
             listener: (BuildContext context, CategoriesState state) {
               if (state is CategorySaveFailure) {
@@ -104,9 +111,10 @@ class CategoryFormPageState extends State<CategoryFormPage> {
               if (state is CategorySaved) {
                 hideProgress(context);
                 showSuccess(
-                    context: context,
-                    message: UIData.success,
-                    icon: MaterialCommunityIcons.check);
+                  context: context,
+                  message: UIData.success,
+                  icon: MaterialCommunityIcons.check,
+                );
               }
             },
             child: DropdownButtonHideUnderline(
@@ -126,12 +134,15 @@ class CategoryFormPageState extends State<CategoryFormPage> {
                           children: <Widget>[
                             Material(
                               child: Container(
-                                margin:
-                                    const EdgeInsets.symmetric(horizontal: 1.0),
+                                margin: const EdgeInsets.symmetric(
+                                  horizontal: 1.0,
+                                ),
                                 child: IconButton(
                                   icon: AnimatedSwitcher(
                                     duration: const Duration(milliseconds: 300),
-                                    child: _icon,
+                                    child: _icon == null
+                                        ? const SizedBox.shrink()
+                                        : Icon(_icon!.data),
                                   ),
                                   onPressed: _pickIcon,
                                   color: Colors.blueGrey,
@@ -140,9 +151,7 @@ class CategoryFormPageState extends State<CategoryFormPage> {
                               color: Colors.white,
                             ),
                             const SizedBox(width: 10.0),
-                            Flexible(
-                              child: _categoryField(theme),
-                            ),
+                            Flexible(child: _categoryField(theme)),
                           ],
                         ),
                         width: double.infinity,
@@ -152,21 +161,28 @@ class CategoryFormPageState extends State<CategoryFormPage> {
                         style: NeumorphicStyle(
                           shape: NeumorphicShape.flat,
                           boxShape: NeumorphicBoxShape.roundRect(
-                              BorderRadius.circular(12)),
+                            BorderRadius.circular(12),
+                          ),
                         ),
                         padding: const EdgeInsets.symmetric(
-                            vertical: 18, horizontal: 18),
+                          vertical: 18,
+                          horizontal: 18,
+                        ),
                         child: const Center(
-                          child: Text("SAVE",
-                              style: TextStyle(fontWeight: FontWeight.w800)),
+                          child: Text(
+                            "SAVE",
+                            style: TextStyle(fontWeight: FontWeight.w800),
+                          ),
                         ),
                         onPressed: () {
                           saveCategory();
                         },
                       ),
                       const SizedBox(height: 24.0),
-                      Text('* all fields are mandatory',
-                          style: Theme.of(context).textTheme.caption),
+                      Text(
+                        '* all fields are mandatory',
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
                     ].toList(),
                   ),
                 ),
@@ -194,7 +210,7 @@ class CategoryFormPageState extends State<CategoryFormPage> {
           border: OutlineInputBorder(),
           // errorText: snapshot.error
         ),
-        style: theme.textTheme.headline5,
+        style: theme.textTheme.headlineSmall,
       ),
     );
   }
@@ -204,14 +220,16 @@ class CategoryFormPageState extends State<CategoryFormPage> {
 
     if (widget.category == null) {
       category = Category(
-          id: null, icon: '{"pack":"fontAwesomeIcons","key":"question"}');
+        id: null,
+        icon: '{"pack":"fontAwesomeIcons","key":"question"}',
+      );
     } else {
       category = widget.category;
     }
 
     category!.name = _categoryNameFieldController!.text;
     if (_icon != null) {
-      category.icon = json.encode(serializeIcon(_icon!.icon!));
+      category.icon = json.encode(serializeIcon(_icon!));
     }
     widget.categoriesBloc.add(CategorySave(category: category));
   }
@@ -220,8 +238,9 @@ class CategoryFormPageState extends State<CategoryFormPage> {
     if (!_formWasEdited) return true;
 
     final ThemeData theme = Theme.of(context);
-    final TextStyle dialogTextStyle = theme.textTheme.subtitle1!
-        .copyWith(color: theme.textTheme.caption!.color);
+    final TextStyle dialogTextStyle = theme.textTheme.titleMedium!.copyWith(
+      color: theme.textTheme.bodySmall!.color,
+    );
 
     return await (showDialog<bool>(
           context: context,
@@ -230,17 +249,21 @@ class CategoryFormPageState extends State<CategoryFormPage> {
               content: Text('Discard unsaved changes?', style: dialogTextStyle),
               actions: <Widget>[
                 TextButton(
-                    child: const Text('CANCEL'),
-                    onPressed: () {
-                      Navigator.of(context).pop(
-                          false); // Pops the confirmation dialog but not the page.
-                    }),
+                  child: const Text('CANCEL'),
+                  onPressed: () {
+                    Navigator.of(context).pop(
+                      false,
+                    ); // Pops the confirmation dialog but not the page.
+                  },
+                ),
                 TextButton(
-                    child: const Text('DISCARD'),
-                    onPressed: () {
-                      Navigator.of(context).pop(
-                          true); // Returning true to _onWillPop will pop again.
-                    })
+                  child: const Text('DISCARD'),
+                  onPressed: () {
+                    Navigator.of(
+                      context,
+                    ).pop(true); // Returning true to _onWillPop will pop again.
+                  },
+                ),
               ],
             );
           },
@@ -249,9 +272,8 @@ class CategoryFormPageState extends State<CategoryFormPage> {
   }
 
   void showInSnackBar(String value) {
-    scaffoldMessengerKey.currentState!.showSnackBar(SnackBar(
-      content: Text(value),
-      backgroundColor: Colors.red,
-    ));
+    scaffoldMessengerKey.currentState!.showSnackBar(
+      SnackBar(content: Text(value), backgroundColor: Colors.red),
+    );
   }
 }

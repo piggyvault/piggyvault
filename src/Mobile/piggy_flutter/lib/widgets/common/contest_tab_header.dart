@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
 
 class ContestTabHeader extends SliverPersistentHeaderDelegate {
-  ContestTabHeader(
-    this.searchUI,
-  );
+  ContestTabHeader(this.searchUI);
   final Widget searchUI;
 
   @override
   Widget build(
-      BuildContext context, double shrinkOffset, bool overlapsContent) {
+    BuildContext context,
+    double shrinkOffset,
+    bool overlapsContent,
+  ) {
     return searchUI;
   }
 

@@ -8,7 +8,7 @@ class ChangeDefaultCurrency extends SettingsEvent {
   final String currencyCode;
 
   ChangeDefaultCurrency({required this.currencyCode})
-      : assert(currencyCode != null);
+    : assert(currencyCode != null);
 
   @override
   List<Object> get props => [currencyCode];

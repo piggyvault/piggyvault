@@ -11,28 +11,29 @@ class TransactionSummary {
   int? totalFamilyTransactionsCount = 0;
 
   TransactionSummary(
-      this.tenantNetWorth,
-      this.userNetWorth,
-      this.tenantIncome,
-      this.userIncome,
-      this.userExpense,
-      this.tenantExpense,
-      this.tenantSaved,
-      this.userSaved,
-      this.networthPercentage,
-      this.currencySymbol,
-      this.totalFamilyTransactionsCount);
+    this.tenantNetWorth,
+    this.userNetWorth,
+    this.tenantIncome,
+    this.userIncome,
+    this.userExpense,
+    this.tenantExpense,
+    this.tenantSaved,
+    this.userSaved,
+    this.networthPercentage,
+    this.currencySymbol,
+    this.totalFamilyTransactionsCount,
+  );
 
   TransactionSummary.fromJson(Map<String, dynamic> json)
-      : tenantNetWorth = json['tenantNetWorth'],
-        userNetWorth = json['userNetWorth'],
-        tenantIncome = json['tenantIncome'],
-        userIncome = json['userIncome'],
-        tenantExpense = json['tenantExpense'],
-        userExpense = json['userExprense'],
-        tenantSaved = json['tenantSaved'],
-        userSaved = json['userSaved'],
-        networthPercentage = json['netWorthPercentage'],
-        currencySymbol = json['currencySymbol'],
-        totalFamilyTransactionsCount = json['totalFamilyTransactionsCount'];
+    : tenantNetWorth = json['tenantNetWorth'],
+      userNetWorth = json['userNetWorth'],
+      tenantIncome = json['tenantIncome'],
+      userIncome = json['userIncome'],
+      tenantExpense = json['tenantExpense'],
+      userExpense = json['userExprense'],
+      tenantSaved = json['tenantSaved'],
+      userSaved = json['userSaved'],
+      networthPercentage = json['netWorthPercentage'],
+      currencySymbol = json['currencySymbol'],
+      totalFamilyTransactionsCount = json['totalFamilyTransactionsCount'];
 }

@@ -21,11 +21,7 @@ class SettingsGroupHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.only(
-        left: 15,
-        right: 15,
-        bottom: 6,
-      ),
+      padding: EdgeInsets.only(left: 15, right: 15, bottom: 6),
       child: Text(
         title.toUpperCase(),
         style: TextStyle(
@@ -46,11 +42,7 @@ class SettingsGroupFooter extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.only(
-        left: 15,
-        right: 15,
-        top: 7.5,
-      ),
+      padding: EdgeInsets.only(left: 15, right: 15, top: 7.5),
       child: Text(
         title,
         style: TextStyle(
@@ -64,12 +56,9 @@ class SettingsGroupFooter extends StatelessWidget {
 }
 
 class SettingsGroup extends StatelessWidget {
-  SettingsGroup({
-    required this.items,
-    this.header,
-    this.footer,
-  })  : assert(items != null),
-        assert(items.isNotEmpty);
+  SettingsGroup({required this.items, this.header, this.footer})
+    : assert(items != null),
+      assert(items.isNotEmpty);
 
   final List<SettingsItem> items;
   final Widget? header;
@@ -80,10 +69,12 @@ class SettingsGroup extends StatelessWidget {
     final dividedItems = <Widget>[items[0]];
 
     for (int i = 1; i < items.length; i++) {
-      dividedItems.add(Container(
-        // color: Styles.settingsLineation,
-        height: 0.3,
-      ));
+      dividedItems.add(
+        Container(
+          // color: Styles.settingsLineation,
+          height: 0.3,
+        ),
+      );
       dividedItems.add(items[i]);
     }
 

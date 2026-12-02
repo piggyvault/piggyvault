@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:piggy_flutter/blocs/accounts/accounts.dart';
@@ -7,7 +8,7 @@ import 'package:piggy_flutter/theme/theme.dart';
 
 class AccountListPage extends StatefulWidget {
   const AccountListPage({Key? key, required this.animationController})
-      : super(key: key);
+    : super(key: key);
   final AnimationController? animationController;
 
   @override
@@ -34,9 +35,12 @@ class _AccountListPageState extends State<AccountListPage>
       ),
     );
 
-    listAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(CurvedAnimation(
+    listAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
+      CurvedAnimation(
         parent: widget.animationController!,
-        curve: const Interval(0.5, 1.0, curve: Curves.fastOutSlowIn)));
+        curve: const Interval(0.5, 1.0, curve: Curves.fastOutSlowIn),
+      ),
+    );
 
     scrollController.addListener(() {
       if (scrollController.offset >= 24) {
@@ -79,9 +83,7 @@ class _AccountListPageState extends State<AccountListPage>
           children: <Widget>[
             getMainListViewUI(),
             getAppBarUI(),
-            SizedBox(
-              height: MediaQuery.of(context).padding.bottom,
-            )
+            SizedBox(height: MediaQuery.of(context).padding.bottom),
           ],
         ),
       ),
@@ -108,7 +110,10 @@ class _AccountListPageState extends State<AccountListPage>
                 opacity: listAnimation,
                 child: Transform(
                   transform: Matrix4.translationValues(
-                      0.0, 30 * (1.0 - listAnimation.value), 0.0),
+                    0.0,
+                    30 * (1.0 - listAnimation.value),
+                    0.0,
+                  ),
                   child: InkWell(
                     splashColor: Colors.transparent,
                     focusColor: Colors.transparent,
@@ -119,7 +124,8 @@ class _AccountListPageState extends State<AccountListPage>
                     },
                     child: Padding(
                       padding: EdgeInsets.only(
-                        top: AppBar().preferredSize.height +
+                        top:
+                            AppBar().preferredSize.height +
                             MediaQuery.of(context).padding.top,
                         bottom: 62 + MediaQuery.of(context).padding.bottom,
                       ),
@@ -127,7 +133,8 @@ class _AccountListPageState extends State<AccountListPage>
                         builder: (BuildContext context, AccountsState state) {
                           if (state is AccountsLoading) {
                             return const Center(
-                                child: CircularProgressIndicator());
+                              child: CircularProgressIndicator(),
+                            );
                           }
 
                           if (state is AccountsLoaded) {
@@ -145,15 +152,17 @@ class _AccountListPageState extends State<AccountListPage>
                                 controller: scrollController,
                                 children: <Widget>[
                                   AccountGroupList(
-                                      animationController:
-                                          widget.animationController,
-                                      accounts: state.userAccounts,
-                                      title: 'Your Accounts'),
+                                    animationController:
+                                        widget.animationController,
+                                    accounts: state.userAccounts,
+                                    title: 'Your Accounts',
+                                  ),
                                   AccountGroupList(
-                                      animationController:
-                                          widget.animationController,
-                                      accounts: state.familyAccounts,
-                                      title: 'Family Accounts')
+                                    animationController:
+                                        widget.animationController,
+                                    accounts: state.familyAccounts,
+                                    title: 'Family Accounts',
+                                  ),
                                 ],
                               ),
                             );
@@ -182,7 +191,10 @@ class _AccountListPageState extends State<AccountListPage>
               opacity: topBarAnimation,
               child: Transform(
                 transform: Matrix4.translationValues(
-                    0.0, 30 * (1.0 - topBarAnimation.value), 0.0),
+                  0.0,
+                  30 * (1.0 - topBarAnimation.value),
+                  0.0,
+                ),
                 child: Container(
                   decoration: BoxDecoration(
                     color: PiggyAppTheme.white.withOpacity(topBarOpacity),
@@ -191,23 +203,24 @@ class _AccountListPageState extends State<AccountListPage>
                     ),
                     boxShadow: <BoxShadow>[
                       BoxShadow(
-                          color: PiggyAppTheme.grey
-                              .withOpacity(0.4 * topBarOpacity),
-                          offset: const Offset(1.1, 1.1),
-                          blurRadius: 10.0),
+                        color: PiggyAppTheme.grey.withOpacity(
+                          0.4 * topBarOpacity,
+                        ),
+                        offset: const Offset(1.1, 1.1),
+                        blurRadius: 10.0,
+                      ),
                     ],
                   ),
                   child: Column(
                     children: <Widget>[
-                      SizedBox(
-                        height: MediaQuery.of(context).padding.top,
-                      ),
+                      SizedBox(height: MediaQuery.of(context).padding.top),
                       Padding(
                         padding: EdgeInsets.only(
-                            left: 16,
-                            right: 16,
-                            top: 16 - 8.0 * topBarOpacity,
-                            bottom: 12 - 8.0 * topBarOpacity),
+                          left: 16,
+                          right: 16,
+                          top: 16 - 8.0 * topBarOpacity,
+                          bottom: 12 - 8.0 * topBarOpacity,
+                        ),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: <Widget>[
@@ -229,14 +242,14 @@ class _AccountListPageState extends State<AccountListPage>
                             ),
                           ],
                         ),
-                      )
+                      ),
                     ],
                   ),
                 ),
               ),
             );
           },
-        )
+        ),
       ],
     );
   }

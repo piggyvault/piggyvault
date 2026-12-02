@@ -1,8 +1,9 @@
 // ignore_for_file: prefer_const_constructors
 
 import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_neumorphic/flutter_neumorphic.dart';
+import 'package:flutter_neumorphic_plus/flutter_neumorphic.dart';
 import 'package:intl/intl.dart';
 import 'package:piggy_flutter/blocs/transaction_detail/bloc.dart';
 import 'package:piggy_flutter/models/transaction.dart';
@@ -12,10 +13,13 @@ import 'package:piggy_flutter/theme/piggy_app_theme.dart';
 import 'package:piggy_flutter/utils/common.dart';
 
 class TransactionList extends StatelessWidget {
-  TransactionList(
-      {Key? key, required this.items, this.isLoading, bool? visible})
-      : visible = visible ?? items.isNotEmpty,
-        super(key: key);
+  TransactionList({
+    Key? key,
+    required this.items,
+    this.isLoading,
+    bool? visible,
+  }) : visible = visible ?? items.isNotEmpty,
+       super(key: key);
 
   final List<TransactionGroupItem> items;
   final Stream<bool>? isLoading;
@@ -29,8 +33,12 @@ class TransactionList extends StatelessWidget {
       groupedTransactionList.add(_loadingInfo(isLoading));
     }
 
-    groupedTransactionList.addAll(items.map((TransactionGroupItem item) =>
-        buildGroupedTransactionTile(context, item)));
+    groupedTransactionList.addAll(
+      items.map(
+        (TransactionGroupItem item) =>
+            buildGroupedTransactionTile(context, item),
+      ),
+    );
 
     return AnimatedOpacity(
       duration: const Duration(milliseconds: 300),
@@ -56,10 +64,13 @@ class TransactionList extends StatelessWidget {
   }
 
   ExpansionTile buildGroupedTransactionTile(
-      BuildContext context, TransactionGroupItem item) {
+    BuildContext context,
+    TransactionGroupItem item,
+  ) {
     final Iterable<Widget> transactionList = item.transactions.map(
-        (Transaction transaction) =>
-            buildTransactionList(context, transaction, item.groupby));
+      (Transaction transaction) =>
+          buildTransactionList(context, transaction, item.groupby),
+    );
 
     return ExpansionTile(
       key: PageStorageKey<String?>(item.title),
@@ -67,18 +78,23 @@ class TransactionList extends StatelessWidget {
         mainAxisSize: MainAxisSize.max,
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: <Widget>[
-          Text('${item.title}',
-              style: Theme.of(context).textTheme.headline6!.copyWith(
-                  fontSize: 16.0,
-                  color: Theme.of(context).colorScheme.secondary)),
+          Text(
+            '${item.title}',
+            style: Theme.of(context).textTheme.titleLarge!.copyWith(
+              fontSize: 16.0,
+              color: Theme.of(context).colorScheme.secondary,
+            ),
+          ),
           Row(
             children: <Widget>[
               Chip(
                 backgroundColor: PiggyAppTheme.incomeBackground,
                 shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.only(
-                        topLeft: Radius.circular(20),
-                        bottomLeft: Radius.circular(20))),
+                  borderRadius: BorderRadius.only(
+                    topLeft: Radius.circular(20),
+                    bottomLeft: Radius.circular(20),
+                  ),
+                ),
                 label: Text(
                   '${item.totalInflow.toMoney()}Rs',
                   style: TextStyle(
@@ -90,9 +106,11 @@ class TransactionList extends StatelessWidget {
               Chip(
                 backgroundColor: PiggyAppTheme.expenseBackground,
                 shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.only(
-                        topRight: Radius.circular(20),
-                        bottomRight: Radius.circular(20))),
+                  borderRadius: BorderRadius.only(
+                    topRight: Radius.circular(20),
+                    bottomRight: Radius.circular(20),
+                  ),
+                ),
                 label: Text(
                   '${item.totalOutflow.toMoney()}Rs',
                   style: const TextStyle(
@@ -100,9 +118,9 @@ class TransactionList extends StatelessWidget {
                     color: PiggyAppTheme.expense,
                   ),
                 ),
-              )
+              ),
             ],
-          )
+          ),
         ],
       ),
       initiallyExpanded: true,
@@ -110,8 +128,11 @@ class TransactionList extends StatelessWidget {
     );
   }
 
-  MergeSemantics buildTransactionList(BuildContext context,
-      Transaction transaction, TransactionsGroupBy? groupBy) {
+  MergeSemantics buildTransactionList(
+    BuildContext context,
+    Transaction transaction,
+    TransactionsGroupBy? groupBy,
+  ) {
     final TextTheme textTheme = Theme.of(context).textTheme;
     return MergeSemantics(
       child: ListTile(
@@ -134,7 +155,7 @@ class TransactionList extends StatelessWidget {
           groupBy == TransactionsGroupBy.Date
               ? transaction.categoryName!
               : formatter.format(DateTime.parse(transaction.transactionTime!)),
-          style: textTheme.bodyText1,
+          style: textTheme.bodyLarge,
         ),
         subtitle: Text(
           "${transaction.description}\n${transaction.creatorUserName}'s ${transaction.accountName}",
@@ -153,7 +174,7 @@ class TransactionList extends StatelessWidget {
                 fontSize: 12,
                 fontWeight: FontWeight.w300,
               ),
-            )
+            ),
           ],
         ),
         onTap: () {
@@ -161,8 +182,9 @@ class TransactionList extends StatelessWidget {
             context,
             MaterialPageRoute<dynamic>(
               builder: (BuildContext context) => TransactionDetailPage(
-                transactionDetailBloc:
-                    BlocProvider.of<TransactionDetailBloc>(context),
+                transactionDetailBloc: BlocProvider.of<TransactionDetailBloc>(
+                  context,
+                ),
                 transaction: transaction,
               ),
               fullscreenDialog: true,

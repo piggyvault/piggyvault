@@ -5,6 +5,6 @@ class AccountType {
   AccountType(this.name, this.id);
 
   AccountType.fromJson(Map<String, dynamic> json)
-      : id = json['id'],
-        name = json['name'];
+    : id = json['id'],
+      name = json['name'];
 }

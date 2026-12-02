@@ -10,9 +10,10 @@ import 'package:piggy_flutter/widgets/common/loading_widget.dart';
 import 'package:piggy_flutter/utils/common.dart';
 
 class CategoryWiseRecentMonthsReportScreen extends StatefulWidget {
-  const CategoryWiseRecentMonthsReportScreen(
-      {Key? key, required this.animationController})
-      : super(key: key);
+  const CategoryWiseRecentMonthsReportScreen({
+    Key? key,
+    required this.animationController,
+  }) : super(key: key);
 
   final AnimationController? animationController;
 
@@ -32,7 +33,8 @@ class _CategoryWiseRecentMonthsReportScreenState
   void initState() {
     super.initState();
     _bloc = CategorywiseRecentMonthsReportBloc(
-        reportRepository: RepositoryProvider.of<ReportRepository>(context));
+      reportRepository: RepositoryProvider.of<ReportRepository>(context),
+    );
     _bloc!.add(CategorywiseRecentMonthsReportLoad());
   }
 
@@ -40,76 +42,83 @@ class _CategoryWiseRecentMonthsReportScreenState
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Categorywise Recent Months')),
-      body: BlocBuilder<CategorywiseRecentMonthsReportBloc,
-          CategorywiseRecentMonthsReportState>(
-        bloc: _bloc,
-        builder:
-            (BuildContext context, CategorywiseRecentMonthsReportState state) {
-          if (state is CategorywiseRecentMonthsReportLoaded) {
-            return ListView(children: [
-              SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: DataTable(
-                    onSelectAll: (b) {},
-                    sortColumnIndex: 0,
-                    sortAscending: true,
-                    columns: const <DataColumn>[
-                      DataColumn(
-                        label: Text('Category'),
-                        numeric: false,
-                      ),
-                      DataColumn(
-                        label: Text('3 Months Ago'),
-                        numeric: true,
-                      ),
-                      DataColumn(
-                        label: Text('Last Month'),
-                        numeric: true,
-                      ),
-                      DataColumn(
-                        label: Text('This Month'),
-                        numeric: true,
-                      ),
-                    ],
-                    rows: state.result
-                        .map(
-                          (CategoryWiseRecentMonthsReportItem item) => DataRow(
-                            cells: [
-                              DataCell(
-                                Text(item.categoryName!),
-                                showEditIcon: false,
-                                placeholder: false,
+      body:
+          BlocBuilder<
+            CategorywiseRecentMonthsReportBloc,
+            CategorywiseRecentMonthsReportState
+          >(
+            bloc: _bloc,
+            builder:
+                (
+                  BuildContext context,
+                  CategorywiseRecentMonthsReportState state,
+                ) {
+                  if (state is CategorywiseRecentMonthsReportLoaded) {
+                    return ListView(
+                      children: [
+                        SingleChildScrollView(
+                          scrollDirection: Axis.horizontal,
+                          child: DataTable(
+                            onSelectAll: (b) {},
+                            sortColumnIndex: 0,
+                            sortAscending: true,
+                            columns: const <DataColumn>[
+                              DataColumn(
+                                label: Text('Category'),
+                                numeric: false,
                               ),
-                              DataCell(
-                                Text(item.datasets[0].total.toMoney()),
-                                showEditIcon: false,
-                                placeholder: false,
+                              DataColumn(
+                                label: Text('3 Months Ago'),
+                                numeric: true,
                               ),
-                              DataCell(
-                                Text(item.datasets[1].total.toMoney()),
-                                showEditIcon: false,
-                                placeholder: false,
+                              DataColumn(
+                                label: Text('Last Month'),
+                                numeric: true,
                               ),
-                              DataCell(
-                                Text(item.datasets[2].total.toMoney()),
-                                showEditIcon: false,
-                                placeholder: false,
-                              )
+                              DataColumn(
+                                label: Text('This Month'),
+                                numeric: true,
+                              ),
                             ],
+                            rows: state.result
+                                .map(
+                                  (
+                                    CategoryWiseRecentMonthsReportItem item,
+                                  ) => DataRow(
+                                    cells: [
+                                      DataCell(
+                                        Text(item.categoryName!),
+                                        showEditIcon: false,
+                                        placeholder: false,
+                                      ),
+                                      DataCell(
+                                        Text(item.datasets[0].total.toMoney()),
+                                        showEditIcon: false,
+                                        placeholder: false,
+                                      ),
+                                      DataCell(
+                                        Text(item.datasets[1].total.toMoney()),
+                                        showEditIcon: false,
+                                        placeholder: false,
+                                      ),
+                                      DataCell(
+                                        Text(item.datasets[2].total.toMoney()),
+                                        showEditIcon: false,
+                                        placeholder: false,
+                                      ),
+                                    ],
+                                  ),
+                                )
+                                .toList(),
                           ),
-                        )
-                        .toList()),
-              )
-            ]);
-          }
-          return const LoadingWidget(
-            visible: true,
-          );
-        },
-      ),
-      drawer: CommonDrawer(
-        animationController: widget.animationController,
-      ),
+                        ),
+                      ],
+                    );
+                  }
+                  return const LoadingWidget(visible: true);
+                },
+          ),
+      drawer: CommonDrawer(animationController: widget.animationController),
     );
   }
 

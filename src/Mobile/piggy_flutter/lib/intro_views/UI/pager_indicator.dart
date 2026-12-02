@@ -11,9 +11,7 @@ class PagerIndicator extends StatelessWidget {
   final PagerIndicatorViewModel? viewModel;
 
   //Constructor
-  PagerIndicator({
-    this.viewModel,
-  });
+  PagerIndicator({this.viewModel});
 
   @override
   Widget build(BuildContext context) {
@@ -38,21 +36,24 @@ class PagerIndicator extends StatelessWidget {
       }
 
       //Checking is that bubble hollow
-      bool isHollow = i > viewModel!.activeIndex ||
+      bool isHollow =
+          i > viewModel!.activeIndex ||
           (i == viewModel!.activeIndex &&
               viewModel!.slideDirection == SlideDirection.leftToRight);
 
       //Adding to the list
-      bubbles.add(PageBubble(
-        viewModel: PageBubbleViewModel(
-          iconAssetPath: page.iconImageAssetPath,
-          iconColor: page.iconColor,
-          isHollow: isHollow,
-          activePercent: percentActive,
-          bubbleBackgroundColor: page.bubbleBackgroundColor,
-          bubbleInner: page.bubble,
+      bubbles.add(
+        PageBubble(
+          viewModel: PageBubbleViewModel(
+            iconAssetPath: page.iconImageAssetPath,
+            iconColor: page.iconColor,
+            isHollow: isHollow,
+            activePercent: percentActive,
+            bubbleBackgroundColor: page.bubbleBackgroundColor,
+            bubbleInner: page.bubble,
+          ),
         ),
-      ));
+      );
     }
 
     //Calculating the translation value of pager indicator while sliding.

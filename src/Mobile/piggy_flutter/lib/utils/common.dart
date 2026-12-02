@@ -5,18 +5,9 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_iconpicker/flutter_iconpicker.dart';
 import 'package:intl/intl.dart';
 
-enum DismissDialogAction {
-  cancel,
-  discard,
-  save,
-}
+enum DismissDialogAction { cancel, discard, save }
 
-enum DialogAction {
-  cancel,
-  discard,
-  disagree,
-  agree,
-}
+enum DialogAction { cancel, discard, disagree, agree }
 
 extension MoneyFormatting on double? {
   String toMoney() {
@@ -26,12 +17,8 @@ extension MoneyFormatting on double? {
 }
 
 IconData getIconOrDefault(String iconData) {
-  IconData? icon =
-      deserializeIcon(Map<String, dynamic>.from(json.decode(iconData)));
-
-  if (icon == null) {
-    return Icons.question_mark;
-  }
-
-  return icon;
+  final icon = deserializeIcon(
+    Map<String, dynamic>.from(json.decode(iconData)),
+  );
+  return icon?.data ?? Icons.question_mark;
 }

@@ -29,11 +29,12 @@ class Page extends StatelessWidget {
         //Opacity is used to create fade in effect
         opacity: percentVisible!,
         child: new OrientationBuilder(
-            builder: (BuildContext context, Orientation orientation) {
-          return orientation == Orientation.portrait
-              ? _buildPortraitPage()
-              : __buildLandscapePage();
-        }), //OrientationBuilder
+          builder: (BuildContext context, Orientation orientation) {
+            return orientation == Orientation.portrait
+                ? _buildPortraitPage()
+                : __buildLandscapePage();
+          },
+        ), //OrientationBuilder
       ),
     );
   }
@@ -127,14 +128,13 @@ class _BodyPageTransform extends StatelessWidget {
   Widget build(BuildContext context) {
     return new Transform(
       //Used for vertical transformation
-      transform:
-          new Matrix4.translationValues(0.0, 30.0 * (1 - percentVisible!), 0.0),
+      transform: new Matrix4.translationValues(
+        0.0,
+        30.0 * (1 - percentVisible!),
+        0.0,
+      ),
       child: new Padding(
-        padding: const EdgeInsets.only(
-          bottom: 75.0,
-          left: 10.0,
-          right: 10.0,
-        ),
+        padding: const EdgeInsets.only(bottom: 75.0, left: 10.0, right: 10.0),
         child: DefaultTextStyle.merge(
           style: pageViewModel!.mergedBodyTextStyle,
           textAlign: TextAlign.center,
@@ -161,13 +161,13 @@ class _ImagePageTransform extends StatelessWidget {
   Widget build(BuildContext context) {
     return new Transform(
       //Used for vertical transformation
-      transform:
-          new Matrix4.translationValues(0.0, 50.0 * (1 - percentVisible!), 0.0),
+      transform: new Matrix4.translationValues(
+        0.0,
+        50.0 * (1 - percentVisible!),
+        0.0,
+      ),
       child: new Padding(
-        padding: new EdgeInsets.only(
-          top: 20.0,
-          bottom: 40.0,
-        ),
+        padding: new EdgeInsets.only(top: 20.0, bottom: 40.0),
         child: new Container(
           child: pageViewModel!.mainImage, //Loading main
         ), //Container
@@ -192,8 +192,11 @@ class _TitlePageTransform extends StatelessWidget {
   Widget build(BuildContext context) {
     return new Transform(
       //Used for vertical transformation
-      transform:
-          new Matrix4.translationValues(0.0, 30.0 * (1 - percentVisible!), 0.0),
+      transform: new Matrix4.translationValues(
+        0.0,
+        30.0 * (1 - percentVisible!),
+        0.0,
+      ),
       child: new Padding(
         padding: new EdgeInsets.only(
           top: 5.0,

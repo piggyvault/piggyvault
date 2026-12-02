@@ -24,15 +24,18 @@ class AccountTransactionsLoaded extends AccountTransactionsState {
   final TransactionsResult filteredAccountTransactions;
   final GetTransactionsInput? filters;
 
-  AccountTransactionsLoaded(
-      {required this.allAccountTransactions,
-      required this.filteredAccountTransactions,
-      required this.filters})
-      : super(filters);
+  AccountTransactionsLoaded({
+    required this.allAccountTransactions,
+    required this.filteredAccountTransactions,
+    required this.filters,
+  }) : super(filters);
 
   @override
-  List<Object?> get props =>
-      [allAccountTransactions, filteredAccountTransactions, filters];
+  List<Object?> get props => [
+    allAccountTransactions,
+    filteredAccountTransactions,
+    filters,
+  ];
 }
 
 class AccountTransactionsError extends AccountTransactionsState {

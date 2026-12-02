@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:auto_size_text/auto_size_text.dart';
+import 'package:auto_size_text_plus/auto_size_text_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
@@ -16,9 +16,10 @@ import 'package:piggy_flutter/widgets/common/loading_widget.dart';
 import 'categorywise_accounts_list.dart';
 
 class CategorywiseAccountsReportScreen extends StatefulWidget {
-  const CategorywiseAccountsReportScreen(
-      {Key? key, required this.animationController})
-      : super(key: key);
+  const CategorywiseAccountsReportScreen({
+    Key? key,
+    required this.animationController,
+  }) : super(key: key);
 
   final AnimationController? animationController;
 
@@ -45,9 +46,13 @@ class _CategorywiseAccountsReportScreenState
   @override
   void initState() {
     reportBloc = CategorywiseAccountsReportBloc(
-        reportRepository: RepositoryProvider.of<ReportRepository>(context));
-    reportBloc!.add(CategorywiseAccountsReportLoad(
-        input: GetCategoryReportInput(startDate: startDate, endDate: endDate)));
+      reportRepository: RepositoryProvider.of<ReportRepository>(context),
+    );
+    reportBloc!.add(
+      CategorywiseAccountsReportLoad(
+        input: GetCategoryReportInput(startDate: startDate, endDate: endDate),
+      ),
+    );
 
     topBarAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
       CurvedAnimation(
@@ -56,9 +61,12 @@ class _CategorywiseAccountsReportScreenState
       ),
     );
 
-    listAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(CurvedAnimation(
+    listAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
+      CurvedAnimation(
         parent: widget.animationController!,
-        curve: Interval(0.5, 1.0, curve: Curves.fastOutSlowIn)));
+        curve: Interval(0.5, 1.0, curve: Curves.fastOutSlowIn),
+      ),
+    );
 
     scrollController.addListener(() {
       if (scrollController.offset >= 24) {
@@ -92,12 +100,7 @@ class _CategorywiseAccountsReportScreenState
       color: PiggyAppTheme.background,
       child: Scaffold(
         backgroundColor: Colors.transparent,
-        body: Stack(
-          children: <Widget>[
-            getMainListViewUI(),
-            getAppBarUI(),
-          ],
-        ),
+        body: Stack(children: <Widget>[getMainListViewUI(), getAppBarUI()]),
       ),
     );
   }
@@ -122,7 +125,10 @@ class _CategorywiseAccountsReportScreenState
                 opacity: listAnimation,
                 child: Transform(
                   transform: Matrix4.translationValues(
-                      0.0, 30 * (1.0 - listAnimation.value), 0.0),
+                    0.0,
+                    30 * (1.0 - listAnimation.value),
+                    0.0,
+                  ),
                   child: InkWell(
                     splashColor: Colors.transparent,
                     focusColor: Colors.transparent,
@@ -133,7 +139,8 @@ class _CategorywiseAccountsReportScreenState
                     },
                     child: Padding(
                       padding: EdgeInsets.only(
-                        top: AppBar().preferredSize.height +
+                        top:
+                            AppBar().preferredSize.height +
                             MediaQuery.of(context).padding.top,
                       ),
                       child: Column(
@@ -141,74 +148,89 @@ class _CategorywiseAccountsReportScreenState
                           Expanded(
                             child: NestedScrollView(
                               controller: scrollController,
-                              headerSliverBuilder: (BuildContext context,
-                                  bool innerBoxIsScrolled) {
-                                return <Widget>[
-                                  SliverList(
-                                    delegate: SliverChildBuilderDelegate(
-                                        (BuildContext context, int index) {
-                                      return Column(
-                                        children: <Widget>[
-                                          getTimeDateUI(),
-                                        ],
-                                      );
-                                    }, childCount: 1),
-                                  )
-                                ];
-                              },
+                              headerSliverBuilder:
+                                  (
+                                    BuildContext context,
+                                    bool innerBoxIsScrolled,
+                                  ) {
+                                    return <Widget>[
+                                      SliverList(
+                                        delegate: SliverChildBuilderDelegate((
+                                          BuildContext context,
+                                          int index,
+                                        ) {
+                                          return Column(
+                                            children: <Widget>[getTimeDateUI()],
+                                          );
+                                        }, childCount: 1),
+                                      ),
+                                    ];
+                                  },
                               body: Container(
                                 color: PiggyAppTheme.buildLightTheme()
-                                    .backgroundColor,
-                                child: BlocBuilder<
-                                    CategorywiseAccountsReportBloc,
-                                    CategorywiseAccountsReportState>(
-                                  bloc: reportBloc,
-                                  builder: (BuildContext context,
-                                      CategorywiseAccountsReportState state) {
-                                    return SafeArea(
-                                      top: false,
-                                      bottom: false,
-                                      child: Column(
-                                        children: <Widget>[
-                                          Expanded(
-                                            child: Stack(
-                                              children: <Widget>[
-                                                // Fade in a loading screen when results are being fetched
-                                                LoadingWidget(
-                                                    visible: state
-                                                        is CategorywiseAccountsReportLoading),
+                                    .colorScheme
+                                    .surface,
+                                child:
+                                    BlocBuilder<
+                                      CategorywiseAccountsReportBloc,
+                                      CategorywiseAccountsReportState
+                                    >(
+                                      bloc: reportBloc,
+                                      builder:
+                                          (
+                                            BuildContext context,
+                                            CategorywiseAccountsReportState
+                                            state,
+                                          ) {
+                                            return SafeArea(
+                                              top: false,
+                                              bottom: false,
+                                              child: Column(
+                                                children: <Widget>[
+                                                  Expanded(
+                                                    child: Stack(
+                                                      children: <Widget>[
+                                                        // Fade in a loading screen when results are being fetched
+                                                        LoadingWidget(
+                                                          visible:
+                                                              state
+                                                                  is CategorywiseAccountsReportLoading,
+                                                        ),
 
-                                                // TODO(abhith): no report item case
-                                                // // Fade in an Empty Result screen if the search contained
-                                                // // no items
-                                                // EmptyResultWidget(
-                                                //     visible: state
-                                                //         is RecentTransactionsEmpty),
+                                                        // TODO(abhith): no report item case
+                                                        // // Fade in an Empty Result screen if the search contained
+                                                        // // no items
+                                                        // EmptyResultWidget(
+                                                        //     visible: state
+                                                        //         is RecentTransactionsEmpty),
 
-                                                // Fade in an error if something went wrong when fetching
-                                                // the results
-                                                ErrorDisplayWidget(
-                                                    visible: state
-                                                        is CategorywiseAccountsReportError),
+                                                        // Fade in an error if something went wrong when fetching
+                                                        // the results
+                                                        ErrorDisplayWidget(
+                                                          visible:
+                                                              state
+                                                                  is CategorywiseAccountsReportError,
+                                                        ),
 
-                                                // Fade in the Result if available
-                                                CategorywiseAccountsList(
-                                                  items: state
-                                                          is CategorywiseAccountsReportLoaded
-                                                      ? state.result
-                                                      : [],
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    );
-                                  },
-                                ),
+                                                        // Fade in the Result if available
+                                                        CategorywiseAccountsList(
+                                                          items:
+                                                              state
+                                                                  is CategorywiseAccountsReportLoaded
+                                                              ? state.result
+                                                              : [],
+                                                        ),
+                                                      ],
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                            );
+                                          },
+                                    ),
                               ),
                             ),
-                          )
+                          ),
                         ],
                       ),
                     ),
@@ -237,18 +259,18 @@ class _CategorywiseAccountsReportScreenState
                     highlightColor: Colors.transparent,
                     hoverColor: Colors.transparent,
                     splashColor: Colors.grey.withOpacity(0.2),
-                    borderRadius: const BorderRadius.all(
-                      Radius.circular(4.0),
-                    ),
+                    borderRadius: const BorderRadius.all(Radius.circular(4.0)),
                     onTap: () {
                       FocusScope.of(context).requestFocus(FocusNode());
-                      showDemoDialog(
-                        context: context,
-                      );
+                      showDemoDialog(context: context);
                     },
                     child: Padding(
                       padding: const EdgeInsets.only(
-                          left: 8, right: 8, top: 4, bottom: 4),
+                        left: 8,
+                        right: 8,
+                        top: 4,
+                        bottom: 4,
+                      ),
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -256,13 +278,12 @@ class _CategorywiseAccountsReportScreenState
                           Text(
                             'Choose date',
                             style: TextStyle(
-                                fontWeight: FontWeight.w100,
-                                fontSize: 16,
-                                color: Colors.grey.withOpacity(0.8)),
+                              fontWeight: FontWeight.w100,
+                              fontSize: 16,
+                              color: Colors.grey.withOpacity(0.8),
+                            ),
                           ),
-                          const SizedBox(
-                            height: 8,
-                          ),
+                          const SizedBox(height: 8),
                           Text(
                             '${DateFormat("dd, MMM yy").format(startDate)} - ${DateFormat("dd, MMM yy").format(endDate)}',
                             style: TextStyle(
@@ -296,15 +317,17 @@ class _CategorywiseAccountsReportScreenState
                     highlightColor: Colors.transparent,
                     hoverColor: Colors.transparent,
                     splashColor: Colors.grey.withOpacity(0.2),
-                    borderRadius: const BorderRadius.all(
-                      Radius.circular(4.0),
-                    ),
+                    borderRadius: const BorderRadius.all(Radius.circular(4.0)),
                     onTap: () {
                       FocusScope.of(context).requestFocus(FocusNode());
                     },
                     child: Padding(
                       padding: const EdgeInsets.only(
-                          left: 8, right: 8, top: 4, bottom: 4),
+                        left: 8,
+                        right: 8,
+                        top: 4,
+                        bottom: 4,
+                      ),
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -312,20 +335,19 @@ class _CategorywiseAccountsReportScreenState
                           Text(
                             'Transactions Type',
                             style: TextStyle(
-                                fontWeight: FontWeight.w100,
-                                fontSize: 16,
-                                color: Colors.grey.withOpacity(0.8)),
+                              fontWeight: FontWeight.w100,
+                              fontSize: 16,
+                              color: Colors.grey.withOpacity(0.8),
+                            ),
                           ),
-                          const SizedBox(
-                            height: 8,
-                          ),
+                          const SizedBox(height: 8),
                           Text(
                             'Expense',
                             style: TextStyle(
                               fontWeight: FontWeight.w100,
                               fontSize: 16,
                             ),
-                          )
+                          ),
                         ],
                       ),
                     ),
@@ -349,21 +371,26 @@ class _CategorywiseAccountsReportScreenState
           child: Container(
             height: 24,
             decoration: BoxDecoration(
-              color: PiggyAppTheme.buildLightTheme().backgroundColor,
+              color: PiggyAppTheme.buildLightTheme().colorScheme.surface,
               boxShadow: <BoxShadow>[
                 BoxShadow(
-                    color: Colors.grey.withOpacity(0.2),
-                    offset: const Offset(0, -2),
-                    blurRadius: 8.0),
+                  color: Colors.grey.withOpacity(0.2),
+                  offset: const Offset(0, -2),
+                  blurRadius: 8.0,
+                ),
               ],
             ),
           ),
         ),
         Container(
-          color: PiggyAppTheme.buildLightTheme().backgroundColor,
+          color: PiggyAppTheme.buildLightTheme().colorScheme.surface,
           child: Padding(
-            padding:
-                const EdgeInsets.only(left: 16, right: 16, top: 8, bottom: 4),
+            padding: const EdgeInsets.only(
+              left: 16,
+              right: 16,
+              top: 8,
+              bottom: 4,
+            ),
             child: Row(
               children: <Widget>[
                 Expanded(
@@ -391,13 +418,15 @@ class _CategorywiseAccountsReportScreenState
                             ),
                             onTap: () {
                               FocusScope.of(context).requestFocus(FocusNode());
-                              showDemoDialog(
-                                context: context,
-                              );
+                              showDemoDialog(context: context);
                             },
                             child: Padding(
                               padding: const EdgeInsets.only(
-                                  left: 8, right: 8, top: 4, bottom: 4),
+                                left: 8,
+                                right: 8,
+                                top: 4,
+                                bottom: 4,
+                              ),
                               child: Column(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -417,7 +446,7 @@ class _CategorywiseAccountsReportScreenState
                               ),
                             ),
                           ),
-                        )
+                        ),
                       ],
                     ),
                   ),
@@ -426,14 +455,7 @@ class _CategorywiseAccountsReportScreenState
             ),
           ),
         ),
-        const Positioned(
-          top: 0,
-          left: 0,
-          right: 0,
-          child: Divider(
-            height: 1,
-          ),
-        )
+        const Positioned(top: 0, left: 0, right: 0, child: Divider(height: 1)),
       ],
     );
   }
@@ -478,7 +500,10 @@ class _CategorywiseAccountsReportScreenState
               opacity: topBarAnimation,
               child: Transform(
                 transform: Matrix4.translationValues(
-                    0.0, 30 * (1.0 - topBarAnimation.value), 0.0),
+                  0.0,
+                  30 * (1.0 - topBarAnimation.value),
+                  0.0,
+                ),
                 child: Container(
                   decoration: BoxDecoration(
                     color: PiggyAppTheme.white.withOpacity(topBarOpacity),
@@ -487,23 +512,24 @@ class _CategorywiseAccountsReportScreenState
                     ),
                     boxShadow: <BoxShadow>[
                       BoxShadow(
-                          color: PiggyAppTheme.grey
-                              .withOpacity(0.4 * topBarOpacity),
-                          offset: const Offset(1.1, 1.1),
-                          blurRadius: 10.0),
+                        color: PiggyAppTheme.grey.withOpacity(
+                          0.4 * topBarOpacity,
+                        ),
+                        offset: const Offset(1.1, 1.1),
+                        blurRadius: 10.0,
+                      ),
                     ],
                   ),
                   child: Column(
                     children: <Widget>[
-                      SizedBox(
-                        height: MediaQuery.of(context).padding.top,
-                      ),
+                      SizedBox(height: MediaQuery.of(context).padding.top),
                       Padding(
                         padding: EdgeInsets.only(
-                            left: 16,
-                            right: 16,
-                            top: 16 - 8.0 * topBarOpacity,
-                            bottom: 12 - 8.0 * topBarOpacity),
+                          left: 16,
+                          right: 16,
+                          top: 16 - 8.0 * topBarOpacity,
+                          bottom: 12 - 8.0 * topBarOpacity,
+                        ),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: <Widget>[
@@ -526,14 +552,14 @@ class _CategorywiseAccountsReportScreenState
                             ),
                           ],
                         ),
-                      )
+                      ),
                     ],
                   ),
                 ),
               ),
             );
           },
-        )
+        ),
       ],
     );
   }

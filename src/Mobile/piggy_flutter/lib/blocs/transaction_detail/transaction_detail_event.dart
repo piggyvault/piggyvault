@@ -9,7 +9,7 @@ class DeleteTransaction extends TransactionDetailEvent {
   final String transactionId;
 
   DeleteTransaction({required this.transactionId})
-      : assert(transactionId != null);
+    : assert(transactionId != null);
 
   @override
   List<Object> get props => [transactionId];

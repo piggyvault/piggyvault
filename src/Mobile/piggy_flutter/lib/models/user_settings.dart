@@ -6,5 +6,5 @@ class UserSettings {
   UserSettings({required this.defaultCurrencyCode});
 
   UserSettings.fromJson(Map<String, dynamic> json)
-      : defaultCurrencyCode = json['defaultCurrencyCode'];
+    : defaultCurrencyCode = json['defaultCurrencyCode'];
 }

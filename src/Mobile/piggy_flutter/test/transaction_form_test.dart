@@ -88,6 +88,29 @@ void main() {
     );
     await tester.pumpAndSettle();
 
+    await tester.ensureVisible(find.text('Select a category'));
+    await tester.tap(find.text('Select a category'));
+    await tester.pumpAndSettle();
+    expect(find.text('Choose a category'), findsOneWidget);
+    expect(find.text('Groceries'), findsOneWidget);
+    expect(find.text('Transport'), findsOneWidget);
+
+    await tester.enterText(
+      find.descendant(
+        of: find.byType(PiggySearchBar),
+        matching: find.byType(TextField),
+      ),
+      'trans',
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Groceries'), findsNothing);
+    expect(find.text('Transport'), findsOneWidget);
+
+    await tester.tap(find.text('Transport'));
+    await tester.pumpAndSettle();
+    expect(find.text('Transport'), findsOneWidget);
+    expect(find.text('Select a category'), findsNothing);
+
     final amountField = tester.widget<TextFormField>(
       find.byType(TextFormField).first,
     );
@@ -196,5 +219,8 @@ class _EmptyCategoryRepository extends CategoryRepository {
     : super(piggyApiClient: apiClient);
 
   @override
-  Future<List<Category>> getTenantCategories() async => const [];
+  Future<List<Category>> getTenantCategories() async => <Category>[
+    Category(id: 'groceries', name: 'Groceries'),
+    Category(id: 'transport', name: 'Transport'),
+  ];
 }

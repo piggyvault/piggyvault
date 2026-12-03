@@ -415,22 +415,81 @@ class TransactionFormPageState extends State<TransactionFormPage> {
       if (state is! CategoriesLoaded) {
         return const LinearProgressIndicator();
       }
-      return PiggyDropdown<Category>(
-        label: 'Category',
-        hint: 'Choose a category',
-        items: state.categories,
-        itemLabel: (Category category) => category.name ?? '',
-        value: state.categories
-            .where((Category c) => c.id == transactionEditDto!.categoryId)
-            .firstOrNull,
+      final Category? selectedCategory = state.categories
+          .where((Category c) => c.id == transactionEditDto!.categoryId)
+          .firstOrNull;
+      final ThemeData theme = Theme.of(context);
+
+      return FormField<Category>(
+        key: ValueKey<Category?>(selectedCategory),
+        initialValue: selectedCategory,
         validator: (Category? value) =>
             value == null ? 'Category is required.' : null,
-        onChanged: (Category? value) {
-          setState(() {
-            transactionEditDto!.categoryId = value?.id;
-            _formWasEdited = true;
-          });
-        },
+        builder: (FormFieldState<Category> field) => InputDecorator(
+          isEmpty: field.value == null,
+          decoration: InputDecoration(
+            labelText: 'Category',
+            floatingLabelBehavior: FloatingLabelBehavior.always,
+            errorText: field.errorText,
+          ),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(
+              PiggyTokens.of(context).radii.card,
+            ),
+            onTap: () async {
+              final Category? category = await PiggySheet.show<Category>(
+                context: context,
+                title: 'Choose a category',
+                builder: (BuildContext context) => _CategoryPicker(
+                  categories: state.categories,
+                  selectedCategoryId: field.value?.id,
+                ),
+              );
+              if (!mounted || category == null) return;
+              field.didChange(category);
+              setState(() {
+                transactionEditDto!.categoryId = category.id;
+                _formWasEdited = true;
+              });
+            },
+            child: Row(
+              children: <Widget>[
+                if (field.value != null) ...<Widget>[
+                  Container(
+                    width: 36,
+                    height: 36,
+                    decoration: BoxDecoration(
+                      color: theme.colorScheme.primaryContainer,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Icon(
+                      getIconOrDefault(field.value!.icon),
+                      size: 19,
+                      color: theme.colorScheme.onPrimaryContainer,
+                    ),
+                  ),
+                  SizedBox(width: PiggyTokens.of(context).spacing.m),
+                ],
+                Expanded(
+                  child: Text(
+                    field.value?.name ?? 'Select a category',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.bodyLarge?.copyWith(
+                      color: field.value == null
+                          ? theme.colorScheme.onSurfaceVariant
+                          : theme.colorScheme.onSurface,
+                    ),
+                  ),
+                ),
+                Icon(
+                  Icons.keyboard_arrow_down,
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ],
+            ),
+          ),
+        ),
       );
     },
   );
@@ -601,5 +660,101 @@ class TransactionFormPageState extends State<TransactionFormPage> {
   String? _validateDescription(String? value) {
     if (value == null || value.isEmpty) return 'Description is required.';
     return null;
+  }
+}
+
+class _CategoryPicker extends StatefulWidget {
+  const _CategoryPicker({
+    required this.categories,
+    required this.selectedCategoryId,
+  });
+
+  final List<Category> categories;
+  final String? selectedCategoryId;
+
+  @override
+  State<_CategoryPicker> createState() => _CategoryPickerState();
+}
+
+class _CategoryPickerState extends State<_CategoryPicker> {
+  String _query = '';
+
+  @override
+  Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
+    final PiggyTokens tokens = PiggyTokens.of(context);
+    final List<Category> categories =
+        widget.categories.where((category) {
+          return (category.name ?? '').toLowerCase().contains(_query);
+        }).toList()..sort(
+          (Category first, Category second) => (first.name ?? '')
+              .toLowerCase()
+              .compareTo((second.name ?? '').toLowerCase()),
+        );
+
+    return SizedBox(
+      height: MediaQuery.sizeOf(context).height * 0.38,
+      child: Column(
+        children: <Widget>[
+          PiggySearchBar(
+            placeholder: 'Search categories',
+            onChanged: (String query) =>
+                setState(() => _query = query.trim().toLowerCase()),
+          ),
+          SizedBox(height: tokens.spacing.s),
+          Expanded(
+            child: categories.isEmpty
+                ? Center(
+                    child: Text(
+                      widget.categories.isEmpty
+                          ? 'No categories available.'
+                          : 'No categories match your search.',
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  )
+                : ListView.separated(
+                    padding: EdgeInsets.zero,
+                    itemCount: categories.length,
+                    separatorBuilder: (_, _) =>
+                        SizedBox(height: tokens.spacing.xs),
+                    itemBuilder: (BuildContext context, int index) {
+                      final Category category = categories[index];
+                      final bool isSelected =
+                          category.id == widget.selectedCategoryId;
+                      return ListTile(
+                        contentPadding: EdgeInsets.symmetric(
+                          horizontal: tokens.spacing.s,
+                        ),
+                        leading: Container(
+                          width: 40,
+                          height: 40,
+                          decoration: BoxDecoration(
+                            color: theme.colorScheme.primaryContainer,
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                          child: Icon(
+                            getIconOrDefault(category.icon),
+                            color: theme.colorScheme.onPrimaryContainer,
+                            size: 20,
+                          ),
+                        ),
+                        title: Text(category.name ?? ''),
+                        selected: isSelected,
+                        trailing: isSelected
+                            ? Icon(
+                                Icons.check_circle,
+                                color: theme.colorScheme.primary,
+                              )
+                            : null,
+                        onTap: () => Navigator.of(context).pop(category),
+                      );
+                    },
+                  ),
+          ),
+        ],
+      ),
+    );
   }
 }

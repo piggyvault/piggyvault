@@ -111,6 +111,33 @@ void main() {
     expect(find.text('Transport'), findsOneWidget);
     expect(find.text('Select a category'), findsNothing);
 
+    final accountField = find.text('Choose an account').first;
+    await tester.ensureVisible(accountField);
+    await tester.tap(accountField);
+    await tester.pumpAndSettle();
+    expect(
+      find.descendant(
+        of: find.byType(PiggySheet),
+        matching: find.text('Choose an account'),
+      ),
+      findsOneWidget,
+    );
+    expect(find.text('Everyday Checking'), findsOneWidget);
+    expect(find.text('Savings'), findsOneWidget);
+    await tester.enterText(
+      find.descendant(
+        of: find.byType(PiggySearchBar),
+        matching: find.byType(TextField),
+      ),
+      'sav',
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Everyday Checking'), findsNothing);
+    expect(find.text('Savings'), findsOneWidget);
+    await tester.tap(find.text('Savings'));
+    await tester.pumpAndSettle();
+    expect(find.text('Savings'), findsOneWidget);
+
     final amountField = tester.widget<TextFormField>(
       find.byType(TextFormField).first,
     );
@@ -193,6 +220,13 @@ void main() {
     await tester.pumpAndSettle();
     await tester.ensureVisible(find.text('To Account'));
     expect(find.text('To Account'), findsOneWidget);
+    final destinationAccountField = find.text('Choose an account').last;
+    await tester.ensureVisible(destinationAccountField);
+    await tester.tap(destinationAccountField);
+    await tester.pumpAndSettle();
+    expect(find.text('Everyday Checking'), findsOneWidget);
+    await tester.tap(find.text('Everyday Checking'));
+    await tester.pumpAndSettle();
 
     await tester.drag(find.byType(ListView), const Offset(0, -1000));
     await tester.pumpAndSettle();
@@ -211,7 +245,21 @@ class _EmptyAccountRepository extends AccountRepository {
 
   @override
   Future<TenantAccountsResult> getTenantAccounts() async =>
-      TenantAccountsResult(userAccounts: const [], familyAccounts: const []);
+      TenantAccountsResult(
+        userAccounts: <Account>[
+          Account(
+            'checking',
+            'Everyday Checking',
+            'Checking',
+            r'$',
+            1200,
+            'USD',
+            false,
+          ),
+          Account('savings', 'Savings', 'Savings', r'$', 5000, 'USD', false),
+        ],
+        familyAccounts: const [],
+      );
 }
 
 class _EmptyCategoryRepository extends CategoryRepository {

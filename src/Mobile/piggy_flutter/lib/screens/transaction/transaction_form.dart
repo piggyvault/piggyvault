@@ -501,6 +501,7 @@ class TransactionFormPageState extends State<TransactionFormPage> {
           return const LinearProgressIndicator();
         }
         final List<Account> accounts = state.userAccounts ?? const <Account>[];
+        final ThemeData theme = Theme.of(context);
         if (!isToAccount && transactionEditDto?.accountId != null) {
           _account =
               accounts
@@ -516,6 +517,24 @@ class TransactionFormPageState extends State<TransactionFormPage> {
           hint: 'Choose an account',
           items: accounts.where((a) => a.isArchived == false).toList(),
           itemLabel: (Account account) => account.name ?? '',
+          itemLeading: (Account _) => Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(
+              color: theme.colorScheme.primaryContainer,
+              borderRadius: BorderRadius.circular(14),
+            ),
+            child: Icon(
+              Icons.account_balance_wallet_outlined,
+              color: theme.colorScheme.onPrimaryContainer,
+              size: 20,
+            ),
+          ),
+          itemSubtitle: (Account account) =>
+              '${account.accountType ?? 'Account'} · '
+              '${account.currencySymbol ?? ''}${account.currentBalance.toMoney()} '
+              '${account.currencyCode ?? ''}',
+          searchHint: 'Search accounts',
           value: accounts.where((a) => a.id == selectedId).firstOrNull,
           validator: (Account? value) => value != null
               ? null

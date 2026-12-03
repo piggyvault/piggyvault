@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:piggy_flutter/design_system/components/piggy_overlays.dart';
 import 'package:piggy_flutter/design_system/tokens/piggy_tokens.dart';
 
 /// Themed single or multi-line text input that participates in [Form]s.
@@ -109,6 +110,10 @@ class PiggyDropdown<T> extends StatelessWidget {
     this.label,
     this.hint,
     this.validator,
+    this.itemLeading,
+    this.itemSubtitle,
+    this.searchHint,
+    this.emptyMessage,
   });
 
   final List<T> items;
@@ -118,28 +123,175 @@ class PiggyDropdown<T> extends StatelessWidget {
   final String? label;
   final String? hint;
   final FormFieldValidator<T>? validator;
+  final Widget? Function(T item)? itemLeading;
+  final String? Function(T item)? itemSubtitle;
+  final String? searchHint;
+  final String? emptyMessage;
 
   @override
   Widget build(BuildContext context) {
-    return DropdownButtonFormField<T>(
+    return FormField<T>(
       // Rebuild the field state when the selected value changes externally.
       key: ValueKey<T?>(value),
       initialValue: value,
-      isExpanded: true,
       validator: validator,
-      onChanged: onChanged,
-      decoration: InputDecoration(labelText: label, hintText: hint),
-      items: <DropdownMenuItem<T>>[
-        for (final T item in items)
-          DropdownMenuItem<T>(
-            value: item,
-            child: Text(
-              itemLabel(item),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
+      builder: (FormFieldState<T> field) => InputDecorator(
+        isEmpty: field.value == null,
+        decoration: InputDecoration(
+          labelText: label,
+          floatingLabelBehavior: FloatingLabelBehavior.always,
+          errorText: field.errorText,
+        ),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(
+            PiggyTokens.of(context).radii.card,
+          ),
+          onTap: onChanged == null
+              ? null
+              : () async {
+                  final T? selectedItem = await PiggySheet.show<T>(
+                    context: context,
+                    title: hint ?? label ?? 'Choose an option',
+                    builder: (BuildContext context) => _PiggyDropdownPicker<T>(
+                      items: items,
+                      itemLabel: itemLabel,
+                      itemLeading: itemLeading,
+                      itemSubtitle: itemSubtitle,
+                      selectedValue: field.value,
+                      searchHint:
+                          searchHint ??
+                          'Search ${label?.toLowerCase() ?? 'options'}',
+                      emptyMessage: emptyMessage,
+                    ),
+                  );
+                  if (!context.mounted || selectedItem == null) return;
+                  field.didChange(selectedItem);
+                  onChanged?.call(selectedItem);
+                },
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 24),
+            child: Row(
+              children: <Widget>[
+                if (field.value != null && itemLeading != null) ...<Widget>[
+                  itemLeading!(field.value as T)!,
+                  SizedBox(width: PiggyTokens.of(context).spacing.m),
+                ],
+                Expanded(
+                  child: Text(
+                    field.value == null
+                        ? hint ?? 'Select an option'
+                        : itemLabel(field.value as T),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                      color: field.value == null
+                          ? Theme.of(context).colorScheme.onSurfaceVariant
+                          : Theme.of(context).colorScheme.onSurface,
+                    ),
+                  ),
+                ),
+                Icon(
+                  Icons.keyboard_arrow_down,
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                ),
+              ],
             ),
           ),
-      ],
+        ),
+      ),
+    );
+  }
+}
+
+class _PiggyDropdownPicker<T> extends StatefulWidget {
+  const _PiggyDropdownPicker({
+    required this.items,
+    required this.itemLabel,
+    required this.selectedValue,
+    required this.searchHint,
+    this.itemLeading,
+    this.itemSubtitle,
+    this.emptyMessage,
+  });
+
+  final List<T> items;
+  final String Function(T item) itemLabel;
+  final T? selectedValue;
+  final String searchHint;
+  final Widget? Function(T item)? itemLeading;
+  final String? Function(T item)? itemSubtitle;
+  final String? emptyMessage;
+
+  @override
+  State<_PiggyDropdownPicker<T>> createState() =>
+      _PiggyDropdownPickerState<T>();
+}
+
+class _PiggyDropdownPickerState<T> extends State<_PiggyDropdownPicker<T>> {
+  String _query = '';
+
+  @override
+  Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
+    final PiggyTokens tokens = PiggyTokens.of(context);
+    final List<T> filteredItems = widget.items.where((T item) {
+      return widget.itemLabel(item).toLowerCase().contains(_query);
+    }).toList();
+
+    return SizedBox(
+      height: (MediaQuery.sizeOf(context).height * 0.42).clamp(280.0, 480.0),
+      child: Column(
+        children: <Widget>[
+          PiggySearchBar(
+            placeholder: widget.searchHint,
+            onChanged: (String query) =>
+                setState(() => _query = query.trim().toLowerCase()),
+          ),
+          SizedBox(height: tokens.spacing.s),
+          Expanded(
+            child: filteredItems.isEmpty
+                ? Center(
+                    child: Text(
+                      widget.emptyMessage ??
+                          (widget.items.isEmpty
+                              ? 'No options available.'
+                              : 'No options match your search.'),
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  )
+                : ListView.separated(
+                    padding: EdgeInsets.zero,
+                    itemCount: filteredItems.length,
+                    separatorBuilder: (_, _) =>
+                        SizedBox(height: tokens.spacing.xs),
+                    itemBuilder: (BuildContext context, int index) {
+                      final T item = filteredItems[index];
+                      final Widget? leading = widget.itemLeading?.call(item);
+                      final String? subtitle = widget.itemSubtitle?.call(item);
+                      final bool isSelected = item == widget.selectedValue;
+                      return ListTile(
+                        contentPadding: EdgeInsets.symmetric(
+                          horizontal: tokens.spacing.s,
+                        ),
+                        leading: leading,
+                        title: Text(widget.itemLabel(item)),
+                        subtitle: subtitle == null ? null : Text(subtitle),
+                        selected: isSelected,
+                        trailing: isSelected
+                            ? Icon(
+                                Icons.check_circle,
+                                color: theme.colorScheme.primary,
+                              )
+                            : null,
+                        onTap: () => Navigator.of(context).pop(item),
+                      );
+                    },
+                  ),
+          ),
+        ],
+      ),
     );
   }
 }

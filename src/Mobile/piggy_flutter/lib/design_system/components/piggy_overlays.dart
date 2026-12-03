@@ -57,7 +57,7 @@ class PiggySheet extends StatelessWidget {
                   ),
                 ),
               ),
-            child,
+            Flexible(fit: FlexFit.loose, child: child),
           ],
         ),
       ),

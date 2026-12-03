@@ -335,7 +335,7 @@ void main() {
     expect(pressed, isTrue);
   });
 
-  testWidgets('primary PiggyIconButton uses untinted prominent glass', (
+  testWidgets('primary PiggyIconButton uses theme-tinted prominent glass', (
     WidgetTester tester,
   ) async {
     await tester.pumpWidget(
@@ -351,9 +351,18 @@ void main() {
     final GlassIconButton button = tester.widget<GlassIconButton>(
       find.byType(GlassIconButton),
     );
+    final Color primary = Theme.of(tester.element(find.byType(GlassIconButton)))
+        .colorScheme
+        .primary;
     expect(button.style, GlassButtonStyle.prominent);
     expect(button.surfaceStyle, GlassSurfaceStyle.glass);
-    expect(button.tintColor, isNull);
+    expect(button.tintColor, primary);
+    expect(
+      button.iconColor,
+      Theme.of(tester.element(find.byType(GlassIconButton)))
+          .colorScheme
+          .onPrimary,
+    );
   });
 
   testWidgets('PiggyButton renders as glass and dispatches its action', (
@@ -381,7 +390,15 @@ void main() {
     );
     expect(button.style, GlassButtonStyle.prominent);
     expect(button.surfaceStyle, GlassSurfaceStyle.glass);
-    expect(button.tintColor, isNull);
+    expect(
+      button.tintColor,
+      Theme.of(tester.element(find.byType(GlassButton))).colorScheme.primary,
+    );
+    final BuildContext textContext = tester.element(find.text('Save changes'));
+    expect(
+      DefaultTextStyle.of(textContext).style.color,
+      Theme.of(textContext).colorScheme.onPrimary,
+    );
     await tester.tap(find.text('Save changes'));
     await tester.pumpAndSettle();
     expect(pressed, isTrue);

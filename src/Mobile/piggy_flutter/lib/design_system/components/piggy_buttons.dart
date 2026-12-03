@@ -45,7 +45,7 @@ class PiggyButton extends StatelessWidget {
     final Color textColor =
         foregroundColor ??
         switch (style) {
-          PiggyButtonStyle.primary => colors.onSurface,
+          PiggyButtonStyle.primary => colors.onPrimary,
           PiggyButtonStyle.secondary => colors.onSurface,
           PiggyButtonStyle.quiet => colors.primary,
         };
@@ -71,6 +71,7 @@ class PiggyButton extends StatelessWidget {
       width: width ?? (expand ? double.infinity : null),
       height: height,
       shape: LiquidRoundedSuperellipse(borderRadius: tokens.radii.card),
+      tintColor: style == PiggyButtonStyle.primary ? colors.primary : null,
       surfaceStyle: style == PiggyButtonStyle.primary
           ? GlassSurfaceStyle.glass
           : null,
@@ -121,7 +122,14 @@ class PiggyIconButton extends StatelessWidget {
       onPressed: onPressed,
       size: size,
       iconSize: iconSize,
-      iconColor: iconColor ?? theme.colorScheme.onSurfaceVariant,
+      iconColor:
+          iconColor ??
+          (style == PiggyButtonStyle.primary
+              ? theme.colorScheme.onPrimary
+              : theme.colorScheme.onSurfaceVariant),
+      tintColor: style == PiggyButtonStyle.primary
+          ? theme.colorScheme.primary
+          : null,
       surfaceStyle: style == PiggyButtonStyle.primary
           ? GlassSurfaceStyle.glass
           : null,

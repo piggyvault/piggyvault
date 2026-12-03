@@ -38,36 +38,49 @@ class AccountListTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
     final double balance = account.currentBalance ?? 0;
-    final Widget trailing = account.isArchived
-        ? Text(
-            'Archived',
-            style: theme.textTheme.labelMedium?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
-          )
-        : PiggyAmountText(
-            '${account.currentBalance.toMoney()} ${account.currencySymbol ?? ''}',
-            type: balance < 0
-                ? PiggyAmountType.expense
-                : PiggyAmountType.neutral,
-            alignment: AlignmentDirectional.centerEnd,
-          );
+    final ColorScheme colors = theme.colorScheme;
+    final String accountType = account.accountType?.toLowerCase() ?? '';
+    final IconData icon = _iconForAccountType(accountType);
+    final Color iconBackground = accountType.contains('saving')
+        ? colors.tertiaryContainer
+        : accountType.contains('credit') || accountType.contains('card')
+        ? colors.secondaryContainer
+        : colors.primaryContainer;
+    final Color iconColor = accountType.contains('saving')
+        ? colors.onTertiaryContainer
+        : accountType.contains('credit') || accountType.contains('card')
+        ? colors.onSecondaryContainer
+        : colors.onPrimaryContainer;
+    final List<String> details = <String>[
+      if (account.accountType?.isNotEmpty ?? false) account.accountType!,
+      if (account.currencyCode?.isNotEmpty ?? false) account.currencyCode!,
+      if (account.isArchived) 'Archived',
+    ];
 
     return MergeSemantics(
       child: PiggyListTile(
-        leading: Icon(
-          Icons.account_balance_wallet,
-          color: theme.colorScheme.onSurfaceVariant,
+        leading: Container(
+          width: 48,
+          height: 48,
+          decoration: BoxDecoration(
+            color: iconBackground,
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: Icon(icon, color: iconColor),
         ),
         title: Text(account.name ?? ''),
-        subtitle: account.accountType == null
-            ? null
-            : Text(account.accountType!),
+        subtitle: details.isEmpty ? null : Text(details.join(' · ')),
         trailing: ConstrainedBox(
           constraints: BoxConstraints(
             maxWidth: MediaQuery.sizeOf(context).width * 0.4,
           ),
-          child: trailing,
+          child: PiggyAmountText(
+            '${balance.toMoney()} ${account.currencySymbol ?? ''}',
+            type: balance < 0
+                ? PiggyAmountType.expense
+                : PiggyAmountType.neutral,
+            alignment: AlignmentDirectional.centerEnd,
+          ),
         ),
         onTap: account.id == null
             ? null
@@ -78,4 +91,28 @@ class AccountListTile extends StatelessWidget {
       ),
     );
   }
+}
+
+IconData _iconForAccountType(String accountType) {
+  if (accountType.contains('saving')) {
+    return Icons.savings_outlined;
+  }
+  if (accountType.contains('cash')) {
+    return Icons.payments_outlined;
+  }
+  if (accountType.contains('credit') || accountType.contains('card')) {
+    return Icons.credit_card_outlined;
+  }
+  if (accountType.contains('current') ||
+      accountType.contains('checking') ||
+      accountType.contains('bank')) {
+    return Icons.account_balance_outlined;
+  }
+  if (accountType.contains('investment') || accountType.contains('brokerage')) {
+    return Icons.trending_up;
+  }
+  if (accountType.contains('loan')) {
+    return Icons.request_quote_outlined;
+  }
+  return Icons.account_balance_wallet_outlined;
 }

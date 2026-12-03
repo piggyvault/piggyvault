@@ -252,6 +252,10 @@ void main() {
       expect(find.text('Your Accounts'), findsOneWidget);
       expect(find.text('Family Accounts'), findsOneWidget);
       expect(find.text('Checking'), findsOneWidget);
+      expect(find.text('Bank · USD'), findsOneWidget);
+      expect(find.text('Credit card · USD'), findsOneWidget);
+      expect(find.byIcon(Icons.account_balance_outlined), findsOneWidget);
+      expect(find.byIcon(Icons.credit_card_outlined), findsOneWidget);
       expect(_amount('100.00 \$', PiggyAmountType.neutral), findsOneWidget);
       expect(_amount('-25.00 \$', PiggyAmountType.expense), findsOneWidget);
       expect(tester.takeException(), isNull);

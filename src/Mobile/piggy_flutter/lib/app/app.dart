@@ -111,6 +111,20 @@ class _AppState extends State<App> {
               builder: (BuildContext context, Widget? child) {
                 final ThemeData theme = Theme.of(context);
                 final bool isDark = theme.brightness == Brightness.dark;
+                final Widget routeContent = child ?? const SizedBox.shrink();
+                final Color canvas = PiggyTokens.of(context).canvas;
+                final Widget appContent =
+                    AdaptiveLayout.hasSideStripInset(context)
+                    ? PiggyNavigationShell(
+                        child: AdaptiveFrame(
+                          backgroundColor: canvas,
+                          child: routeContent,
+                        ),
+                      )
+                    : AdaptiveFrame(
+                        backgroundColor: canvas,
+                        child: PiggyNavigationShell(child: routeContent),
+                      );
 
                 return PiggyDesignScope(
                   child: AnnotatedRegion<SystemUiOverlayStyle>(
@@ -128,12 +142,7 @@ class _AppState extends State<App> {
                           ? Brightness.light
                           : Brightness.dark,
                     ),
-                    child: AdaptiveFrame(
-                      backgroundColor: PiggyTokens.of(context).canvas,
-                      child: PiggyNavigationShell(
-                        child: child ?? const SizedBox.shrink(),
-                      ),
-                    ),
+                    child: appContent,
                   ),
                 );
               },

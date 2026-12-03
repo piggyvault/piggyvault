@@ -12,6 +12,24 @@ abstract final class AdaptiveLayout {
   static bool isExpanded(BuildContext context) =>
       MediaQuery.sizeOf(context).width >= compactBreakpoint;
 
+  static bool hasSideStripInset(BuildContext context) {
+    final windowInsets = context
+        .dependOnInheritedWidgetOfExactType<_WindowInsetsScope>();
+    final mediaQuery = MediaQuery.of(context);
+    final safeLeft =
+        windowInsets?.safeLeft ??
+        (mediaQuery.padding.left > mediaQuery.viewPadding.left
+            ? mediaQuery.padding.left
+            : mediaQuery.viewPadding.left);
+    final safeRight =
+        windowInsets?.safeRight ??
+        (mediaQuery.padding.right > mediaQuery.viewPadding.right
+            ? mediaQuery.padding.right
+            : mediaQuery.viewPadding.right);
+
+    return safeLeft >= minSideStripWidth || safeRight >= minSideStripWidth;
+  }
+
   static VerticalControlsSide? verticalControlsSide(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
     final windowInsets = context
@@ -111,7 +129,8 @@ class AdaptiveFrame extends StatelessWidget {
         .clamp(0, double.infinity)
         .toDouble();
     final isExpanded = AdaptiveLayout.isExpanded(context);
-    final contentWidth = isExpanded
+    final contentWidth =
+        isExpanded && !AdaptiveLayout.hasSideStripInset(context)
         ? availableWidth.clamp(0, AdaptiveLayout.maxContentWidth).toDouble()
         : availableWidth;
     final leftOffset = safeLeft + (availableWidth - contentWidth) / 2;

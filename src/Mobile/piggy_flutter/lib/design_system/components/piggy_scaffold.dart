@@ -38,6 +38,9 @@ class PiggyScaffold extends StatelessWidget {
   Widget build(BuildContext context) {
     final PiggyTokens tokens = PiggyTokens.of(context);
     final ThemeData theme = Theme.of(context);
+    final double maxContentWidth = AdaptiveLayout.hasSideStripInset(context)
+        ? double.infinity
+        : AdaptiveLayout.maxContentWidth;
     final bool hasLeading =
         leading != null ||
         (ModalRoute.of(context)?.impliesAppBarDismissal ?? false);
@@ -123,9 +126,7 @@ class PiggyScaffold extends StatelessWidget {
       body: Align(
         alignment: Alignment.topCenter,
         child: ConstrainedBox(
-          constraints: const BoxConstraints(
-            maxWidth: AdaptiveLayout.maxContentWidth,
-          ),
+          constraints: BoxConstraints(maxWidth: maxContentWidth),
           child: scrollView,
         ),
       ),

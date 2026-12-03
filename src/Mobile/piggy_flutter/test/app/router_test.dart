@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' as foundation;
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -512,6 +513,69 @@ void main() {
       await tester.tap(find.byTooltip('Add new account'));
       await _settle(tester);
       expect(find.byType(AccountFormScreen), findsOneWidget);
+      expect(
+        tester
+            .getSize(
+              find.descendant(
+                of: find.byType(AccountFormScreen),
+                matching: find.byType(ListView),
+              ),
+            )
+            .width,
+        816,
+      );
+    });
+
+    testWidgets('compact side strip transaction form fills the safe pane', (
+      tester,
+    ) async {
+      foundation.debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+      addTearDown(() => foundation.debugDefaultTargetPlatformOverride = null);
+      const MethodChannel reservedRegions = MethodChannel(
+        'liquid_glass_widgets/reserved_regions',
+      );
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        reservedRegions,
+        (call) async => switch (call.method) {
+          'observe' => const <Object?>[],
+          'verticalBarEdge' => 'trailing',
+          _ => null,
+        },
+      );
+      addTearDown(
+        () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+          reservedRegions,
+          null,
+        ),
+      );
+
+      final harness = await _Harness.start(
+        tester,
+        size: const Size(466, 678),
+        rightInset: 84,
+        wrapGlass: true,
+      );
+
+      await tester.tap(find.byTooltip('Add new transaction'));
+      await _settle(tester);
+
+      expect(harness.location, Routes.newTransaction);
+      final Finder form = find.byType(TransactionFormPage);
+      expect(form, findsOneWidget);
+      expect(
+        tester
+            .getSize(find.descendant(of: form, matching: find.byType(ListView)))
+            .width,
+        382,
+      );
+      expect(
+        tester
+            .getSize(
+              find.descendant(of: form, matching: find.byType(PiggyCard)).first,
+            )
+            .width,
+        350,
+      );
     });
 
     testWidgets('narrow side strip lays the side bar beside the content', (
@@ -599,6 +663,7 @@ class _Harness {
     Size size = const Size(390, 844),
     double rightInset = 0,
     double leftInset = 0,
+    bool wrapGlass = false,
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
@@ -692,13 +757,23 @@ class _Harness {
             value: transactionSummaryBloc,
           ),
         ],
-        child: App(
-          userRepository: userRepository,
-          transactionRepository: transactionRepository,
-          accountRepository: accountRepository,
-          reportRepository: reportRepository,
-          deepLinks: deepLinks,
-        ),
+        child: wrapGlass
+            ? PiggyGlassSetup.wrap(
+                child: App(
+                  userRepository: userRepository,
+                  transactionRepository: transactionRepository,
+                  accountRepository: accountRepository,
+                  reportRepository: reportRepository,
+                  deepLinks: deepLinks,
+                ),
+              )
+            : App(
+                userRepository: userRepository,
+                transactionRepository: transactionRepository,
+                accountRepository: accountRepository,
+                reportRepository: reportRepository,
+                deepLinks: deepLinks,
+              ),
       ),
     );
     await _settle(tester);

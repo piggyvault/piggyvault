@@ -2,6 +2,7 @@ import 'dart:ui' show DisplayFeature, DisplayFeatureState, DisplayFeatureType;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:piggy_flutter/design_system/design_system.dart';
 import 'package:piggy_flutter/utils/adaptive_layout.dart';
 
 void main() {
@@ -99,9 +100,7 @@ void main() {
     expect(childMediaQuery.viewInsets, const EdgeInsets.only(bottom: 300));
   });
 
-  testWidgets('inner screen centers in safe area and translates features', (
-    tester,
-  ) async {
+  testWidgets('side strip keeps the full safe content width', (tester) async {
     tester.view.physicalSize = const Size(951, 669);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
@@ -141,17 +140,91 @@ void main() {
     );
 
     final child = find.byKey(const Key('inner-child'));
-    expect(tester.getSize(child), const Size(720, 669));
-    expect(tester.getTopLeft(child), const Offset(73.5, 0));
-    expect(childMediaQuery.size, const Size(720, 669));
+    expect(tester.getSize(child), const Size(867, 669));
+    expect(tester.getTopLeft(child), Offset.zero);
+    expect(childMediaQuery.size, const Size(867, 669));
     expect(childMediaQuery.padding, EdgeInsets.zero);
     expect(childMediaQuery.viewPadding, EdgeInsets.zero);
     expect(childMediaQuery.viewInsets, const EdgeInsets.only(bottom: 300));
+    expect(childMediaQuery.displayFeatures, hasLength(2));
+    expect(
+      childMediaQuery.displayFeatures[0].bounds,
+      const Rect.fromLTWH(100, 100, 20, 30),
+    );
+    expect(
+      childMediaQuery.displayFeatures[1].bounds,
+      const Rect.fromLTWH(20, 100, 20, 30),
+    );
+  });
+
+  testWidgets('expanded content without a side strip stays centered', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(951, 669);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    late MediaQueryData childMediaQuery;
+
+    await tester.pumpWidget(
+      MediaQuery(
+        data: const MediaQueryData(
+          size: Size(951, 669),
+          displayFeatures: [
+            DisplayFeature(
+              bounds: Rect.fromLTWH(200, 100, 20, 30),
+              type: DisplayFeatureType.hinge,
+              state: DisplayFeatureState.postureFlat,
+            ),
+            DisplayFeature(
+              bounds: Rect.fromLTWH(20, 100, 20, 30),
+              type: DisplayFeatureType.fold,
+              state: DisplayFeatureState.unknown,
+            ),
+          ],
+        ),
+        child: AdaptiveFrame(
+          child: Builder(
+            builder: (context) {
+              childMediaQuery = MediaQuery.of(context);
+              return const SizedBox.expand(key: Key('expanded-child'));
+            },
+          ),
+        ),
+      ),
+    );
+
+    final child = find.byKey(const Key('expanded-child'));
+    expect(tester.getSize(child), const Size(720, 669));
+    expect(tester.getTopLeft(child), const Offset(115.5, 0));
     expect(childMediaQuery.displayFeatures, hasLength(1));
     expect(
       childMediaQuery.displayFeatures.single.bounds,
-      const Rect.fromLTWH(26.5, 100, 20, 30),
+      const Rect.fromLTWH(84.5, 100, 20, 30),
     );
+  });
+
+  testWidgets('scaffold fills the safe width beside a side strip', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(951, 669);
+    tester.view.devicePixelRatio = 1;
+    tester.view.padding = const FakeViewPadding(right: 84);
+    tester.view.viewPadding = const FakeViewPadding(right: 84);
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: PiggyTheme.light(),
+        builder: (context, child) => PiggyDesignScope(
+          child: AdaptiveFrame(child: child ?? const SizedBox.shrink()),
+        ),
+        home: const PiggyScaffold(title: 'Overview'),
+      ),
+    );
+
+    expect(tester.getSize(find.byType(CustomScrollView)).width, 867);
   });
 
   testWidgets('rotated inner screen preserves its top inset', (tester) async {

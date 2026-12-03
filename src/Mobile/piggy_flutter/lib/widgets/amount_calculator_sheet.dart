@@ -12,6 +12,8 @@ Future<double?> showAmountCalculator(
   return PiggySheet.show<double>(
     context: context,
     title: 'Enter amount',
+    allowExpansion: false,
+    halfSize: 0.75,
     builder: (context) => AmountCalculatorSheet(
       initialAmount: initialAmount,
       currencySymbol: currencySymbol,

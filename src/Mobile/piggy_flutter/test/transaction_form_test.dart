@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_simple_calculator/flutter_simple_calculator.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
+import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:piggy_flutter/blocs/accounts/accounts.dart';
 import 'package:piggy_flutter/blocs/auth/auth.dart';
 import 'package:piggy_flutter/blocs/categories/categories_bloc.dart';
@@ -185,6 +186,29 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Enter amount'), findsOneWidget);
     expect(find.byType(SimpleCalculator), findsOneWidget);
+    final calculatorSheet = tester.widget<GlassModalSheet>(
+      find.byType(GlassModalSheet),
+    );
+    expect(
+      calculatorSheet.detents,
+      const <GlassSheetDetent>{GlassSheetDetent.medium},
+    );
+    expect(calculatorSheet.halfSize, 0.75);
+    expect(
+      tester.getRect(
+        find.byKey(const ValueKey('calculator-use-amount')),
+      ).bottom,
+      lessThanOrEqualTo(
+        tester
+            .getRect(
+              find.ancestor(
+                of: find.byKey(const ValueKey('calculator-use-amount')),
+                matching: find.byType(SingleChildScrollView),
+              ),
+            )
+            .bottom + 1,
+      ),
+    );
 
     Future<void> tapCalculatorKey(String key) async {
       final keyFinder = find
@@ -201,6 +225,10 @@ void main() {
     for (final key in ['1', '2', '+', '3', '×', '2', '=']) {
       await tapCalculatorKey(key);
     }
+    expect(
+      tester.widget<GlassModalSheet>(find.byType(GlassModalSheet)).detents,
+      const <GlassSheetDetent>{GlassSheetDetent.medium},
+    );
     expect(
       find.descendant(
         of: find.byKey(const ValueKey('amount-calculator')),

@@ -23,11 +23,20 @@ class PiggySheet extends StatelessWidget {
     String? title,
     bool isDismissible = true,
     bool isExpanded = false,
+    bool allowExpansion = true,
+    double halfSize = 0.525,
   }) {
     return GlassModalSheet.show<T>(
       context: context,
       isDismissible: isDismissible,
+      halfSize: halfSize,
       initialState: isExpanded ? GlassSheetState.full : GlassSheetState.half,
+      detents: allowExpansion
+          ? const <GlassSheetDetent>{
+              GlassSheetDetent.medium,
+              GlassSheetDetent.large,
+            }
+          : const <GlassSheetDetent>{GlassSheetDetent.medium},
       topBorderRadius: PiggyTokens.of(context).radii.sheet,
       builder: (BuildContext sheetContext) => PiggySheet(
         title: title,

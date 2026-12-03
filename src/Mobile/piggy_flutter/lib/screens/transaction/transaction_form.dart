@@ -291,6 +291,9 @@ class TransactionFormPageState extends State<TransactionFormPage> {
                           decoration: InputDecoration(
                             labelText: 'Amount',
                             hintText: 'Tap to enter amount',
+                            hintStyle: amountStyle?.copyWith(
+                              color: theme.colorScheme.onSurfaceVariant,
+                            ),
                             prefixText: _account?.currencySymbol,
                             prefixStyle: amountStyle,
                             suffixText: _account?.currencyCode,

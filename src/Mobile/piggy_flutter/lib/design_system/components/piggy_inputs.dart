@@ -294,6 +294,23 @@ class _PiggyDropdownPickerState<T> extends State<_PiggyDropdownPicker<T>> {
   }
 }
 
+/// Shows the shared Liquid Glass date picker with app-themed accent colors.
+Future<DateTime?> showPiggyDatePicker({
+  required BuildContext context,
+  required DateTime initialDate,
+  required DateTime firstDate,
+  required DateTime lastDate,
+  String title = 'Select date',
+}) => showGlassDatePicker(
+  context: context,
+  initialDateTime: initialDate,
+  mode: GlassDatePickerMode.date,
+  minimumDate: firstDate,
+  maximumDate: lastDate,
+  tintColor: Theme.of(context).colorScheme.primary,
+  title: title,
+);
+
 /// A segment of [PiggySegmentedControl].
 @immutable
 class PiggySegment<T> {

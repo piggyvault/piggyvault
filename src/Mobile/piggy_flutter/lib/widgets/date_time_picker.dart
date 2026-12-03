@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:piggy_flutter/design_system/design_system.dart';
 import 'package:piggy_flutter/widgets/input_dropdown.dart';
 
 class DateTimePicker extends StatelessWidget {
@@ -21,11 +22,12 @@ class DateTimePicker extends StatelessWidget {
   final ValueChanged<TimeOfDay>? selectTime;
 
   Future<Null> _selectDate(BuildContext context) async {
-    final DateTime? picked = await showDatePicker(
+    final DateTime? picked = await showPiggyDatePicker(
       context: context,
       initialDate: selectedDate!,
       firstDate: DateTime(2015, 8),
       lastDate: DateTime(2101),
+      title: labelText ?? 'Select date',
     );
     if (picked != null && picked != selectedDate) selectDate!(picked);
   }

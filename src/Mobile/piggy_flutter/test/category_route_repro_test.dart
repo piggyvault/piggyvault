@@ -1,16 +1,17 @@
 // ignore: deprecated_member_use
 import 'dart:async';
 
-import 'package:flutter/material.dart'
+import 'package:material_ui/material_ui.dart'
     show MaterialPageRoute, Navigator, NavigatorState, Size;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:piggy_flutter/blocs/auth/auth_bloc.dart';
 import 'package:piggy_flutter/blocs/categories/categories.dart';
+import 'package:piggy_flutter/blocs/theme_mode/theme_mode.dart';
 import 'package:piggy_flutter/models/category.dart';
 import 'package:piggy_flutter/repositories/repositories.dart';
 import 'package:piggy_flutter/screens/category/category_list.dart';
-import 'package:piggy_flutter/main.dart';
+import 'package:piggy_flutter/app/app.dart';
 
 void main() {
   for (final (size, rightInset) in [
@@ -26,14 +27,17 @@ void main() {
       tester.view.viewPadding = FakeViewPadding(right: rightInset);
       addTearDown(tester.view.reset);
       final (bloc, authBloc) = await _createCategoriesBlocs();
+      final themeModeCubit = ThemeModeCubit();
       addTearDown(() async {
         await bloc.close();
         await authBloc.close();
+        await themeModeCubit.close();
       });
 
       await tester.pumpWidget(
         MultiBlocProvider(
           providers: [
+            BlocProvider<ThemeModeCubit>.value(value: themeModeCubit),
             BlocProvider<AuthBloc>.value(value: authBloc),
             BlocProvider<CategoriesBloc>.value(value: bloc),
           ],
@@ -49,9 +53,7 @@ void main() {
       final navigator = tester.state<NavigatorState>(find.byType(Navigator));
       unawaited(
         navigator.push(
-          MaterialPageRoute<void>(
-            builder: (_) => const CategoryListPage(animationController: null),
-          ),
+          MaterialPageRoute<void>(builder: (_) => const CategoryListPage()),
         ),
       );
       await tester.pumpAndSettle();

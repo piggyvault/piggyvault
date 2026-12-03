@@ -1,4 +1,5 @@
 /// This package contains all the constants used.
+library;
 
 const BUBBLE_WIDTH = 55.0;
 

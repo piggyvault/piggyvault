@@ -7,13 +7,13 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:piggy_flutter/utils/uidata.dart';
 
 class RestClient {
-  static const ApiEndpointUrl = "https://piggyvault.abhith.net/api";
+  static const String apiEndpointUrl = "https://piggyvault.abhith.net/api";
 
   Future<ApiResponse<T?>> getAsync<T>(String resourcePath) async {
     final prefs = await SharedPreferences.getInstance();
     var token = prefs.getString(UIData.authToken);
     var tenantId = prefs.getInt(UIData.tenantId);
-    var url = Uri.parse('$ApiEndpointUrl/$resourcePath');
+    var url = Uri.parse('$apiEndpointUrl/$resourcePath');
 
     var response = await http.get(
       url,
@@ -53,7 +53,7 @@ class RestClient {
       };
     }
 
-    var url = Uri.parse('$ApiEndpointUrl/$resourcePath');
+    var url = Uri.parse('$apiEndpointUrl/$resourcePath');
 
     var response = await http.post(url, body: content, headers: headers);
     return processResponse<T>(response);

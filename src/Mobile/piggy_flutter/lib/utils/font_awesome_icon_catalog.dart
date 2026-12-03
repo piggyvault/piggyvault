@@ -59,7 +59,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'innosoft': IconPickerIcon(
     name: 'innosoft',
-    data: FontAwesomeIcons.innosoft.data,
+    data: FontAwesomeIcons.fortyTwoGroup.data,
     pack: 'fontAwesomeIcons',
   ),
   'fiveHundredPx': IconPickerIcon(
@@ -89,7 +89,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidContactBook': IconPickerIcon(
     name: 'solidContactBook',
-    data: FontAwesomeIcons.solidContactBook.data,
+    data: FontAwesomeIcons.solidAddressBook.data,
     pack: 'fontAwesomeIcons',
   ),
   'addressBook': IconPickerIcon(
@@ -99,7 +99,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'contactBook': IconPickerIcon(
     name: 'contactBook',
-    data: FontAwesomeIcons.contactBook.data,
+    data: FontAwesomeIcons.addressBook.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidAddressCard': IconPickerIcon(
@@ -109,12 +109,12 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidContactCard': IconPickerIcon(
     name: 'solidContactCard',
-    data: FontAwesomeIcons.solidContactCard.data,
+    data: FontAwesomeIcons.solidAddressCard.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidVcard': IconPickerIcon(
     name: 'solidVcard',
-    data: FontAwesomeIcons.solidVcard.data,
+    data: FontAwesomeIcons.solidAddressCard.data,
     pack: 'fontAwesomeIcons',
   ),
   'addressCard': IconPickerIcon(
@@ -124,12 +124,12 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'contactCard': IconPickerIcon(
     name: 'contactCard',
-    data: FontAwesomeIcons.contactCard.data,
+    data: FontAwesomeIcons.addressCard.data,
     pack: 'fontAwesomeIcons',
   ),
   'vcard': IconPickerIcon(
     name: 'vcard',
-    data: FontAwesomeIcons.vcard.data,
+    data: FontAwesomeIcons.addressCard.data,
     pack: 'fontAwesomeIcons',
   ),
   'adn': IconPickerIcon(
@@ -259,7 +259,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'angleDoubleDown': IconPickerIcon(
     name: 'angleDoubleDown',
-    data: FontAwesomeIcons.angleDoubleDown.data,
+    data: FontAwesomeIcons.anglesDown.data,
     pack: 'fontAwesomeIcons',
   ),
   'anglesLeft': IconPickerIcon(
@@ -269,7 +269,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'angleDoubleLeft': IconPickerIcon(
     name: 'angleDoubleLeft',
-    data: FontAwesomeIcons.angleDoubleLeft.data,
+    data: FontAwesomeIcons.anglesLeft.data,
     pack: 'fontAwesomeIcons',
   ),
   'anglesRight': IconPickerIcon(
@@ -279,7 +279,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'angleDoubleRight': IconPickerIcon(
     name: 'angleDoubleRight',
-    data: FontAwesomeIcons.angleDoubleRight.data,
+    data: FontAwesomeIcons.anglesRight.data,
     pack: 'fontAwesomeIcons',
   ),
   'anglesUp': IconPickerIcon(
@@ -289,7 +289,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'angleDoubleUp': IconPickerIcon(
     name: 'angleDoubleUp',
-    data: FontAwesomeIcons.angleDoubleUp.data,
+    data: FontAwesomeIcons.anglesUp.data,
     pack: 'fontAwesomeIcons',
   ),
   'angrycreative': IconPickerIcon(
@@ -339,7 +339,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'appleAlt': IconPickerIcon(
     name: 'appleAlt',
-    data: FontAwesomeIcons.appleAlt.data,
+    data: FontAwesomeIcons.appleWhole.data,
     pack: 'fontAwesomeIcons',
   ),
   'archway': IconPickerIcon(
@@ -359,12 +359,12 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'sortNumericAsc': IconPickerIcon(
     name: 'sortNumericAsc',
-    data: FontAwesomeIcons.sortNumericAsc.data,
+    data: FontAwesomeIcons.arrowDown19.data,
     pack: 'fontAwesomeIcons',
   ),
   'sortNumericDown': IconPickerIcon(
     name: 'sortNumericDown',
-    data: FontAwesomeIcons.sortNumericDown.data,
+    data: FontAwesomeIcons.arrowDown19.data,
     pack: 'fontAwesomeIcons',
   ),
   'arrowDown91': IconPickerIcon(
@@ -374,12 +374,12 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'sortNumericDesc': IconPickerIcon(
     name: 'sortNumericDesc',
-    data: FontAwesomeIcons.sortNumericDesc.data,
+    data: FontAwesomeIcons.arrowDown91.data,
     pack: 'fontAwesomeIcons',
   ),
   'sortNumericDownAlt': IconPickerIcon(
     name: 'sortNumericDownAlt',
-    data: FontAwesomeIcons.sortNumericDownAlt.data,
+    data: FontAwesomeIcons.arrowDown91.data,
     pack: 'fontAwesomeIcons',
   ),
   'arrowDownAZ': IconPickerIcon(
@@ -389,12 +389,12 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'sortAlphaAsc': IconPickerIcon(
     name: 'sortAlphaAsc',
-    data: FontAwesomeIcons.sortAlphaAsc.data,
+    data: FontAwesomeIcons.arrowDownAZ.data,
     pack: 'fontAwesomeIcons',
   ),
   'sortAlphaDown': IconPickerIcon(
     name: 'sortAlphaDown',
-    data: FontAwesomeIcons.sortAlphaDown.data,
+    data: FontAwesomeIcons.arrowDownAZ.data,
     pack: 'fontAwesomeIcons',
   ),
   'arrowDownLong': IconPickerIcon(
@@ -404,7 +404,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'longArrowDown': IconPickerIcon(
     name: 'longArrowDown',
-    data: FontAwesomeIcons.longArrowDown.data,
+    data: FontAwesomeIcons.arrowDownLong.data,
     pack: 'fontAwesomeIcons',
   ),
   'arrowDownShortWide': IconPickerIcon(
@@ -414,12 +414,12 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'sortAmountDesc': IconPickerIcon(
     name: 'sortAmountDesc',
-    data: FontAwesomeIcons.sortAmountDesc.data,
+    data: FontAwesomeIcons.arrowDownShortWide.data,
     pack: 'fontAwesomeIcons',
   ),
   'sortAmountDownAlt': IconPickerIcon(
     name: 'sortAmountDownAlt',
-    data: FontAwesomeIcons.sortAmountDownAlt.data,
+    data: FontAwesomeIcons.arrowDownShortWide.data,
     pack: 'fontAwesomeIcons',
   ),
   'arrowDownUpAcrossLine': IconPickerIcon(
@@ -439,12 +439,12 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'sortAmountAsc': IconPickerIcon(
     name: 'sortAmountAsc',
-    data: FontAwesomeIcons.sortAmountAsc.data,
+    data: FontAwesomeIcons.arrowDownWideShort.data,
     pack: 'fontAwesomeIcons',
   ),
   'sortAmountDown': IconPickerIcon(
     name: 'sortAmountDown',
-    data: FontAwesomeIcons.sortAmountDown.data,
+    data: FontAwesomeIcons.arrowDownWideShort.data,
     pack: 'fontAwesomeIcons',
   ),
   'arrowDownZA': IconPickerIcon(
@@ -454,12 +454,12 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'sortAlphaDesc': IconPickerIcon(
     name: 'sortAlphaDesc',
-    data: FontAwesomeIcons.sortAlphaDesc.data,
+    data: FontAwesomeIcons.arrowDownZA.data,
     pack: 'fontAwesomeIcons',
   ),
   'sortAlphaDownAlt': IconPickerIcon(
     name: 'sortAlphaDownAlt',
-    data: FontAwesomeIcons.sortAlphaDownAlt.data,
+    data: FontAwesomeIcons.arrowDownZA.data,
     pack: 'fontAwesomeIcons',
   ),
   'arrowLeft': IconPickerIcon(
@@ -474,7 +474,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'longArrowLeft': IconPickerIcon(
     name: 'longArrowLeft',
-    data: FontAwesomeIcons.longArrowLeft.data,
+    data: FontAwesomeIcons.arrowLeftLong.data,
     pack: 'fontAwesomeIcons',
   ),
   'arrowPointer': IconPickerIcon(
@@ -484,7 +484,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'mousePointer': IconPickerIcon(
     name: 'mousePointer',
-    data: FontAwesomeIcons.mousePointer.data,
+    data: FontAwesomeIcons.arrowPointer.data,
     pack: 'fontAwesomeIcons',
   ),
   'arrowRight': IconPickerIcon(
@@ -499,7 +499,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'exchange': IconPickerIcon(
     name: 'exchange',
-    data: FontAwesomeIcons.exchange.data,
+    data: FontAwesomeIcons.arrowRightArrowLeft.data,
     pack: 'fontAwesomeIcons',
   ),
   'arrowRightFromBracket': IconPickerIcon(
@@ -509,7 +509,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'signOut': IconPickerIcon(
     name: 'signOut',
-    data: FontAwesomeIcons.signOut.data,
+    data: FontAwesomeIcons.arrowRightFromBracket.data,
     pack: 'fontAwesomeIcons',
   ),
   'arrowRightLong': IconPickerIcon(
@@ -519,7 +519,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'longArrowRight': IconPickerIcon(
     name: 'longArrowRight',
-    data: FontAwesomeIcons.longArrowRight.data,
+    data: FontAwesomeIcons.arrowRightLong.data,
     pack: 'fontAwesomeIcons',
   ),
   'arrowRightToBracket': IconPickerIcon(
@@ -529,7 +529,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'signIn': IconPickerIcon(
     name: 'signIn',
-    data: FontAwesomeIcons.signIn.data,
+    data: FontAwesomeIcons.arrowRightToBracket.data,
     pack: 'fontAwesomeIcons',
   ),
   'arrowRightToCity': IconPickerIcon(
@@ -544,22 +544,22 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'arrowLeftRotate': IconPickerIcon(
     name: 'arrowLeftRotate',
-    data: FontAwesomeIcons.arrowLeftRotate.data,
+    data: FontAwesomeIcons.arrowRotateLeft.data,
     pack: 'fontAwesomeIcons',
   ),
   'arrowRotateBack': IconPickerIcon(
     name: 'arrowRotateBack',
-    data: FontAwesomeIcons.arrowRotateBack.data,
+    data: FontAwesomeIcons.arrowRotateLeft.data,
     pack: 'fontAwesomeIcons',
   ),
   'arrowRotateBackward': IconPickerIcon(
     name: 'arrowRotateBackward',
-    data: FontAwesomeIcons.arrowRotateBackward.data,
+    data: FontAwesomeIcons.arrowRotateLeft.data,
     pack: 'fontAwesomeIcons',
   ),
   'undo': IconPickerIcon(
     name: 'undo',
-    data: FontAwesomeIcons.undo.data,
+    data: FontAwesomeIcons.arrowRotateLeft.data,
     pack: 'fontAwesomeIcons',
   ),
   'arrowRotateRight': IconPickerIcon(
@@ -569,17 +569,17 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'arrowRightRotate': IconPickerIcon(
     name: 'arrowRightRotate',
-    data: FontAwesomeIcons.arrowRightRotate.data,
+    data: FontAwesomeIcons.arrowRotateRight.data,
     pack: 'fontAwesomeIcons',
   ),
   'arrowRotateForward': IconPickerIcon(
     name: 'arrowRotateForward',
-    data: FontAwesomeIcons.arrowRotateForward.data,
+    data: FontAwesomeIcons.arrowRotateRight.data,
     pack: 'fontAwesomeIcons',
   ),
   'redo': IconPickerIcon(
     name: 'redo',
-    data: FontAwesomeIcons.redo.data,
+    data: FontAwesomeIcons.arrowRotateRight.data,
     pack: 'fontAwesomeIcons',
   ),
   'arrowTrendDown': IconPickerIcon(
@@ -599,7 +599,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'levelDown': IconPickerIcon(
     name: 'levelDown',
-    data: FontAwesomeIcons.levelDown.data,
+    data: FontAwesomeIcons.arrowTurnDown.data,
     pack: 'fontAwesomeIcons',
   ),
   'arrowTurnUp': IconPickerIcon(
@@ -609,7 +609,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'levelUp': IconPickerIcon(
     name: 'levelUp',
-    data: FontAwesomeIcons.levelUp.data,
+    data: FontAwesomeIcons.arrowTurnUp.data,
     pack: 'fontAwesomeIcons',
   ),
   'arrowUp': IconPickerIcon(
@@ -624,7 +624,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'sortNumericUp': IconPickerIcon(
     name: 'sortNumericUp',
-    data: FontAwesomeIcons.sortNumericUp.data,
+    data: FontAwesomeIcons.arrowUp19.data,
     pack: 'fontAwesomeIcons',
   ),
   'arrowUp91': IconPickerIcon(
@@ -634,7 +634,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'sortNumericUpAlt': IconPickerIcon(
     name: 'sortNumericUpAlt',
-    data: FontAwesomeIcons.sortNumericUpAlt.data,
+    data: FontAwesomeIcons.arrowUp91.data,
     pack: 'fontAwesomeIcons',
   ),
   'arrowUpAZ': IconPickerIcon(
@@ -644,7 +644,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'sortAlphaUp': IconPickerIcon(
     name: 'sortAlphaUp',
-    data: FontAwesomeIcons.sortAlphaUp.data,
+    data: FontAwesomeIcons.arrowUpAZ.data,
     pack: 'fontAwesomeIcons',
   ),
   'arrowUpFromBracket': IconPickerIcon(
@@ -669,7 +669,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'longArrowUp': IconPickerIcon(
     name: 'longArrowUp',
-    data: FontAwesomeIcons.longArrowUp.data,
+    data: FontAwesomeIcons.arrowUpLong.data,
     pack: 'fontAwesomeIcons',
   ),
   'arrowUpRightDots': IconPickerIcon(
@@ -684,7 +684,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'externalLink': IconPickerIcon(
     name: 'externalLink',
-    data: FontAwesomeIcons.externalLink.data,
+    data: FontAwesomeIcons.arrowUpRightFromSquare.data,
     pack: 'fontAwesomeIcons',
   ),
   'arrowUpShortWide': IconPickerIcon(
@@ -694,7 +694,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'sortAmountUpAlt': IconPickerIcon(
     name: 'sortAmountUpAlt',
-    data: FontAwesomeIcons.sortAmountUpAlt.data,
+    data: FontAwesomeIcons.arrowUpShortWide.data,
     pack: 'fontAwesomeIcons',
   ),
   'arrowUpWideShort': IconPickerIcon(
@@ -704,7 +704,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'sortAmountUp': IconPickerIcon(
     name: 'sortAmountUp',
-    data: FontAwesomeIcons.sortAmountUp.data,
+    data: FontAwesomeIcons.arrowUpWideShort.data,
     pack: 'fontAwesomeIcons',
   ),
   'arrowUpZA': IconPickerIcon(
@@ -714,7 +714,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'sortAlphaUpAlt': IconPickerIcon(
     name: 'sortAlphaUpAlt',
-    data: FontAwesomeIcons.sortAlphaUpAlt.data,
+    data: FontAwesomeIcons.arrowUpZA.data,
     pack: 'fontAwesomeIcons',
   ),
   'arrowsDownToLine': IconPickerIcon(
@@ -734,7 +734,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'arrowsH': IconPickerIcon(
     name: 'arrowsH',
-    data: FontAwesomeIcons.arrowsH.data,
+    data: FontAwesomeIcons.arrowsLeftRight.data,
     pack: 'fontAwesomeIcons',
   ),
   'arrowsLeftRightToLine': IconPickerIcon(
@@ -749,12 +749,12 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'refresh': IconPickerIcon(
     name: 'refresh',
-    data: FontAwesomeIcons.refresh.data,
+    data: FontAwesomeIcons.arrowsRotate.data,
     pack: 'fontAwesomeIcons',
   ),
   'sync': IconPickerIcon(
     name: 'sync',
-    data: FontAwesomeIcons.sync.data,
+    data: FontAwesomeIcons.arrowsRotate.data,
     pack: 'fontAwesomeIcons',
   ),
   'arrowsSpin': IconPickerIcon(
@@ -799,7 +799,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'arrowsV': IconPickerIcon(
     name: 'arrowsV',
-    data: FontAwesomeIcons.arrowsV.data,
+    data: FontAwesomeIcons.arrowsUpDown.data,
     pack: 'fontAwesomeIcons',
   ),
   'arrowsUpDownLeftRight': IconPickerIcon(
@@ -809,7 +809,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'arrows': IconPickerIcon(
     name: 'arrows',
-    data: FontAwesomeIcons.arrows.data,
+    data: FontAwesomeIcons.arrowsUpDownLeftRight.data,
     pack: 'fontAwesomeIcons',
   ),
   'arrowsUpToLine': IconPickerIcon(
@@ -904,7 +904,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'carriageBaby': IconPickerIcon(
     name: 'carriageBaby',
-    data: FontAwesomeIcons.carriageBaby.data,
+    data: FontAwesomeIcons.babyCarriage.data,
     pack: 'fontAwesomeIcons',
   ),
   'backward': IconPickerIcon(
@@ -919,7 +919,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'fastBackward': IconPickerIcon(
     name: 'fastBackward',
-    data: FontAwesomeIcons.fastBackward.data,
+    data: FontAwesomeIcons.backwardFast.data,
     pack: 'fontAwesomeIcons',
   ),
   'backwardStep': IconPickerIcon(
@@ -929,7 +929,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'stepBackward': IconPickerIcon(
     name: 'stepBackward',
-    data: FontAwesomeIcons.stepBackward.data,
+    data: FontAwesomeIcons.backwardStep.data,
     pack: 'fontAwesomeIcons',
   ),
   'bacon': IconPickerIcon(
@@ -954,7 +954,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'shoppingBag': IconPickerIcon(
     name: 'shoppingBag',
-    data: FontAwesomeIcons.shoppingBag.data,
+    data: FontAwesomeIcons.bagShopping.data,
     pack: 'fontAwesomeIcons',
   ),
   'bahai': IconPickerIcon(
@@ -964,7 +964,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'haykal': IconPickerIcon(
     name: 'haykal',
-    data: FontAwesomeIcons.haykal.data,
+    data: FontAwesomeIcons.bahai.data,
     pack: 'fontAwesomeIcons',
   ),
   'bahtSign': IconPickerIcon(
@@ -979,7 +979,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'cancel': IconPickerIcon(
     name: 'cancel',
-    data: FontAwesomeIcons.cancel.data,
+    data: FontAwesomeIcons.ban.data,
     pack: 'fontAwesomeIcons',
   ),
   'banSmoking': IconPickerIcon(
@@ -989,7 +989,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'smokingBan': IconPickerIcon(
     name: 'smokingBan',
-    data: FontAwesomeIcons.smokingBan.data,
+    data: FontAwesomeIcons.banSmoking.data,
     pack: 'fontAwesomeIcons',
   ),
   'bandage': IconPickerIcon(
@@ -999,7 +999,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'bandAid': IconPickerIcon(
     name: 'bandAid',
-    data: FontAwesomeIcons.bandAid.data,
+    data: FontAwesomeIcons.bandage.data,
     pack: 'fontAwesomeIcons',
   ),
   'bandcamp': IconPickerIcon(
@@ -1024,7 +1024,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'navicon': IconPickerIcon(
     name: 'navicon',
-    data: FontAwesomeIcons.navicon.data,
+    data: FontAwesomeIcons.bars.data,
     pack: 'fontAwesomeIcons',
   ),
   'barsProgress': IconPickerIcon(
@@ -1034,7 +1034,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'tasksAlt': IconPickerIcon(
     name: 'tasksAlt',
-    data: FontAwesomeIcons.tasksAlt.data,
+    data: FontAwesomeIcons.barsProgress.data,
     pack: 'fontAwesomeIcons',
   ),
   'barsStaggered': IconPickerIcon(
@@ -1044,12 +1044,12 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'reorder': IconPickerIcon(
     name: 'reorder',
-    data: FontAwesomeIcons.reorder.data,
+    data: FontAwesomeIcons.barsStaggered.data,
     pack: 'fontAwesomeIcons',
   ),
   'stream': IconPickerIcon(
     name: 'stream',
-    data: FontAwesomeIcons.stream.data,
+    data: FontAwesomeIcons.barsStaggered.data,
     pack: 'fontAwesomeIcons',
   ),
   'baseball': IconPickerIcon(
@@ -1059,7 +1059,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'baseballBall': IconPickerIcon(
     name: 'baseballBall',
-    data: FontAwesomeIcons.baseballBall.data,
+    data: FontAwesomeIcons.baseball.data,
     pack: 'fontAwesomeIcons',
   ),
   'baseballBatBall': IconPickerIcon(
@@ -1074,7 +1074,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'shoppingBasket': IconPickerIcon(
     name: 'shoppingBasket',
-    data: FontAwesomeIcons.shoppingBasket.data,
+    data: FontAwesomeIcons.basketShopping.data,
     pack: 'fontAwesomeIcons',
   ),
   'basketball': IconPickerIcon(
@@ -1084,7 +1084,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'basketballBall': IconPickerIcon(
     name: 'basketballBall',
-    data: FontAwesomeIcons.basketballBall.data,
+    data: FontAwesomeIcons.basketball.data,
     pack: 'fontAwesomeIcons',
   ),
   'bath': IconPickerIcon(
@@ -1094,7 +1094,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'bathtub': IconPickerIcon(
     name: 'bathtub',
-    data: FontAwesomeIcons.bathtub.data,
+    data: FontAwesomeIcons.bath.data,
     pack: 'fontAwesomeIcons',
   ),
   'batteryEmpty': IconPickerIcon(
@@ -1104,7 +1104,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'battery0': IconPickerIcon(
     name: 'battery0',
-    data: FontAwesomeIcons.battery0.data,
+    data: FontAwesomeIcons.batteryEmpty.data,
     pack: 'fontAwesomeIcons',
   ),
   'batteryFull': IconPickerIcon(
@@ -1114,12 +1114,12 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'battery': IconPickerIcon(
     name: 'battery',
-    data: FontAwesomeIcons.battery.data,
+    data: FontAwesomeIcons.batteryFull.data,
     pack: 'fontAwesomeIcons',
   ),
   'battery5': IconPickerIcon(
     name: 'battery5',
-    data: FontAwesomeIcons.battery5.data,
+    data: FontAwesomeIcons.batteryFull.data,
     pack: 'fontAwesomeIcons',
   ),
   'batteryHalf': IconPickerIcon(
@@ -1129,7 +1129,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'battery3': IconPickerIcon(
     name: 'battery3',
-    data: FontAwesomeIcons.battery3.data,
+    data: FontAwesomeIcons.batteryHalf.data,
     pack: 'fontAwesomeIcons',
   ),
   'batteryQuarter': IconPickerIcon(
@@ -1139,7 +1139,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'battery2': IconPickerIcon(
     name: 'battery2',
-    data: FontAwesomeIcons.battery2.data,
+    data: FontAwesomeIcons.batteryQuarter.data,
     pack: 'fontAwesomeIcons',
   ),
   'batteryThreeQuarters': IconPickerIcon(
@@ -1149,7 +1149,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'battery4': IconPickerIcon(
     name: 'battery4',
-    data: FontAwesomeIcons.battery4.data,
+    data: FontAwesomeIcons.batteryThreeQuarters.data,
     pack: 'fontAwesomeIcons',
   ),
   'battleNet': IconPickerIcon(
@@ -1169,7 +1169,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'procedures': IconPickerIcon(
     name: 'procedures',
-    data: FontAwesomeIcons.procedures.data,
+    data: FontAwesomeIcons.bedPulse.data,
     pack: 'fontAwesomeIcons',
   ),
   'beerMugEmpty': IconPickerIcon(
@@ -1179,7 +1179,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'beer': IconPickerIcon(
     name: 'beer',
-    data: FontAwesomeIcons.beer.data,
+    data: FontAwesomeIcons.beerMugEmpty.data,
     pack: 'fontAwesomeIcons',
   ),
   'behance': IconPickerIcon(
@@ -1204,7 +1204,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'conciergeBell': IconPickerIcon(
     name: 'conciergeBell',
-    data: FontAwesomeIcons.conciergeBell.data,
+    data: FontAwesomeIcons.bellConcierge.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidBellSlash': IconPickerIcon(
@@ -1324,7 +1324,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'zap': IconPickerIcon(
     name: 'zap',
-    data: FontAwesomeIcons.zap.data,
+    data: FontAwesomeIcons.bolt.data,
     pack: 'fontAwesomeIcons',
   ),
   'boltLightning': IconPickerIcon(
@@ -1359,7 +1359,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'atlas': IconPickerIcon(
     name: 'atlas',
-    data: FontAwesomeIcons.atlas.data,
+    data: FontAwesomeIcons.bookAtlas.data,
     pack: 'fontAwesomeIcons',
   ),
   'bookBible': IconPickerIcon(
@@ -1369,7 +1369,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'bible': IconPickerIcon(
     name: 'bible',
-    data: FontAwesomeIcons.bible.data,
+    data: FontAwesomeIcons.bookBible.data,
     pack: 'fontAwesomeIcons',
   ),
   'bookBookmark': IconPickerIcon(
@@ -1384,7 +1384,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'journalWhills': IconPickerIcon(
     name: 'journalWhills',
-    data: FontAwesomeIcons.journalWhills.data,
+    data: FontAwesomeIcons.bookJournalWhills.data,
     pack: 'fontAwesomeIcons',
   ),
   'bookMedical': IconPickerIcon(
@@ -1404,7 +1404,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'bookReader': IconPickerIcon(
     name: 'bookReader',
-    data: FontAwesomeIcons.bookReader.data,
+    data: FontAwesomeIcons.bookOpenReader.data,
     pack: 'fontAwesomeIcons',
   ),
   'bookQuran': IconPickerIcon(
@@ -1414,7 +1414,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'quran': IconPickerIcon(
     name: 'quran',
-    data: FontAwesomeIcons.quran.data,
+    data: FontAwesomeIcons.bookQuran.data,
     pack: 'fontAwesomeIcons',
   ),
   'bookSkull': IconPickerIcon(
@@ -1424,7 +1424,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'bookDead': IconPickerIcon(
     name: 'bookDead',
-    data: FontAwesomeIcons.bookDead.data,
+    data: FontAwesomeIcons.bookSkull.data,
     pack: 'fontAwesomeIcons',
   ),
   'bookTanakh': IconPickerIcon(
@@ -1434,7 +1434,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'tanakh': IconPickerIcon(
     name: 'tanakh',
-    data: FontAwesomeIcons.tanakh.data,
+    data: FontAwesomeIcons.bookTanakh.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidBookmark': IconPickerIcon(
@@ -1469,7 +1469,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'borderStyle': IconPickerIcon(
     name: 'borderStyle',
-    data: FontAwesomeIcons.borderStyle.data,
+    data: FontAwesomeIcons.borderTopLeft.data,
     pack: 'fontAwesomeIcons',
   ),
   'boreHole': IconPickerIcon(
@@ -1519,7 +1519,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'archive': IconPickerIcon(
     name: 'archive',
-    data: FontAwesomeIcons.archive.data,
+    data: FontAwesomeIcons.boxArchive.data,
     pack: 'fontAwesomeIcons',
   ),
   'boxOpen': IconPickerIcon(
@@ -1544,12 +1544,12 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'boxes': IconPickerIcon(
     name: 'boxes',
-    data: FontAwesomeIcons.boxes.data,
+    data: FontAwesomeIcons.boxesStacked.data,
     pack: 'fontAwesomeIcons',
   ),
   'boxesAlt': IconPickerIcon(
     name: 'boxesAlt',
-    data: FontAwesomeIcons.boxesAlt.data,
+    data: FontAwesomeIcons.boxesStacked.data,
     pack: 'fontAwesomeIcons',
   ),
   'braille': IconPickerIcon(
@@ -1634,12 +1634,12 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'quidditch': IconPickerIcon(
     name: 'quidditch',
-    data: FontAwesomeIcons.quidditch.data,
+    data: FontAwesomeIcons.broomBall.data,
     pack: 'fontAwesomeIcons',
   ),
   'quidditchBroomBall': IconPickerIcon(
     name: 'quidditchBroomBall',
-    data: FontAwesomeIcons.quidditchBroomBall.data,
+    data: FontAwesomeIcons.broomBall.data,
     pack: 'fontAwesomeIcons',
   ),
   'brush': IconPickerIcon(
@@ -1714,22 +1714,22 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'bank': IconPickerIcon(
     name: 'bank',
-    data: FontAwesomeIcons.bank.data,
+    data: FontAwesomeIcons.buildingColumns.data,
     pack: 'fontAwesomeIcons',
   ),
   'institution': IconPickerIcon(
     name: 'institution',
-    data: FontAwesomeIcons.institution.data,
+    data: FontAwesomeIcons.buildingColumns.data,
     pack: 'fontAwesomeIcons',
   ),
   'museum': IconPickerIcon(
     name: 'museum',
-    data: FontAwesomeIcons.museum.data,
+    data: FontAwesomeIcons.buildingColumns.data,
     pack: 'fontAwesomeIcons',
   ),
   'university': IconPickerIcon(
     name: 'university',
-    data: FontAwesomeIcons.university.data,
+    data: FontAwesomeIcons.buildingColumns.data,
     pack: 'fontAwesomeIcons',
   ),
   'buildingFlag': IconPickerIcon(
@@ -1784,7 +1784,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'hamburger': IconPickerIcon(
     name: 'hamburger',
-    data: FontAwesomeIcons.hamburger.data,
+    data: FontAwesomeIcons.burger.data,
     pack: 'fontAwesomeIcons',
   ),
   'buromobelexperte': IconPickerIcon(
@@ -1809,7 +1809,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'busAlt': IconPickerIcon(
     name: 'busAlt',
-    data: FontAwesomeIcons.busAlt.data,
+    data: FontAwesomeIcons.busSimple.data,
     pack: 'fontAwesomeIcons',
   ),
   'businessTime': IconPickerIcon(
@@ -1819,7 +1819,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'briefcaseClock': IconPickerIcon(
     name: 'briefcaseClock',
-    data: FontAwesomeIcons.briefcaseClock.data,
+    data: FontAwesomeIcons.businessTime.data,
     pack: 'fontAwesomeIcons',
   ),
   'buyNLarge': IconPickerIcon(
@@ -1844,7 +1844,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'tram': IconPickerIcon(
     name: 'tram',
-    data: FontAwesomeIcons.tram.data,
+    data: FontAwesomeIcons.cableCar.data,
     pack: 'fontAwesomeIcons',
   ),
   'cakeCandles': IconPickerIcon(
@@ -1854,12 +1854,12 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'birthdayCake': IconPickerIcon(
     name: 'birthdayCake',
-    data: FontAwesomeIcons.birthdayCake.data,
+    data: FontAwesomeIcons.cakeCandles.data,
     pack: 'fontAwesomeIcons',
   ),
   'cake': IconPickerIcon(
     name: 'cake',
-    data: FontAwesomeIcons.cake.data,
+    data: FontAwesomeIcons.cakeCandles.data,
     pack: 'fontAwesomeIcons',
   ),
   'calculator': IconPickerIcon(
@@ -1899,7 +1899,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidCalendarAlt': IconPickerIcon(
     name: 'solidCalendarAlt',
-    data: FontAwesomeIcons.solidCalendarAlt.data,
+    data: FontAwesomeIcons.solidCalendarDays.data,
     pack: 'fontAwesomeIcons',
   ),
   'calendarDays': IconPickerIcon(
@@ -1909,7 +1909,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'calendarAlt': IconPickerIcon(
     name: 'calendarAlt',
-    data: FontAwesomeIcons.calendarAlt.data,
+    data: FontAwesomeIcons.calendarDays.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidCalendarMinus': IconPickerIcon(
@@ -1944,7 +1944,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidCalendarTimes': IconPickerIcon(
     name: 'solidCalendarTimes',
-    data: FontAwesomeIcons.solidCalendarTimes.data,
+    data: FontAwesomeIcons.solidCalendarXmark.data,
     pack: 'fontAwesomeIcons',
   ),
   'calendarXmark': IconPickerIcon(
@@ -1954,7 +1954,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'calendarTimes': IconPickerIcon(
     name: 'calendarTimes',
-    data: FontAwesomeIcons.calendarTimes.data,
+    data: FontAwesomeIcons.calendarXmark.data,
     pack: 'fontAwesomeIcons',
   ),
   'camera': IconPickerIcon(
@@ -1964,7 +1964,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'cameraAlt': IconPickerIcon(
     name: 'cameraAlt',
-    data: FontAwesomeIcons.cameraAlt.data,
+    data: FontAwesomeIcons.camera.data,
     pack: 'fontAwesomeIcons',
   ),
   'cameraRetro': IconPickerIcon(
@@ -2009,7 +2009,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'automobile': IconPickerIcon(
     name: 'automobile',
-    data: FontAwesomeIcons.automobile.data,
+    data: FontAwesomeIcons.car.data,
     pack: 'fontAwesomeIcons',
   ),
   'carBattery': IconPickerIcon(
@@ -2019,7 +2019,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'batteryCar': IconPickerIcon(
     name: 'batteryCar',
-    data: FontAwesomeIcons.batteryCar.data,
+    data: FontAwesomeIcons.carBattery.data,
     pack: 'fontAwesomeIcons',
   ),
   'carBurst': IconPickerIcon(
@@ -2029,7 +2029,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'carCrash': IconPickerIcon(
     name: 'carCrash',
-    data: FontAwesomeIcons.carCrash.data,
+    data: FontAwesomeIcons.carBurst.data,
     pack: 'fontAwesomeIcons',
   ),
   'carOn': IconPickerIcon(
@@ -2044,7 +2044,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'carAlt': IconPickerIcon(
     name: 'carAlt',
-    data: FontAwesomeIcons.carAlt.data,
+    data: FontAwesomeIcons.carRear.data,
     pack: 'fontAwesomeIcons',
   ),
   'carSide': IconPickerIcon(
@@ -2099,7 +2099,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'dollyFlatbed': IconPickerIcon(
     name: 'dollyFlatbed',
-    data: FontAwesomeIcons.dollyFlatbed.data,
+    data: FontAwesomeIcons.cartFlatbed.data,
     pack: 'fontAwesomeIcons',
   ),
   'cartFlatbedSuitcase': IconPickerIcon(
@@ -2109,7 +2109,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'luggageCart': IconPickerIcon(
     name: 'luggageCart',
-    data: FontAwesomeIcons.luggageCart.data,
+    data: FontAwesomeIcons.cartFlatbedSuitcase.data,
     pack: 'fontAwesomeIcons',
   ),
   'cartPlus': IconPickerIcon(
@@ -2124,7 +2124,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'shoppingCart': IconPickerIcon(
     name: 'shoppingCart',
-    data: FontAwesomeIcons.shoppingCart.data,
+    data: FontAwesomeIcons.cartShopping.data,
     pack: 'fontAwesomeIcons',
   ),
   'cashRegister': IconPickerIcon(
@@ -2224,7 +2224,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'blackboard': IconPickerIcon(
     name: 'blackboard',
-    data: FontAwesomeIcons.blackboard.data,
+    data: FontAwesomeIcons.chalkboard.data,
     pack: 'fontAwesomeIcons',
   ),
   'chalkboardUser': IconPickerIcon(
@@ -2234,7 +2234,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'chalkboardTeacher': IconPickerIcon(
     name: 'chalkboardTeacher',
-    data: FontAwesomeIcons.chalkboardTeacher.data,
+    data: FontAwesomeIcons.chalkboardUser.data,
     pack: 'fontAwesomeIcons',
   ),
   'champagneGlasses': IconPickerIcon(
@@ -2244,7 +2244,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'glassCheers': IconPickerIcon(
     name: 'glassCheers',
-    data: FontAwesomeIcons.glassCheers.data,
+    data: FontAwesomeIcons.champagneGlasses.data,
     pack: 'fontAwesomeIcons',
   ),
   'chargingStation': IconPickerIcon(
@@ -2259,7 +2259,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'areaChart': IconPickerIcon(
     name: 'areaChart',
-    data: FontAwesomeIcons.areaChart.data,
+    data: FontAwesomeIcons.chartArea.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidChartBar': IconPickerIcon(
@@ -2269,7 +2269,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidBarChart': IconPickerIcon(
     name: 'solidBarChart',
-    data: FontAwesomeIcons.solidBarChart.data,
+    data: FontAwesomeIcons.solidChartBar.data,
     pack: 'fontAwesomeIcons',
   ),
   'chartBar': IconPickerIcon(
@@ -2279,7 +2279,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'barChart': IconPickerIcon(
     name: 'barChart',
-    data: FontAwesomeIcons.barChart.data,
+    data: FontAwesomeIcons.chartBar.data,
     pack: 'fontAwesomeIcons',
   ),
   'chartColumn': IconPickerIcon(
@@ -2299,7 +2299,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'lineChart': IconPickerIcon(
     name: 'lineChart',
-    data: FontAwesomeIcons.lineChart.data,
+    data: FontAwesomeIcons.chartLine.data,
     pack: 'fontAwesomeIcons',
   ),
   'chartPie': IconPickerIcon(
@@ -2309,7 +2309,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'pieChart': IconPickerIcon(
     name: 'pieChart',
-    data: FontAwesomeIcons.pieChart.data,
+    data: FontAwesomeIcons.chartPie.data,
     pack: 'fontAwesomeIcons',
   ),
   'chartSimple': IconPickerIcon(
@@ -2334,7 +2334,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'voteYea': IconPickerIcon(
     name: 'voteYea',
-    data: FontAwesomeIcons.voteYea.data,
+    data: FontAwesomeIcons.checkToSlot.data,
     pack: 'fontAwesomeIcons',
   ),
   'cheese': IconPickerIcon(
@@ -2444,7 +2444,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'childRifle': IconPickerIcon(
     name: 'childRifle',
-    data: FontAwesomeIcons.childRifle.data,
+    data: FontAwesomeIcons.childCombatant.data,
     pack: 'fontAwesomeIcons',
   ),
   'childDress': IconPickerIcon(
@@ -2494,7 +2494,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'arrowCircleDown': IconPickerIcon(
     name: 'arrowCircleDown',
-    data: FontAwesomeIcons.arrowCircleDown.data,
+    data: FontAwesomeIcons.circleArrowDown.data,
     pack: 'fontAwesomeIcons',
   ),
   'circleArrowLeft': IconPickerIcon(
@@ -2504,7 +2504,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'arrowCircleLeft': IconPickerIcon(
     name: 'arrowCircleLeft',
-    data: FontAwesomeIcons.arrowCircleLeft.data,
+    data: FontAwesomeIcons.circleArrowLeft.data,
     pack: 'fontAwesomeIcons',
   ),
   'circleArrowRight': IconPickerIcon(
@@ -2514,7 +2514,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'arrowCircleRight': IconPickerIcon(
     name: 'arrowCircleRight',
-    data: FontAwesomeIcons.arrowCircleRight.data,
+    data: FontAwesomeIcons.circleArrowRight.data,
     pack: 'fontAwesomeIcons',
   ),
   'circleArrowUp': IconPickerIcon(
@@ -2524,7 +2524,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'arrowCircleUp': IconPickerIcon(
     name: 'arrowCircleUp',
-    data: FontAwesomeIcons.arrowCircleUp.data,
+    data: FontAwesomeIcons.circleArrowUp.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidCircleCheck': IconPickerIcon(
@@ -2534,7 +2534,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidCheckCircle': IconPickerIcon(
     name: 'solidCheckCircle',
-    data: FontAwesomeIcons.solidCheckCircle.data,
+    data: FontAwesomeIcons.solidCircleCheck.data,
     pack: 'fontAwesomeIcons',
   ),
   'circleCheck': IconPickerIcon(
@@ -2544,7 +2544,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'checkCircle': IconPickerIcon(
     name: 'checkCircle',
-    data: FontAwesomeIcons.checkCircle.data,
+    data: FontAwesomeIcons.circleCheck.data,
     pack: 'fontAwesomeIcons',
   ),
   'circleChevronDown': IconPickerIcon(
@@ -2554,7 +2554,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'chevronCircleDown': IconPickerIcon(
     name: 'chevronCircleDown',
-    data: FontAwesomeIcons.chevronCircleDown.data,
+    data: FontAwesomeIcons.circleChevronDown.data,
     pack: 'fontAwesomeIcons',
   ),
   'circleChevronLeft': IconPickerIcon(
@@ -2564,7 +2564,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'chevronCircleLeft': IconPickerIcon(
     name: 'chevronCircleLeft',
-    data: FontAwesomeIcons.chevronCircleLeft.data,
+    data: FontAwesomeIcons.circleChevronLeft.data,
     pack: 'fontAwesomeIcons',
   ),
   'circleChevronRight': IconPickerIcon(
@@ -2574,7 +2574,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'chevronCircleRight': IconPickerIcon(
     name: 'chevronCircleRight',
-    data: FontAwesomeIcons.chevronCircleRight.data,
+    data: FontAwesomeIcons.circleChevronRight.data,
     pack: 'fontAwesomeIcons',
   ),
   'circleChevronUp': IconPickerIcon(
@@ -2584,7 +2584,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'chevronCircleUp': IconPickerIcon(
     name: 'chevronCircleUp',
-    data: FontAwesomeIcons.chevronCircleUp.data,
+    data: FontAwesomeIcons.circleChevronUp.data,
     pack: 'fontAwesomeIcons',
   ),
   'circleDollarToSlot': IconPickerIcon(
@@ -2594,7 +2594,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'donate': IconPickerIcon(
     name: 'donate',
-    data: FontAwesomeIcons.donate.data,
+    data: FontAwesomeIcons.circleDollarToSlot.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidCircleDot': IconPickerIcon(
@@ -2604,7 +2604,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidDotCircle': IconPickerIcon(
     name: 'solidDotCircle',
-    data: FontAwesomeIcons.solidDotCircle.data,
+    data: FontAwesomeIcons.solidCircleDot.data,
     pack: 'fontAwesomeIcons',
   ),
   'circleDot': IconPickerIcon(
@@ -2614,7 +2614,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'dotCircle': IconPickerIcon(
     name: 'dotCircle',
-    data: FontAwesomeIcons.dotCircle.data,
+    data: FontAwesomeIcons.circleDot.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidCircleDown': IconPickerIcon(
@@ -2624,7 +2624,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidArrowAltCircleDown': IconPickerIcon(
     name: 'solidArrowAltCircleDown',
-    data: FontAwesomeIcons.solidArrowAltCircleDown.data,
+    data: FontAwesomeIcons.solidCircleDown.data,
     pack: 'fontAwesomeIcons',
   ),
   'circleDown': IconPickerIcon(
@@ -2634,7 +2634,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'arrowAltCircleDown': IconPickerIcon(
     name: 'arrowAltCircleDown',
-    data: FontAwesomeIcons.arrowAltCircleDown.data,
+    data: FontAwesomeIcons.circleDown.data,
     pack: 'fontAwesomeIcons',
   ),
   'circleExclamation': IconPickerIcon(
@@ -2644,7 +2644,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'exclamationCircle': IconPickerIcon(
     name: 'exclamationCircle',
-    data: FontAwesomeIcons.exclamationCircle.data,
+    data: FontAwesomeIcons.circleExclamation.data,
     pack: 'fontAwesomeIcons',
   ),
   'circleH': IconPickerIcon(
@@ -2654,7 +2654,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'hospitalSymbol': IconPickerIcon(
     name: 'hospitalSymbol',
-    data: FontAwesomeIcons.hospitalSymbol.data,
+    data: FontAwesomeIcons.circleH.data,
     pack: 'fontAwesomeIcons',
   ),
   'circleHalfStroke': IconPickerIcon(
@@ -2664,7 +2664,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'adjust': IconPickerIcon(
     name: 'adjust',
-    data: FontAwesomeIcons.adjust.data,
+    data: FontAwesomeIcons.circleHalfStroke.data,
     pack: 'fontAwesomeIcons',
   ),
   'circleInfo': IconPickerIcon(
@@ -2674,7 +2674,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'infoCircle': IconPickerIcon(
     name: 'infoCircle',
-    data: FontAwesomeIcons.infoCircle.data,
+    data: FontAwesomeIcons.circleInfo.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidCircleLeft': IconPickerIcon(
@@ -2684,7 +2684,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidArrowAltCircleLeft': IconPickerIcon(
     name: 'solidArrowAltCircleLeft',
-    data: FontAwesomeIcons.solidArrowAltCircleLeft.data,
+    data: FontAwesomeIcons.solidCircleLeft.data,
     pack: 'fontAwesomeIcons',
   ),
   'circleLeft': IconPickerIcon(
@@ -2694,7 +2694,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'arrowAltCircleLeft': IconPickerIcon(
     name: 'arrowAltCircleLeft',
-    data: FontAwesomeIcons.arrowAltCircleLeft.data,
+    data: FontAwesomeIcons.circleLeft.data,
     pack: 'fontAwesomeIcons',
   ),
   'circleMinus': IconPickerIcon(
@@ -2704,7 +2704,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'minusCircle': IconPickerIcon(
     name: 'minusCircle',
-    data: FontAwesomeIcons.minusCircle.data,
+    data: FontAwesomeIcons.circleMinus.data,
     pack: 'fontAwesomeIcons',
   ),
   'circleNodes': IconPickerIcon(
@@ -2724,7 +2724,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidPauseCircle': IconPickerIcon(
     name: 'solidPauseCircle',
-    data: FontAwesomeIcons.solidPauseCircle.data,
+    data: FontAwesomeIcons.solidCirclePause.data,
     pack: 'fontAwesomeIcons',
   ),
   'circlePause': IconPickerIcon(
@@ -2734,7 +2734,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'pauseCircle': IconPickerIcon(
     name: 'pauseCircle',
-    data: FontAwesomeIcons.pauseCircle.data,
+    data: FontAwesomeIcons.circlePause.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidCirclePlay': IconPickerIcon(
@@ -2744,7 +2744,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidPlayCircle': IconPickerIcon(
     name: 'solidPlayCircle',
-    data: FontAwesomeIcons.solidPlayCircle.data,
+    data: FontAwesomeIcons.solidCirclePlay.data,
     pack: 'fontAwesomeIcons',
   ),
   'circlePlay': IconPickerIcon(
@@ -2754,7 +2754,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'playCircle': IconPickerIcon(
     name: 'playCircle',
-    data: FontAwesomeIcons.playCircle.data,
+    data: FontAwesomeIcons.circlePlay.data,
     pack: 'fontAwesomeIcons',
   ),
   'circlePlus': IconPickerIcon(
@@ -2764,7 +2764,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'plusCircle': IconPickerIcon(
     name: 'plusCircle',
-    data: FontAwesomeIcons.plusCircle.data,
+    data: FontAwesomeIcons.circlePlus.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidCircleQuestion': IconPickerIcon(
@@ -2774,7 +2774,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidQuestionCircle': IconPickerIcon(
     name: 'solidQuestionCircle',
-    data: FontAwesomeIcons.solidQuestionCircle.data,
+    data: FontAwesomeIcons.solidCircleQuestion.data,
     pack: 'fontAwesomeIcons',
   ),
   'circleQuestion': IconPickerIcon(
@@ -2784,7 +2784,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'questionCircle': IconPickerIcon(
     name: 'questionCircle',
-    data: FontAwesomeIcons.questionCircle.data,
+    data: FontAwesomeIcons.circleQuestion.data,
     pack: 'fontAwesomeIcons',
   ),
   'circleRadiation': IconPickerIcon(
@@ -2794,7 +2794,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'radiationAlt': IconPickerIcon(
     name: 'radiationAlt',
-    data: FontAwesomeIcons.radiationAlt.data,
+    data: FontAwesomeIcons.circleRadiation.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidCircleRight': IconPickerIcon(
@@ -2804,7 +2804,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidArrowAltCircleRight': IconPickerIcon(
     name: 'solidArrowAltCircleRight',
-    data: FontAwesomeIcons.solidArrowAltCircleRight.data,
+    data: FontAwesomeIcons.solidCircleRight.data,
     pack: 'fontAwesomeIcons',
   ),
   'circleRight': IconPickerIcon(
@@ -2814,7 +2814,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'arrowAltCircleRight': IconPickerIcon(
     name: 'arrowAltCircleRight',
-    data: FontAwesomeIcons.arrowAltCircleRight.data,
+    data: FontAwesomeIcons.circleRight.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidCircleStop': IconPickerIcon(
@@ -2824,7 +2824,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidStopCircle': IconPickerIcon(
     name: 'solidStopCircle',
-    data: FontAwesomeIcons.solidStopCircle.data,
+    data: FontAwesomeIcons.solidCircleStop.data,
     pack: 'fontAwesomeIcons',
   ),
   'circleStop': IconPickerIcon(
@@ -2834,7 +2834,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'stopCircle': IconPickerIcon(
     name: 'stopCircle',
-    data: FontAwesomeIcons.stopCircle.data,
+    data: FontAwesomeIcons.circleStop.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidCircleUp': IconPickerIcon(
@@ -2844,7 +2844,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidArrowAltCircleUp': IconPickerIcon(
     name: 'solidArrowAltCircleUp',
-    data: FontAwesomeIcons.solidArrowAltCircleUp.data,
+    data: FontAwesomeIcons.solidCircleUp.data,
     pack: 'fontAwesomeIcons',
   ),
   'circleUp': IconPickerIcon(
@@ -2854,7 +2854,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'arrowAltCircleUp': IconPickerIcon(
     name: 'arrowAltCircleUp',
-    data: FontAwesomeIcons.arrowAltCircleUp.data,
+    data: FontAwesomeIcons.circleUp.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidCircleUser': IconPickerIcon(
@@ -2864,7 +2864,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidUserCircle': IconPickerIcon(
     name: 'solidUserCircle',
-    data: FontAwesomeIcons.solidUserCircle.data,
+    data: FontAwesomeIcons.solidCircleUser.data,
     pack: 'fontAwesomeIcons',
   ),
   'circleUser': IconPickerIcon(
@@ -2874,7 +2874,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'userCircle': IconPickerIcon(
     name: 'userCircle',
-    data: FontAwesomeIcons.userCircle.data,
+    data: FontAwesomeIcons.circleUser.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidCircleXmark': IconPickerIcon(
@@ -2884,12 +2884,12 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidTimesCircle': IconPickerIcon(
     name: 'solidTimesCircle',
-    data: FontAwesomeIcons.solidTimesCircle.data,
+    data: FontAwesomeIcons.solidCircleXmark.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidXmarkCircle': IconPickerIcon(
     name: 'solidXmarkCircle',
-    data: FontAwesomeIcons.solidXmarkCircle.data,
+    data: FontAwesomeIcons.solidCircleXmark.data,
     pack: 'fontAwesomeIcons',
   ),
   'circleXmark': IconPickerIcon(
@@ -2899,12 +2899,12 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'timesCircle': IconPickerIcon(
     name: 'timesCircle',
-    data: FontAwesomeIcons.timesCircle.data,
+    data: FontAwesomeIcons.circleXmark.data,
     pack: 'fontAwesomeIcons',
   ),
   'xmarkCircle': IconPickerIcon(
     name: 'xmarkCircle',
-    data: FontAwesomeIcons.xmarkCircle.data,
+    data: FontAwesomeIcons.circleXmark.data,
     pack: 'fontAwesomeIcons',
   ),
   'city': IconPickerIcon(
@@ -2954,7 +2954,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidClockFour': IconPickerIcon(
     name: 'solidClockFour',
-    data: FontAwesomeIcons.solidClockFour.data,
+    data: FontAwesomeIcons.solidClock.data,
     pack: 'fontAwesomeIcons',
   ),
   'clock': IconPickerIcon(
@@ -2964,7 +2964,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'clockFour': IconPickerIcon(
     name: 'clockFour',
-    data: FontAwesomeIcons.clockFour.data,
+    data: FontAwesomeIcons.clock.data,
     pack: 'fontAwesomeIcons',
   ),
   'clockRotateLeft': IconPickerIcon(
@@ -2974,7 +2974,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'history': IconPickerIcon(
     name: 'history',
-    data: FontAwesomeIcons.history.data,
+    data: FontAwesomeIcons.clockRotateLeft.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidClone': IconPickerIcon(
@@ -3009,12 +3009,12 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'cloudDownload': IconPickerIcon(
     name: 'cloudDownload',
-    data: FontAwesomeIcons.cloudDownload.data,
+    data: FontAwesomeIcons.cloudArrowDown.data,
     pack: 'fontAwesomeIcons',
   ),
   'cloudDownloadAlt': IconPickerIcon(
     name: 'cloudDownloadAlt',
-    data: FontAwesomeIcons.cloudDownloadAlt.data,
+    data: FontAwesomeIcons.cloudArrowDown.data,
     pack: 'fontAwesomeIcons',
   ),
   'cloudArrowUp': IconPickerIcon(
@@ -3024,12 +3024,12 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'cloudUpload': IconPickerIcon(
     name: 'cloudUpload',
-    data: FontAwesomeIcons.cloudUpload.data,
+    data: FontAwesomeIcons.cloudArrowUp.data,
     pack: 'fontAwesomeIcons',
   ),
   'cloudUploadAlt': IconPickerIcon(
     name: 'cloudUploadAlt',
-    data: FontAwesomeIcons.cloudUploadAlt.data,
+    data: FontAwesomeIcons.cloudArrowUp.data,
     pack: 'fontAwesomeIcons',
   ),
   'cloudBolt': IconPickerIcon(
@@ -3039,7 +3039,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'thunderstorm': IconPickerIcon(
     name: 'thunderstorm',
-    data: FontAwesomeIcons.thunderstorm.data,
+    data: FontAwesomeIcons.cloudBolt.data,
     pack: 'fontAwesomeIcons',
   ),
   'cloudMeatball': IconPickerIcon(
@@ -3189,7 +3189,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidCommenting': IconPickerIcon(
     name: 'solidCommenting',
-    data: FontAwesomeIcons.solidCommenting.data,
+    data: FontAwesomeIcons.solidCommentDots.data,
     pack: 'fontAwesomeIcons',
   ),
   'commentDots': IconPickerIcon(
@@ -3199,7 +3199,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'commenting': IconPickerIcon(
     name: 'commenting',
-    data: FontAwesomeIcons.commenting.data,
+    data: FontAwesomeIcons.commentDots.data,
     pack: 'fontAwesomeIcons',
   ),
   'commentMedical': IconPickerIcon(
@@ -3219,7 +3219,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'sms': IconPickerIcon(
     name: 'sms',
-    data: FontAwesomeIcons.sms.data,
+    data: FontAwesomeIcons.commentSms.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidComments': IconPickerIcon(
@@ -3259,7 +3259,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'draftingCompass': IconPickerIcon(
     name: 'draftingCompass',
-    data: FontAwesomeIcons.draftingCompass.data,
+    data: FontAwesomeIcons.compassDrafting.data,
     pack: 'fontAwesomeIcons',
   ),
   'compress': IconPickerIcon(
@@ -3279,7 +3279,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'mouse': IconPickerIcon(
     name: 'mouse',
-    data: FontAwesomeIcons.mouse.data,
+    data: FontAwesomeIcons.computerMouse.data,
     pack: 'fontAwesomeIcons',
   ),
   'confluence': IconPickerIcon(
@@ -3424,7 +3424,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidCreditCardAlt': IconPickerIcon(
     name: 'solidCreditCardAlt',
-    data: FontAwesomeIcons.solidCreditCardAlt.data,
+    data: FontAwesomeIcons.solidCreditCard.data,
     pack: 'fontAwesomeIcons',
   ),
   'creditCard': IconPickerIcon(
@@ -3434,7 +3434,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'creditCardAlt': IconPickerIcon(
     name: 'creditCardAlt',
-    data: FontAwesomeIcons.creditCardAlt.data,
+    data: FontAwesomeIcons.creditCard.data,
     pack: 'fontAwesomeIcons',
   ),
   'criticalRole': IconPickerIcon(
@@ -3454,7 +3454,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'cropAlt': IconPickerIcon(
     name: 'cropAlt',
-    data: FontAwesomeIcons.cropAlt.data,
+    data: FontAwesomeIcons.cropSimple.data,
     pack: 'fontAwesomeIcons',
   ),
   'cross': IconPickerIcon(
@@ -3564,7 +3564,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'backspace': IconPickerIcon(
     name: 'backspace',
-    data: FontAwesomeIcons.backspace.data,
+    data: FontAwesomeIcons.deleteLeft.data,
     pack: 'fontAwesomeIcons',
   ),
   'delicious': IconPickerIcon(
@@ -3594,7 +3594,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'desktopAlt': IconPickerIcon(
     name: 'desktopAlt',
-    data: FontAwesomeIcons.desktopAlt.data,
+    data: FontAwesomeIcons.desktop.data,
     pack: 'fontAwesomeIcons',
   ),
   'dev': IconPickerIcon(
@@ -3634,7 +3634,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'projectDiagram': IconPickerIcon(
     name: 'projectDiagram',
-    data: FontAwesomeIcons.projectDiagram.data,
+    data: FontAwesomeIcons.diagramProject.data,
     pack: 'fontAwesomeIcons',
   ),
   'diagramSuccessor': IconPickerIcon(
@@ -3654,7 +3654,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'directions': IconPickerIcon(
     name: 'directions',
-    data: FontAwesomeIcons.directions.data,
+    data: FontAwesomeIcons.diamondTurnRight.data,
     pack: 'fontAwesomeIcons',
   ),
   'diaspora': IconPickerIcon(
@@ -3769,12 +3769,12 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'dollar': IconPickerIcon(
     name: 'dollar',
-    data: FontAwesomeIcons.dollar.data,
+    data: FontAwesomeIcons.dollarSign.data,
     pack: 'fontAwesomeIcons',
   ),
   'usd': IconPickerIcon(
     name: 'usd',
-    data: FontAwesomeIcons.usd.data,
+    data: FontAwesomeIcons.dollarSign.data,
     pack: 'fontAwesomeIcons',
   ),
   'dolly': IconPickerIcon(
@@ -3784,7 +3784,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'dollyBox': IconPickerIcon(
     name: 'dollyBox',
-    data: FontAwesomeIcons.dollyBox.data,
+    data: FontAwesomeIcons.dolly.data,
     pack: 'fontAwesomeIcons',
   ),
   'dongSign': IconPickerIcon(
@@ -3814,7 +3814,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'compressAlt': IconPickerIcon(
     name: 'compressAlt',
-    data: FontAwesomeIcons.compressAlt.data,
+    data: FontAwesomeIcons.downLeftAndUpRightToCenter.data,
     pack: 'fontAwesomeIcons',
   ),
   'downLong': IconPickerIcon(
@@ -3824,7 +3824,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'longArrowAltDown': IconPickerIcon(
     name: 'longArrowAltDown',
-    data: FontAwesomeIcons.longArrowAltDown.data,
+    data: FontAwesomeIcons.downLong.data,
     pack: 'fontAwesomeIcons',
   ),
   'download': IconPickerIcon(
@@ -3864,7 +3864,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'tint': IconPickerIcon(
     name: 'tint',
-    data: FontAwesomeIcons.tint.data,
+    data: FontAwesomeIcons.droplet.data,
     pack: 'fontAwesomeIcons',
   ),
   'dropletSlash': IconPickerIcon(
@@ -3874,7 +3874,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'tintSlash': IconPickerIcon(
     name: 'tintSlash',
-    data: FontAwesomeIcons.tintSlash.data,
+    data: FontAwesomeIcons.dropletSlash.data,
     pack: 'fontAwesomeIcons',
   ),
   'drum': IconPickerIcon(
@@ -3934,17 +3934,17 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'deaf': IconPickerIcon(
     name: 'deaf',
-    data: FontAwesomeIcons.deaf.data,
+    data: FontAwesomeIcons.earDeaf.data,
     pack: 'fontAwesomeIcons',
   ),
   'deafness': IconPickerIcon(
     name: 'deafness',
-    data: FontAwesomeIcons.deafness.data,
+    data: FontAwesomeIcons.earDeaf.data,
     pack: 'fontAwesomeIcons',
   ),
   'hardOfHearing': IconPickerIcon(
     name: 'hardOfHearing',
-    data: FontAwesomeIcons.hardOfHearing.data,
+    data: FontAwesomeIcons.earDeaf.data,
     pack: 'fontAwesomeIcons',
   ),
   'earListen': IconPickerIcon(
@@ -3954,7 +3954,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'assistiveListeningSystems': IconPickerIcon(
     name: 'assistiveListeningSystems',
-    data: FontAwesomeIcons.assistiveListeningSystems.data,
+    data: FontAwesomeIcons.earListen.data,
     pack: 'fontAwesomeIcons',
   ),
   'earlybirds': IconPickerIcon(
@@ -3969,7 +3969,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'globeAfrica': IconPickerIcon(
     name: 'globeAfrica',
-    data: FontAwesomeIcons.globeAfrica.data,
+    data: FontAwesomeIcons.earthAfrica.data,
     pack: 'fontAwesomeIcons',
   ),
   'earthAmericas': IconPickerIcon(
@@ -3979,17 +3979,17 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'earth': IconPickerIcon(
     name: 'earth',
-    data: FontAwesomeIcons.earth.data,
+    data: FontAwesomeIcons.earthAmericas.data,
     pack: 'fontAwesomeIcons',
   ),
   'earthAmerica': IconPickerIcon(
     name: 'earthAmerica',
-    data: FontAwesomeIcons.earthAmerica.data,
+    data: FontAwesomeIcons.earthAmericas.data,
     pack: 'fontAwesomeIcons',
   ),
   'globeAmericas': IconPickerIcon(
     name: 'globeAmericas',
-    data: FontAwesomeIcons.globeAmericas.data,
+    data: FontAwesomeIcons.earthAmericas.data,
     pack: 'fontAwesomeIcons',
   ),
   'earthAsia': IconPickerIcon(
@@ -3999,7 +3999,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'globeAsia': IconPickerIcon(
     name: 'globeAsia',
-    data: FontAwesomeIcons.globeAsia.data,
+    data: FontAwesomeIcons.earthAsia.data,
     pack: 'fontAwesomeIcons',
   ),
   'earthEurope': IconPickerIcon(
@@ -4009,7 +4009,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'globeEurope': IconPickerIcon(
     name: 'globeEurope',
-    data: FontAwesomeIcons.globeEurope.data,
+    data: FontAwesomeIcons.earthEurope.data,
     pack: 'fontAwesomeIcons',
   ),
   'earthOceania': IconPickerIcon(
@@ -4019,7 +4019,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'globeOceania': IconPickerIcon(
     name: 'globeOceania',
-    data: FontAwesomeIcons.globeOceania.data,
+    data: FontAwesomeIcons.earthOceania.data,
     pack: 'fontAwesomeIcons',
   ),
   'ebay': IconPickerIcon(
@@ -4064,7 +4064,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'ellipsisH': IconPickerIcon(
     name: 'ellipsisH',
-    data: FontAwesomeIcons.ellipsisH.data,
+    data: FontAwesomeIcons.ellipsis.data,
     pack: 'fontAwesomeIcons',
   ),
   'ellipsisVertical': IconPickerIcon(
@@ -4074,7 +4074,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'ellipsisV': IconPickerIcon(
     name: 'ellipsisV',
-    data: FontAwesomeIcons.ellipsisV.data,
+    data: FontAwesomeIcons.ellipsisVertical.data,
     pack: 'fontAwesomeIcons',
   ),
   'ello': IconPickerIcon(
@@ -4129,7 +4129,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'mailBulk': IconPickerIcon(
     name: 'mailBulk',
-    data: FontAwesomeIcons.mailBulk.data,
+    data: FontAwesomeIcons.envelopesBulk.data,
     pack: 'fontAwesomeIcons',
   ),
   'envira': IconPickerIcon(
@@ -4174,12 +4174,12 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'eur': IconPickerIcon(
     name: 'eur',
-    data: FontAwesomeIcons.eur.data,
+    data: FontAwesomeIcons.euroSign.data,
     pack: 'fontAwesomeIcons',
   ),
   'euro': IconPickerIcon(
     name: 'euro',
-    data: FontAwesomeIcons.euro.data,
+    data: FontAwesomeIcons.euroSign.data,
     pack: 'fontAwesomeIcons',
   ),
   'evernote': IconPickerIcon(
@@ -4224,12 +4224,12 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'eyeDropperEmpty': IconPickerIcon(
     name: 'eyeDropperEmpty',
-    data: FontAwesomeIcons.eyeDropperEmpty.data,
+    data: FontAwesomeIcons.eyeDropper.data,
     pack: 'fontAwesomeIcons',
   ),
   'eyedropper': IconPickerIcon(
     name: 'eyedropper',
-    data: FontAwesomeIcons.eyedropper.data,
+    data: FontAwesomeIcons.eyeDropper.data,
     pack: 'fontAwesomeIcons',
   ),
   'eyeLowVision': IconPickerIcon(
@@ -4239,7 +4239,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'lowVision': IconPickerIcon(
     name: 'lowVision',
-    data: FontAwesomeIcons.lowVision.data,
+    data: FontAwesomeIcons.eyeLowVision.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidEyeSlash': IconPickerIcon(
@@ -4264,7 +4264,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidAngry': IconPickerIcon(
     name: 'solidAngry',
-    data: FontAwesomeIcons.solidAngry.data,
+    data: FontAwesomeIcons.solidFaceAngry.data,
     pack: 'fontAwesomeIcons',
   ),
   'faceAngry': IconPickerIcon(
@@ -4274,7 +4274,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'angry': IconPickerIcon(
     name: 'angry',
-    data: FontAwesomeIcons.angry.data,
+    data: FontAwesomeIcons.faceAngry.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidFaceDizzy': IconPickerIcon(
@@ -4284,7 +4284,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidDizzy': IconPickerIcon(
     name: 'solidDizzy',
-    data: FontAwesomeIcons.solidDizzy.data,
+    data: FontAwesomeIcons.solidFaceDizzy.data,
     pack: 'fontAwesomeIcons',
   ),
   'faceDizzy': IconPickerIcon(
@@ -4294,7 +4294,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'dizzy': IconPickerIcon(
     name: 'dizzy',
-    data: FontAwesomeIcons.dizzy.data,
+    data: FontAwesomeIcons.faceDizzy.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidFaceFlushed': IconPickerIcon(
@@ -4304,7 +4304,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidFlushed': IconPickerIcon(
     name: 'solidFlushed',
-    data: FontAwesomeIcons.solidFlushed.data,
+    data: FontAwesomeIcons.solidFaceFlushed.data,
     pack: 'fontAwesomeIcons',
   ),
   'faceFlushed': IconPickerIcon(
@@ -4314,7 +4314,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'flushed': IconPickerIcon(
     name: 'flushed',
-    data: FontAwesomeIcons.flushed.data,
+    data: FontAwesomeIcons.faceFlushed.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidFaceFrown': IconPickerIcon(
@@ -4324,7 +4324,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidFrown': IconPickerIcon(
     name: 'solidFrown',
-    data: FontAwesomeIcons.solidFrown.data,
+    data: FontAwesomeIcons.solidFaceFrown.data,
     pack: 'fontAwesomeIcons',
   ),
   'faceFrown': IconPickerIcon(
@@ -4334,7 +4334,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'frown': IconPickerIcon(
     name: 'frown',
-    data: FontAwesomeIcons.frown.data,
+    data: FontAwesomeIcons.faceFrown.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidFaceFrownOpen': IconPickerIcon(
@@ -4344,7 +4344,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidFrownOpen': IconPickerIcon(
     name: 'solidFrownOpen',
-    data: FontAwesomeIcons.solidFrownOpen.data,
+    data: FontAwesomeIcons.solidFaceFrownOpen.data,
     pack: 'fontAwesomeIcons',
   ),
   'faceFrownOpen': IconPickerIcon(
@@ -4354,7 +4354,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'frownOpen': IconPickerIcon(
     name: 'frownOpen',
-    data: FontAwesomeIcons.frownOpen.data,
+    data: FontAwesomeIcons.faceFrownOpen.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidFaceGrimace': IconPickerIcon(
@@ -4364,7 +4364,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidGrimace': IconPickerIcon(
     name: 'solidGrimace',
-    data: FontAwesomeIcons.solidGrimace.data,
+    data: FontAwesomeIcons.solidFaceGrimace.data,
     pack: 'fontAwesomeIcons',
   ),
   'faceGrimace': IconPickerIcon(
@@ -4374,7 +4374,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'grimace': IconPickerIcon(
     name: 'grimace',
-    data: FontAwesomeIcons.grimace.data,
+    data: FontAwesomeIcons.faceGrimace.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidFaceGrin': IconPickerIcon(
@@ -4384,7 +4384,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidGrin': IconPickerIcon(
     name: 'solidGrin',
-    data: FontAwesomeIcons.solidGrin.data,
+    data: FontAwesomeIcons.solidFaceGrin.data,
     pack: 'fontAwesomeIcons',
   ),
   'faceGrin': IconPickerIcon(
@@ -4394,7 +4394,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'grin': IconPickerIcon(
     name: 'grin',
-    data: FontAwesomeIcons.grin.data,
+    data: FontAwesomeIcons.faceGrin.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidFaceGrinBeam': IconPickerIcon(
@@ -4404,7 +4404,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidGrinBeam': IconPickerIcon(
     name: 'solidGrinBeam',
-    data: FontAwesomeIcons.solidGrinBeam.data,
+    data: FontAwesomeIcons.solidFaceGrinBeam.data,
     pack: 'fontAwesomeIcons',
   ),
   'faceGrinBeam': IconPickerIcon(
@@ -4414,7 +4414,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'grinBeam': IconPickerIcon(
     name: 'grinBeam',
-    data: FontAwesomeIcons.grinBeam.data,
+    data: FontAwesomeIcons.faceGrinBeam.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidFaceGrinBeamSweat': IconPickerIcon(
@@ -4424,7 +4424,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidGrinBeamSweat': IconPickerIcon(
     name: 'solidGrinBeamSweat',
-    data: FontAwesomeIcons.solidGrinBeamSweat.data,
+    data: FontAwesomeIcons.solidFaceGrinBeamSweat.data,
     pack: 'fontAwesomeIcons',
   ),
   'faceGrinBeamSweat': IconPickerIcon(
@@ -4434,7 +4434,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'grinBeamSweat': IconPickerIcon(
     name: 'grinBeamSweat',
-    data: FontAwesomeIcons.grinBeamSweat.data,
+    data: FontAwesomeIcons.faceGrinBeamSweat.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidFaceGrinHearts': IconPickerIcon(
@@ -4444,7 +4444,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidGrinHearts': IconPickerIcon(
     name: 'solidGrinHearts',
-    data: FontAwesomeIcons.solidGrinHearts.data,
+    data: FontAwesomeIcons.solidFaceGrinHearts.data,
     pack: 'fontAwesomeIcons',
   ),
   'faceGrinHearts': IconPickerIcon(
@@ -4454,7 +4454,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'grinHearts': IconPickerIcon(
     name: 'grinHearts',
-    data: FontAwesomeIcons.grinHearts.data,
+    data: FontAwesomeIcons.faceGrinHearts.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidFaceGrinSquint': IconPickerIcon(
@@ -4464,7 +4464,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidGrinSquint': IconPickerIcon(
     name: 'solidGrinSquint',
-    data: FontAwesomeIcons.solidGrinSquint.data,
+    data: FontAwesomeIcons.solidFaceGrinSquint.data,
     pack: 'fontAwesomeIcons',
   ),
   'faceGrinSquint': IconPickerIcon(
@@ -4474,7 +4474,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'grinSquint': IconPickerIcon(
     name: 'grinSquint',
-    data: FontAwesomeIcons.grinSquint.data,
+    data: FontAwesomeIcons.faceGrinSquint.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidFaceGrinSquintTears': IconPickerIcon(
@@ -4484,7 +4484,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidGrinSquintTears': IconPickerIcon(
     name: 'solidGrinSquintTears',
-    data: FontAwesomeIcons.solidGrinSquintTears.data,
+    data: FontAwesomeIcons.solidFaceGrinSquintTears.data,
     pack: 'fontAwesomeIcons',
   ),
   'faceGrinSquintTears': IconPickerIcon(
@@ -4494,7 +4494,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'grinSquintTears': IconPickerIcon(
     name: 'grinSquintTears',
-    data: FontAwesomeIcons.grinSquintTears.data,
+    data: FontAwesomeIcons.faceGrinSquintTears.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidFaceGrinStars': IconPickerIcon(
@@ -4504,7 +4504,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidGrinStars': IconPickerIcon(
     name: 'solidGrinStars',
-    data: FontAwesomeIcons.solidGrinStars.data,
+    data: FontAwesomeIcons.solidFaceGrinStars.data,
     pack: 'fontAwesomeIcons',
   ),
   'faceGrinStars': IconPickerIcon(
@@ -4514,7 +4514,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'grinStars': IconPickerIcon(
     name: 'grinStars',
-    data: FontAwesomeIcons.grinStars.data,
+    data: FontAwesomeIcons.faceGrinStars.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidFaceGrinTears': IconPickerIcon(
@@ -4524,7 +4524,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidGrinTears': IconPickerIcon(
     name: 'solidGrinTears',
-    data: FontAwesomeIcons.solidGrinTears.data,
+    data: FontAwesomeIcons.solidFaceGrinTears.data,
     pack: 'fontAwesomeIcons',
   ),
   'faceGrinTears': IconPickerIcon(
@@ -4534,7 +4534,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'grinTears': IconPickerIcon(
     name: 'grinTears',
-    data: FontAwesomeIcons.grinTears.data,
+    data: FontAwesomeIcons.faceGrinTears.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidFaceGrinTongue': IconPickerIcon(
@@ -4544,7 +4544,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidGrinTongue': IconPickerIcon(
     name: 'solidGrinTongue',
-    data: FontAwesomeIcons.solidGrinTongue.data,
+    data: FontAwesomeIcons.solidFaceGrinTongue.data,
     pack: 'fontAwesomeIcons',
   ),
   'faceGrinTongue': IconPickerIcon(
@@ -4554,7 +4554,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'grinTongue': IconPickerIcon(
     name: 'grinTongue',
-    data: FontAwesomeIcons.grinTongue.data,
+    data: FontAwesomeIcons.faceGrinTongue.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidFaceGrinTongueSquint': IconPickerIcon(
@@ -4564,7 +4564,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidGrinTongueSquint': IconPickerIcon(
     name: 'solidGrinTongueSquint',
-    data: FontAwesomeIcons.solidGrinTongueSquint.data,
+    data: FontAwesomeIcons.solidFaceGrinTongueSquint.data,
     pack: 'fontAwesomeIcons',
   ),
   'faceGrinTongueSquint': IconPickerIcon(
@@ -4574,7 +4574,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'grinTongueSquint': IconPickerIcon(
     name: 'grinTongueSquint',
-    data: FontAwesomeIcons.grinTongueSquint.data,
+    data: FontAwesomeIcons.faceGrinTongueSquint.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidFaceGrinTongueWink': IconPickerIcon(
@@ -4584,7 +4584,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidGrinTongueWink': IconPickerIcon(
     name: 'solidGrinTongueWink',
-    data: FontAwesomeIcons.solidGrinTongueWink.data,
+    data: FontAwesomeIcons.solidFaceGrinTongueWink.data,
     pack: 'fontAwesomeIcons',
   ),
   'faceGrinTongueWink': IconPickerIcon(
@@ -4594,7 +4594,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'grinTongueWink': IconPickerIcon(
     name: 'grinTongueWink',
-    data: FontAwesomeIcons.grinTongueWink.data,
+    data: FontAwesomeIcons.faceGrinTongueWink.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidFaceGrinWide': IconPickerIcon(
@@ -4604,7 +4604,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidGrinAlt': IconPickerIcon(
     name: 'solidGrinAlt',
-    data: FontAwesomeIcons.solidGrinAlt.data,
+    data: FontAwesomeIcons.solidFaceGrinWide.data,
     pack: 'fontAwesomeIcons',
   ),
   'faceGrinWide': IconPickerIcon(
@@ -4614,7 +4614,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'grinAlt': IconPickerIcon(
     name: 'grinAlt',
-    data: FontAwesomeIcons.grinAlt.data,
+    data: FontAwesomeIcons.faceGrinWide.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidFaceGrinWink': IconPickerIcon(
@@ -4624,7 +4624,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidGrinWink': IconPickerIcon(
     name: 'solidGrinWink',
-    data: FontAwesomeIcons.solidGrinWink.data,
+    data: FontAwesomeIcons.solidFaceGrinWink.data,
     pack: 'fontAwesomeIcons',
   ),
   'faceGrinWink': IconPickerIcon(
@@ -4634,7 +4634,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'grinWink': IconPickerIcon(
     name: 'grinWink',
-    data: FontAwesomeIcons.grinWink.data,
+    data: FontAwesomeIcons.faceGrinWink.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidFaceKiss': IconPickerIcon(
@@ -4644,7 +4644,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidKiss': IconPickerIcon(
     name: 'solidKiss',
-    data: FontAwesomeIcons.solidKiss.data,
+    data: FontAwesomeIcons.solidFaceKiss.data,
     pack: 'fontAwesomeIcons',
   ),
   'faceKiss': IconPickerIcon(
@@ -4654,7 +4654,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'kiss': IconPickerIcon(
     name: 'kiss',
-    data: FontAwesomeIcons.kiss.data,
+    data: FontAwesomeIcons.faceKiss.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidFaceKissBeam': IconPickerIcon(
@@ -4664,7 +4664,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidKissBeam': IconPickerIcon(
     name: 'solidKissBeam',
-    data: FontAwesomeIcons.solidKissBeam.data,
+    data: FontAwesomeIcons.solidFaceKissBeam.data,
     pack: 'fontAwesomeIcons',
   ),
   'faceKissBeam': IconPickerIcon(
@@ -4674,7 +4674,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'kissBeam': IconPickerIcon(
     name: 'kissBeam',
-    data: FontAwesomeIcons.kissBeam.data,
+    data: FontAwesomeIcons.faceKissBeam.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidFaceKissWinkHeart': IconPickerIcon(
@@ -4684,7 +4684,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidKissWinkHeart': IconPickerIcon(
     name: 'solidKissWinkHeart',
-    data: FontAwesomeIcons.solidKissWinkHeart.data,
+    data: FontAwesomeIcons.solidFaceKissWinkHeart.data,
     pack: 'fontAwesomeIcons',
   ),
   'faceKissWinkHeart': IconPickerIcon(
@@ -4694,7 +4694,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'kissWinkHeart': IconPickerIcon(
     name: 'kissWinkHeart',
-    data: FontAwesomeIcons.kissWinkHeart.data,
+    data: FontAwesomeIcons.faceKissWinkHeart.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidFaceLaugh': IconPickerIcon(
@@ -4704,7 +4704,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidLaugh': IconPickerIcon(
     name: 'solidLaugh',
-    data: FontAwesomeIcons.solidLaugh.data,
+    data: FontAwesomeIcons.solidFaceLaugh.data,
     pack: 'fontAwesomeIcons',
   ),
   'faceLaugh': IconPickerIcon(
@@ -4714,7 +4714,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'laugh': IconPickerIcon(
     name: 'laugh',
-    data: FontAwesomeIcons.laugh.data,
+    data: FontAwesomeIcons.faceLaugh.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidFaceLaughBeam': IconPickerIcon(
@@ -4724,7 +4724,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidLaughBeam': IconPickerIcon(
     name: 'solidLaughBeam',
-    data: FontAwesomeIcons.solidLaughBeam.data,
+    data: FontAwesomeIcons.solidFaceLaughBeam.data,
     pack: 'fontAwesomeIcons',
   ),
   'faceLaughBeam': IconPickerIcon(
@@ -4734,7 +4734,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'laughBeam': IconPickerIcon(
     name: 'laughBeam',
-    data: FontAwesomeIcons.laughBeam.data,
+    data: FontAwesomeIcons.faceLaughBeam.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidFaceLaughSquint': IconPickerIcon(
@@ -4744,7 +4744,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidLaughSquint': IconPickerIcon(
     name: 'solidLaughSquint',
-    data: FontAwesomeIcons.solidLaughSquint.data,
+    data: FontAwesomeIcons.solidFaceLaughSquint.data,
     pack: 'fontAwesomeIcons',
   ),
   'faceLaughSquint': IconPickerIcon(
@@ -4754,7 +4754,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'laughSquint': IconPickerIcon(
     name: 'laughSquint',
-    data: FontAwesomeIcons.laughSquint.data,
+    data: FontAwesomeIcons.faceLaughSquint.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidFaceLaughWink': IconPickerIcon(
@@ -4764,7 +4764,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidLaughWink': IconPickerIcon(
     name: 'solidLaughWink',
-    data: FontAwesomeIcons.solidLaughWink.data,
+    data: FontAwesomeIcons.solidFaceLaughWink.data,
     pack: 'fontAwesomeIcons',
   ),
   'faceLaughWink': IconPickerIcon(
@@ -4774,7 +4774,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'laughWink': IconPickerIcon(
     name: 'laughWink',
-    data: FontAwesomeIcons.laughWink.data,
+    data: FontAwesomeIcons.faceLaughWink.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidFaceMeh': IconPickerIcon(
@@ -4784,7 +4784,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidMeh': IconPickerIcon(
     name: 'solidMeh',
-    data: FontAwesomeIcons.solidMeh.data,
+    data: FontAwesomeIcons.solidFaceMeh.data,
     pack: 'fontAwesomeIcons',
   ),
   'faceMeh': IconPickerIcon(
@@ -4794,7 +4794,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'meh': IconPickerIcon(
     name: 'meh',
-    data: FontAwesomeIcons.meh.data,
+    data: FontAwesomeIcons.faceMeh.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidFaceMehBlank': IconPickerIcon(
@@ -4804,7 +4804,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidMehBlank': IconPickerIcon(
     name: 'solidMehBlank',
-    data: FontAwesomeIcons.solidMehBlank.data,
+    data: FontAwesomeIcons.solidFaceMehBlank.data,
     pack: 'fontAwesomeIcons',
   ),
   'faceMehBlank': IconPickerIcon(
@@ -4814,7 +4814,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'mehBlank': IconPickerIcon(
     name: 'mehBlank',
-    data: FontAwesomeIcons.mehBlank.data,
+    data: FontAwesomeIcons.faceMehBlank.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidFaceRollingEyes': IconPickerIcon(
@@ -4824,7 +4824,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidMehRollingEyes': IconPickerIcon(
     name: 'solidMehRollingEyes',
-    data: FontAwesomeIcons.solidMehRollingEyes.data,
+    data: FontAwesomeIcons.solidFaceRollingEyes.data,
     pack: 'fontAwesomeIcons',
   ),
   'faceRollingEyes': IconPickerIcon(
@@ -4834,7 +4834,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'mehRollingEyes': IconPickerIcon(
     name: 'mehRollingEyes',
-    data: FontAwesomeIcons.mehRollingEyes.data,
+    data: FontAwesomeIcons.faceRollingEyes.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidFaceSadCry': IconPickerIcon(
@@ -4844,7 +4844,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidSadCry': IconPickerIcon(
     name: 'solidSadCry',
-    data: FontAwesomeIcons.solidSadCry.data,
+    data: FontAwesomeIcons.solidFaceSadCry.data,
     pack: 'fontAwesomeIcons',
   ),
   'faceSadCry': IconPickerIcon(
@@ -4854,7 +4854,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'sadCry': IconPickerIcon(
     name: 'sadCry',
-    data: FontAwesomeIcons.sadCry.data,
+    data: FontAwesomeIcons.faceSadCry.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidFaceSadTear': IconPickerIcon(
@@ -4864,7 +4864,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidSadTear': IconPickerIcon(
     name: 'solidSadTear',
-    data: FontAwesomeIcons.solidSadTear.data,
+    data: FontAwesomeIcons.solidFaceSadTear.data,
     pack: 'fontAwesomeIcons',
   ),
   'faceSadTear': IconPickerIcon(
@@ -4874,7 +4874,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'sadTear': IconPickerIcon(
     name: 'sadTear',
-    data: FontAwesomeIcons.sadTear.data,
+    data: FontAwesomeIcons.faceSadTear.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidFaceSmile': IconPickerIcon(
@@ -4884,7 +4884,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidSmile': IconPickerIcon(
     name: 'solidSmile',
-    data: FontAwesomeIcons.solidSmile.data,
+    data: FontAwesomeIcons.solidFaceSmile.data,
     pack: 'fontAwesomeIcons',
   ),
   'faceSmile': IconPickerIcon(
@@ -4894,7 +4894,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'smile': IconPickerIcon(
     name: 'smile',
-    data: FontAwesomeIcons.smile.data,
+    data: FontAwesomeIcons.faceSmile.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidFaceSmileBeam': IconPickerIcon(
@@ -4904,7 +4904,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidSmileBeam': IconPickerIcon(
     name: 'solidSmileBeam',
-    data: FontAwesomeIcons.solidSmileBeam.data,
+    data: FontAwesomeIcons.solidFaceSmileBeam.data,
     pack: 'fontAwesomeIcons',
   ),
   'faceSmileBeam': IconPickerIcon(
@@ -4914,7 +4914,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'smileBeam': IconPickerIcon(
     name: 'smileBeam',
-    data: FontAwesomeIcons.smileBeam.data,
+    data: FontAwesomeIcons.faceSmileBeam.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidFaceSmileWink': IconPickerIcon(
@@ -4924,7 +4924,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidSmileWink': IconPickerIcon(
     name: 'solidSmileWink',
-    data: FontAwesomeIcons.solidSmileWink.data,
+    data: FontAwesomeIcons.solidFaceSmileWink.data,
     pack: 'fontAwesomeIcons',
   ),
   'faceSmileWink': IconPickerIcon(
@@ -4934,7 +4934,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'smileWink': IconPickerIcon(
     name: 'smileWink',
-    data: FontAwesomeIcons.smileWink.data,
+    data: FontAwesomeIcons.faceSmileWink.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidFaceSurprise': IconPickerIcon(
@@ -4944,7 +4944,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidSurprise': IconPickerIcon(
     name: 'solidSurprise',
-    data: FontAwesomeIcons.solidSurprise.data,
+    data: FontAwesomeIcons.solidFaceSurprise.data,
     pack: 'fontAwesomeIcons',
   ),
   'faceSurprise': IconPickerIcon(
@@ -4954,7 +4954,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'surprise': IconPickerIcon(
     name: 'surprise',
-    data: FontAwesomeIcons.surprise.data,
+    data: FontAwesomeIcons.faceSurprise.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidFaceTired': IconPickerIcon(
@@ -4964,7 +4964,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidTired': IconPickerIcon(
     name: 'solidTired',
-    data: FontAwesomeIcons.solidTired.data,
+    data: FontAwesomeIcons.solidFaceTired.data,
     pack: 'fontAwesomeIcons',
   ),
   'faceTired': IconPickerIcon(
@@ -4974,7 +4974,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'tired': IconPickerIcon(
     name: 'tired',
-    data: FontAwesomeIcons.tired.data,
+    data: FontAwesomeIcons.faceTired.data,
     pack: 'fontAwesomeIcons',
   ),
   'facebook': IconPickerIcon(
@@ -5029,7 +5029,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'featherAlt': IconPickerIcon(
     name: 'featherAlt',
-    data: FontAwesomeIcons.featherAlt.data,
+    data: FontAwesomeIcons.featherPointed.data,
     pack: 'fontAwesomeIcons',
   ),
   'fedex': IconPickerIcon(
@@ -5069,7 +5069,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'fileDownload': IconPickerIcon(
     name: 'fileDownload',
-    data: FontAwesomeIcons.fileDownload.data,
+    data: FontAwesomeIcons.fileArrowDown.data,
     pack: 'fontAwesomeIcons',
   ),
   'fileArrowUp': IconPickerIcon(
@@ -5079,7 +5079,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'fileUpload': IconPickerIcon(
     name: 'fileUpload',
-    data: FontAwesomeIcons.fileUpload.data,
+    data: FontAwesomeIcons.fileArrowUp.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidFileAudio': IconPickerIcon(
@@ -5159,7 +5159,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'arrowRightFromFile': IconPickerIcon(
     name: 'arrowRightFromFile',
-    data: FontAwesomeIcons.arrowRightFromFile.data,
+    data: FontAwesomeIcons.fileExport.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidFileImage': IconPickerIcon(
@@ -5179,7 +5179,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'arrowRightToFile': IconPickerIcon(
     name: 'arrowRightToFile',
-    data: FontAwesomeIcons.arrowRightToFile.data,
+    data: FontAwesomeIcons.fileImport.data,
     pack: 'fontAwesomeIcons',
   ),
   'fileInvoice': IconPickerIcon(
@@ -5199,12 +5199,12 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidFileAlt': IconPickerIcon(
     name: 'solidFileAlt',
-    data: FontAwesomeIcons.solidFileAlt.data,
+    data: FontAwesomeIcons.solidFileLines.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidFileText': IconPickerIcon(
     name: 'solidFileText',
-    data: FontAwesomeIcons.solidFileText.data,
+    data: FontAwesomeIcons.solidFileLines.data,
     pack: 'fontAwesomeIcons',
   ),
   'fileLines': IconPickerIcon(
@@ -5214,12 +5214,12 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'fileAlt': IconPickerIcon(
     name: 'fileAlt',
-    data: FontAwesomeIcons.fileAlt.data,
+    data: FontAwesomeIcons.fileLines.data,
     pack: 'fontAwesomeIcons',
   ),
   'fileText': IconPickerIcon(
     name: 'fileText',
-    data: FontAwesomeIcons.fileText.data,
+    data: FontAwesomeIcons.fileLines.data,
     pack: 'fontAwesomeIcons',
   ),
   'fileMedical': IconPickerIcon(
@@ -5244,7 +5244,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'fileEdit': IconPickerIcon(
     name: 'fileEdit',
-    data: FontAwesomeIcons.fileEdit.data,
+    data: FontAwesomeIcons.filePen.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidFilePowerpoint': IconPickerIcon(
@@ -5289,7 +5289,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'fileMedicalAlt': IconPickerIcon(
     name: 'fileMedicalAlt',
-    data: FontAwesomeIcons.fileMedicalAlt.data,
+    data: FontAwesomeIcons.fileWaveform.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidFileWord': IconPickerIcon(
@@ -5309,7 +5309,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidFileArchive': IconPickerIcon(
     name: 'solidFileArchive',
-    data: FontAwesomeIcons.solidFileArchive.data,
+    data: FontAwesomeIcons.solidFileZipper.data,
     pack: 'fontAwesomeIcons',
   ),
   'fileZipper': IconPickerIcon(
@@ -5319,7 +5319,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'fileArchive': IconPickerIcon(
     name: 'fileArchive',
-    data: FontAwesomeIcons.fileArchive.data,
+    data: FontAwesomeIcons.fileZipper.data,
     pack: 'fontAwesomeIcons',
   ),
   'fill': IconPickerIcon(
@@ -5349,7 +5349,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'funnelDollar': IconPickerIcon(
     name: 'funnelDollar',
-    data: FontAwesomeIcons.funnelDollar.data,
+    data: FontAwesomeIcons.filterCircleDollar.data,
     pack: 'fontAwesomeIcons',
   ),
   'filterCircleXmark': IconPickerIcon(
@@ -5384,7 +5384,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'fireAlt': IconPickerIcon(
     name: 'fireAlt',
-    data: FontAwesomeIcons.fireAlt.data,
+    data: FontAwesomeIcons.fireFlameCurved.data,
     pack: 'fontAwesomeIcons',
   ),
   'fireFlameSimple': IconPickerIcon(
@@ -5394,7 +5394,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'burn': IconPickerIcon(
     name: 'burn',
-    data: FontAwesomeIcons.burn.data,
+    data: FontAwesomeIcons.fireFlameSimple.data,
     pack: 'fontAwesomeIcons',
   ),
   'firefox': IconPickerIcon(
@@ -5479,7 +5479,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidSave': IconPickerIcon(
     name: 'solidSave',
-    data: FontAwesomeIcons.solidSave.data,
+    data: FontAwesomeIcons.solidFloppyDisk.data,
     pack: 'fontAwesomeIcons',
   ),
   'floppyDisk': IconPickerIcon(
@@ -5489,7 +5489,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'save': IconPickerIcon(
     name: 'save',
-    data: FontAwesomeIcons.save.data,
+    data: FontAwesomeIcons.floppyDisk.data,
     pack: 'fontAwesomeIcons',
   ),
   'florinSign': IconPickerIcon(
@@ -5509,7 +5509,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidFolderBlank': IconPickerIcon(
     name: 'solidFolderBlank',
-    data: FontAwesomeIcons.solidFolderBlank.data,
+    data: FontAwesomeIcons.solidFolder.data,
     pack: 'fontAwesomeIcons',
   ),
   'folder': IconPickerIcon(
@@ -5519,7 +5519,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'folderBlank': IconPickerIcon(
     name: 'folderBlank',
-    data: FontAwesomeIcons.folderBlank.data,
+    data: FontAwesomeIcons.folder.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidFolderClosed': IconPickerIcon(
@@ -5569,12 +5569,12 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidFontAwesomeFlag': IconPickerIcon(
     name: 'solidFontAwesomeFlag',
-    data: FontAwesomeIcons.solidFontAwesomeFlag.data,
+    data: FontAwesomeIcons.solidFontAwesome.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidFontAwesomeLogoFull': IconPickerIcon(
     name: 'solidFontAwesomeLogoFull',
-    data: FontAwesomeIcons.solidFontAwesomeLogoFull.data,
+    data: FontAwesomeIcons.solidFontAwesome.data,
     pack: 'fontAwesomeIcons',
   ),
   'fontAwesome': IconPickerIcon(
@@ -5584,12 +5584,12 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'fontAwesomeFlag': IconPickerIcon(
     name: 'fontAwesomeFlag',
-    data: FontAwesomeIcons.fontAwesomeFlag.data,
+    data: FontAwesomeIcons.fontAwesome.data,
     pack: 'fontAwesomeIcons',
   ),
   'fontAwesomeLogoFull': IconPickerIcon(
     name: 'fontAwesomeLogoFull',
-    data: FontAwesomeIcons.fontAwesomeLogoFull.data,
+    data: FontAwesomeIcons.fontAwesome.data,
     pack: 'fontAwesomeIcons',
   ),
   'brandsFontAwesome': IconPickerIcon(
@@ -5599,12 +5599,12 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'brandsFontAwesomeFlag': IconPickerIcon(
     name: 'brandsFontAwesomeFlag',
-    data: FontAwesomeIcons.brandsFontAwesomeFlag.data,
+    data: FontAwesomeIcons.brandsFontAwesome.data,
     pack: 'fontAwesomeIcons',
   ),
   'brandsFontAwesomeLogoFull': IconPickerIcon(
     name: 'brandsFontAwesomeLogoFull',
-    data: FontAwesomeIcons.brandsFontAwesomeLogoFull.data,
+    data: FontAwesomeIcons.brandsFontAwesome.data,
     pack: 'fontAwesomeIcons',
   ),
   'fonticons': IconPickerIcon(
@@ -5624,7 +5624,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'footballBall': IconPickerIcon(
     name: 'footballBall',
-    data: FontAwesomeIcons.footballBall.data,
+    data: FontAwesomeIcons.football.data,
     pack: 'fontAwesomeIcons',
   ),
   'fortAwesome': IconPickerIcon(
@@ -5654,7 +5654,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'fastForward': IconPickerIcon(
     name: 'fastForward',
-    data: FontAwesomeIcons.fastForward.data,
+    data: FontAwesomeIcons.forwardFast.data,
     pack: 'fontAwesomeIcons',
   ),
   'forwardStep': IconPickerIcon(
@@ -5664,7 +5664,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'stepForward': IconPickerIcon(
     name: 'stepForward',
-    data: FontAwesomeIcons.stepForward.data,
+    data: FontAwesomeIcons.forwardStep.data,
     pack: 'fontAwesomeIcons',
   ),
   'foursquare': IconPickerIcon(
@@ -5704,12 +5704,12 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidFutbolBall': IconPickerIcon(
     name: 'solidFutbolBall',
-    data: FontAwesomeIcons.solidFutbolBall.data,
+    data: FontAwesomeIcons.solidFutbol.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidSoccerBall': IconPickerIcon(
     name: 'solidSoccerBall',
-    data: FontAwesomeIcons.solidSoccerBall.data,
+    data: FontAwesomeIcons.solidFutbol.data,
     pack: 'fontAwesomeIcons',
   ),
   'futbol': IconPickerIcon(
@@ -5719,12 +5719,12 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'futbolBall': IconPickerIcon(
     name: 'futbolBall',
-    data: FontAwesomeIcons.futbolBall.data,
+    data: FontAwesomeIcons.futbol.data,
     pack: 'fontAwesomeIcons',
   ),
   'soccerBall': IconPickerIcon(
     name: 'soccerBall',
-    data: FontAwesomeIcons.soccerBall.data,
+    data: FontAwesomeIcons.futbol.data,
     pack: 'fontAwesomeIcons',
   ),
   'g': IconPickerIcon(
@@ -5759,17 +5759,17 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'dashboard': IconPickerIcon(
     name: 'dashboard',
-    data: FontAwesomeIcons.dashboard.data,
+    data: FontAwesomeIcons.gauge.data,
     pack: 'fontAwesomeIcons',
   ),
   'gaugeMed': IconPickerIcon(
     name: 'gaugeMed',
-    data: FontAwesomeIcons.gaugeMed.data,
+    data: FontAwesomeIcons.gauge.data,
     pack: 'fontAwesomeIcons',
   ),
   'tachometerAltAverage': IconPickerIcon(
     name: 'tachometerAltAverage',
-    data: FontAwesomeIcons.tachometerAltAverage.data,
+    data: FontAwesomeIcons.gauge.data,
     pack: 'fontAwesomeIcons',
   ),
   'gaugeHigh': IconPickerIcon(
@@ -5779,12 +5779,12 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'tachometerAlt': IconPickerIcon(
     name: 'tachometerAlt',
-    data: FontAwesomeIcons.tachometerAlt.data,
+    data: FontAwesomeIcons.gaugeHigh.data,
     pack: 'fontAwesomeIcons',
   ),
   'tachometerAltFast': IconPickerIcon(
     name: 'tachometerAltFast',
-    data: FontAwesomeIcons.tachometerAltFast.data,
+    data: FontAwesomeIcons.gaugeHigh.data,
     pack: 'fontAwesomeIcons',
   ),
   'gaugeSimple': IconPickerIcon(
@@ -5794,12 +5794,12 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'gaugeSimpleMed': IconPickerIcon(
     name: 'gaugeSimpleMed',
-    data: FontAwesomeIcons.gaugeSimpleMed.data,
+    data: FontAwesomeIcons.gaugeSimple.data,
     pack: 'fontAwesomeIcons',
   ),
   'tachometerAverage': IconPickerIcon(
     name: 'tachometerAverage',
-    data: FontAwesomeIcons.tachometerAverage.data,
+    data: FontAwesomeIcons.gaugeSimple.data,
     pack: 'fontAwesomeIcons',
   ),
   'gaugeSimpleHigh': IconPickerIcon(
@@ -5809,12 +5809,12 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'tachometer': IconPickerIcon(
     name: 'tachometer',
-    data: FontAwesomeIcons.tachometer.data,
+    data: FontAwesomeIcons.gaugeSimpleHigh.data,
     pack: 'fontAwesomeIcons',
   ),
   'tachometerFast': IconPickerIcon(
     name: 'tachometerFast',
-    data: FontAwesomeIcons.tachometerFast.data,
+    data: FontAwesomeIcons.gaugeSimpleHigh.data,
     pack: 'fontAwesomeIcons',
   ),
   'gavel': IconPickerIcon(
@@ -5824,7 +5824,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'legal': IconPickerIcon(
     name: 'legal',
-    data: FontAwesomeIcons.legal.data,
+    data: FontAwesomeIcons.gavel.data,
     pack: 'fontAwesomeIcons',
   ),
   'gear': IconPickerIcon(
@@ -5834,7 +5834,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'cog': IconPickerIcon(
     name: 'cog',
-    data: FontAwesomeIcons.cog.data,
+    data: FontAwesomeIcons.gear.data,
     pack: 'fontAwesomeIcons',
   ),
   'gears': IconPickerIcon(
@@ -5844,7 +5844,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'cogs': IconPickerIcon(
     name: 'cogs',
-    data: FontAwesomeIcons.cogs.data,
+    data: FontAwesomeIcons.gears.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidGem': IconPickerIcon(
@@ -5974,7 +5974,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'golfBall': IconPickerIcon(
     name: 'golfBall',
-    data: FontAwesomeIcons.golfBall.data,
+    data: FontAwesomeIcons.golfBallTee.data,
     pack: 'fontAwesomeIcons',
   ),
   'goodreads': IconPickerIcon(
@@ -6039,7 +6039,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'mortarBoard': IconPickerIcon(
     name: 'mortarBoard',
-    data: FontAwesomeIcons.mortarBoard.data,
+    data: FontAwesomeIcons.graduationCap.data,
     pack: 'fontAwesomeIcons',
   ),
   'gratipay': IconPickerIcon(
@@ -6069,7 +6069,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'gripHorizontal': IconPickerIcon(
     name: 'gripHorizontal',
-    data: FontAwesomeIcons.gripHorizontal.data,
+    data: FontAwesomeIcons.grip.data,
     pack: 'fontAwesomeIcons',
   ),
   'gripLines': IconPickerIcon(
@@ -6159,7 +6159,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidHandPaper': IconPickerIcon(
     name: 'solidHandPaper',
-    data: FontAwesomeIcons.solidHandPaper.data,
+    data: FontAwesomeIcons.solidHand.data,
     pack: 'fontAwesomeIcons',
   ),
   'hand': IconPickerIcon(
@@ -6169,7 +6169,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'handPaper': IconPickerIcon(
     name: 'handPaper',
-    data: FontAwesomeIcons.handPaper.data,
+    data: FontAwesomeIcons.hand.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidHandBackFist': IconPickerIcon(
@@ -6179,7 +6179,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidHandRock': IconPickerIcon(
     name: 'solidHandRock',
-    data: FontAwesomeIcons.solidHandRock.data,
+    data: FontAwesomeIcons.solidHandBackFist.data,
     pack: 'fontAwesomeIcons',
   ),
   'handBackFist': IconPickerIcon(
@@ -6189,7 +6189,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'handRock': IconPickerIcon(
     name: 'handRock',
-    data: FontAwesomeIcons.handRock.data,
+    data: FontAwesomeIcons.handBackFist.data,
     pack: 'fontAwesomeIcons',
   ),
   'handDots': IconPickerIcon(
@@ -6199,7 +6199,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'allergies': IconPickerIcon(
     name: 'allergies',
-    data: FontAwesomeIcons.allergies.data,
+    data: FontAwesomeIcons.handDots.data,
     pack: 'fontAwesomeIcons',
   ),
   'handFist': IconPickerIcon(
@@ -6209,7 +6209,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'fistRaised': IconPickerIcon(
     name: 'fistRaised',
-    data: FontAwesomeIcons.fistRaised.data,
+    data: FontAwesomeIcons.handFist.data,
     pack: 'fontAwesomeIcons',
   ),
   'handHolding': IconPickerIcon(
@@ -6224,7 +6224,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'handHoldingUsd': IconPickerIcon(
     name: 'handHoldingUsd',
-    data: FontAwesomeIcons.handHoldingUsd.data,
+    data: FontAwesomeIcons.handHoldingDollar.data,
     pack: 'fontAwesomeIcons',
   ),
   'handHoldingDroplet': IconPickerIcon(
@@ -6234,7 +6234,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'handHoldingWater': IconPickerIcon(
     name: 'handHoldingWater',
-    data: FontAwesomeIcons.handHoldingWater.data,
+    data: FontAwesomeIcons.handHoldingDroplet.data,
     pack: 'fontAwesomeIcons',
   ),
   'handHoldingHand': IconPickerIcon(
@@ -6364,12 +6364,12 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'signLanguage': IconPickerIcon(
     name: 'signLanguage',
-    data: FontAwesomeIcons.signLanguage.data,
+    data: FontAwesomeIcons.hands.data,
     pack: 'fontAwesomeIcons',
   ),
   'signing': IconPickerIcon(
     name: 'signing',
-    data: FontAwesomeIcons.signing.data,
+    data: FontAwesomeIcons.hands.data,
     pack: 'fontAwesomeIcons',
   ),
   'handsAslInterpreting': IconPickerIcon(
@@ -6379,12 +6379,12 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'americanSignLanguageInterpreting': IconPickerIcon(
     name: 'americanSignLanguageInterpreting',
-    data: FontAwesomeIcons.americanSignLanguageInterpreting.data,
+    data: FontAwesomeIcons.handsAslInterpreting.data,
     pack: 'fontAwesomeIcons',
   ),
   'aslInterpreting': IconPickerIcon(
     name: 'aslInterpreting',
-    data: FontAwesomeIcons.aslInterpreting.data,
+    data: FontAwesomeIcons.handsAslInterpreting.data,
     pack: 'fontAwesomeIcons',
   ),
   'handsAmericanSignLanguageInterpreting': IconPickerIcon(
@@ -6404,7 +6404,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'handsWash': IconPickerIcon(
     name: 'handsWash',
-    data: FontAwesomeIcons.handsWash.data,
+    data: FontAwesomeIcons.handsBubbles.data,
     pack: 'fontAwesomeIcons',
   ),
   'handsClapping': IconPickerIcon(
@@ -6434,7 +6434,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'prayingHands': IconPickerIcon(
     name: 'prayingHands',
-    data: FontAwesomeIcons.prayingHands.data,
+    data: FontAwesomeIcons.handsPraying.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidHandshake': IconPickerIcon(
@@ -6454,27 +6454,27 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'handsHelping': IconPickerIcon(
     name: 'handsHelping',
-    data: FontAwesomeIcons.handsHelping.data,
+    data: FontAwesomeIcons.handshakeAngle.data,
     pack: 'fontAwesomeIcons',
   ),
   'handshakeSimple': IconPickerIcon(
     name: 'handshakeSimple',
-    data: FontAwesomeIcons.handshakeSimple.data,
+    data: FontAwesomeIcons.handshake.data,
     pack: 'fontAwesomeIcons',
   ),
   'handshakeAlt': IconPickerIcon(
     name: 'handshakeAlt',
-    data: FontAwesomeIcons.handshakeAlt.data,
+    data: FontAwesomeIcons.handshake.data,
     pack: 'fontAwesomeIcons',
   ),
   'handshakeSimpleSlash': IconPickerIcon(
     name: 'handshakeSimpleSlash',
-    data: FontAwesomeIcons.handshakeSimpleSlash.data,
+    data: FontAwesomeIcons.handshakeSlash.data,
     pack: 'fontAwesomeIcons',
   ),
   'handshakeAltSlash': IconPickerIcon(
     name: 'handshakeAltSlash',
-    data: FontAwesomeIcons.handshakeAltSlash.data,
+    data: FontAwesomeIcons.handshakeSlash.data,
     pack: 'fontAwesomeIcons',
   ),
   'handshakeSlash': IconPickerIcon(
@@ -6494,7 +6494,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidHdd': IconPickerIcon(
     name: 'solidHdd',
-    data: FontAwesomeIcons.solidHdd.data,
+    data: FontAwesomeIcons.solidHardDrive.data,
     pack: 'fontAwesomeIcons',
   ),
   'hardDrive': IconPickerIcon(
@@ -6504,7 +6504,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'hdd': IconPickerIcon(
     name: 'hdd',
-    data: FontAwesomeIcons.hdd.data,
+    data: FontAwesomeIcons.hardDrive.data,
     pack: 'fontAwesomeIcons',
   ),
   'hashnode': IconPickerIcon(
@@ -6559,7 +6559,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'header': IconPickerIcon(
     name: 'header',
-    data: FontAwesomeIcons.header.data,
+    data: FontAwesomeIcons.heading.data,
     pack: 'fontAwesomeIcons',
   ),
   'headphones': IconPickerIcon(
@@ -6569,12 +6569,12 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'headphonesSimple': IconPickerIcon(
     name: 'headphonesSimple',
-    data: FontAwesomeIcons.headphonesSimple.data,
+    data: FontAwesomeIcons.headphones.data,
     pack: 'fontAwesomeIcons',
   ),
   'headphonesAlt': IconPickerIcon(
     name: 'headphonesAlt',
-    data: FontAwesomeIcons.headphonesAlt.data,
+    data: FontAwesomeIcons.headphones.data,
     pack: 'fontAwesomeIcons',
   ),
   'headset': IconPickerIcon(
@@ -6629,7 +6629,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'heartBroken': IconPickerIcon(
     name: 'heartBroken',
-    data: FontAwesomeIcons.heartBroken.data,
+    data: FontAwesomeIcons.heartCrack.data,
     pack: 'fontAwesomeIcons',
   ),
   'heartPulse': IconPickerIcon(
@@ -6639,7 +6639,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'heartbeat': IconPickerIcon(
     name: 'heartbeat',
-    data: FontAwesomeIcons.heartbeat.data,
+    data: FontAwesomeIcons.heartPulse.data,
     pack: 'fontAwesomeIcons',
   ),
   'helicopter': IconPickerIcon(
@@ -6659,12 +6659,12 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'hardHat': IconPickerIcon(
     name: 'hardHat',
-    data: FontAwesomeIcons.hardHat.data,
+    data: FontAwesomeIcons.helmetSafety.data,
     pack: 'fontAwesomeIcons',
   ),
   'hatHard': IconPickerIcon(
     name: 'hatHard',
-    data: FontAwesomeIcons.hatHard.data,
+    data: FontAwesomeIcons.helmetSafety.data,
     pack: 'fontAwesomeIcons',
   ),
   'helmetUn': IconPickerIcon(
@@ -6744,12 +6744,12 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidHospitalAlt': IconPickerIcon(
     name: 'solidHospitalAlt',
-    data: FontAwesomeIcons.solidHospitalAlt.data,
+    data: FontAwesomeIcons.solidHospital.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidHospitalWide': IconPickerIcon(
     name: 'solidHospitalWide',
-    data: FontAwesomeIcons.solidHospitalWide.data,
+    data: FontAwesomeIcons.solidHospital.data,
     pack: 'fontAwesomeIcons',
   ),
   'hospital': IconPickerIcon(
@@ -6759,12 +6759,12 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'hospitalAlt': IconPickerIcon(
     name: 'hospitalAlt',
-    data: FontAwesomeIcons.hospitalAlt.data,
+    data: FontAwesomeIcons.hospital.data,
     pack: 'fontAwesomeIcons',
   ),
   'hospitalWide': IconPickerIcon(
     name: 'hospitalWide',
-    data: FontAwesomeIcons.hospitalWide.data,
+    data: FontAwesomeIcons.hospital.data,
     pack: 'fontAwesomeIcons',
   ),
   'hospitalUser': IconPickerIcon(
@@ -6779,7 +6779,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'hotTub': IconPickerIcon(
     name: 'hotTub',
-    data: FontAwesomeIcons.hotTub.data,
+    data: FontAwesomeIcons.hotTubPerson.data,
     pack: 'fontAwesomeIcons',
   ),
   'hotdog': IconPickerIcon(
@@ -6804,7 +6804,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidHourglassEmpty': IconPickerIcon(
     name: 'solidHourglassEmpty',
-    data: FontAwesomeIcons.solidHourglassEmpty.data,
+    data: FontAwesomeIcons.solidHourglass.data,
     pack: 'fontAwesomeIcons',
   ),
   'hourglass': IconPickerIcon(
@@ -6814,7 +6814,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'hourglassEmpty': IconPickerIcon(
     name: 'hourglassEmpty',
-    data: FontAwesomeIcons.hourglassEmpty.data,
+    data: FontAwesomeIcons.hourglass.data,
     pack: 'fontAwesomeIcons',
   ),
   'hourglassEnd': IconPickerIcon(
@@ -6824,7 +6824,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'hourglass3': IconPickerIcon(
     name: 'hourglass3',
-    data: FontAwesomeIcons.hourglass3.data,
+    data: FontAwesomeIcons.hourglassEnd.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidHourglassHalf': IconPickerIcon(
@@ -6834,7 +6834,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidHourglass2': IconPickerIcon(
     name: 'solidHourglass2',
-    data: FontAwesomeIcons.solidHourglass2.data,
+    data: FontAwesomeIcons.solidHourglassHalf.data,
     pack: 'fontAwesomeIcons',
   ),
   'hourglassHalf': IconPickerIcon(
@@ -6844,7 +6844,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'hourglass2': IconPickerIcon(
     name: 'hourglass2',
-    data: FontAwesomeIcons.hourglass2.data,
+    data: FontAwesomeIcons.hourglassHalf.data,
     pack: 'fontAwesomeIcons',
   ),
   'hourglassStart': IconPickerIcon(
@@ -6854,7 +6854,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'hourglass1': IconPickerIcon(
     name: 'hourglass1',
-    data: FontAwesomeIcons.hourglass1.data,
+    data: FontAwesomeIcons.hourglassStart.data,
     pack: 'fontAwesomeIcons',
   ),
   'house': IconPickerIcon(
@@ -6864,17 +6864,17 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'home': IconPickerIcon(
     name: 'home',
-    data: FontAwesomeIcons.home.data,
+    data: FontAwesomeIcons.house.data,
     pack: 'fontAwesomeIcons',
   ),
   'homeAlt': IconPickerIcon(
     name: 'homeAlt',
-    data: FontAwesomeIcons.homeAlt.data,
+    data: FontAwesomeIcons.house.data,
     pack: 'fontAwesomeIcons',
   ),
   'homeLgAlt': IconPickerIcon(
     name: 'homeLgAlt',
-    data: FontAwesomeIcons.homeLgAlt.data,
+    data: FontAwesomeIcons.house.data,
     pack: 'fontAwesomeIcons',
   ),
   'houseChimney': IconPickerIcon(
@@ -6884,7 +6884,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'homeLg': IconPickerIcon(
     name: 'homeLg',
-    data: FontAwesomeIcons.homeLg.data,
+    data: FontAwesomeIcons.houseChimney.data,
     pack: 'fontAwesomeIcons',
   ),
   'houseChimneyCrack': IconPickerIcon(
@@ -6894,7 +6894,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'houseDamage': IconPickerIcon(
     name: 'houseDamage',
-    data: FontAwesomeIcons.houseDamage.data,
+    data: FontAwesomeIcons.houseChimneyCrack.data,
     pack: 'fontAwesomeIcons',
   ),
   'houseChimneyMedical': IconPickerIcon(
@@ -6904,7 +6904,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'clinicMedical': IconPickerIcon(
     name: 'clinicMedical',
-    data: FontAwesomeIcons.clinicMedical.data,
+    data: FontAwesomeIcons.houseChimneyMedical.data,
     pack: 'fontAwesomeIcons',
   ),
   'houseChimneyUser': IconPickerIcon(
@@ -6964,7 +6964,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'laptopHouse': IconPickerIcon(
     name: 'laptopHouse',
-    data: FontAwesomeIcons.laptopHouse.data,
+    data: FontAwesomeIcons.houseLaptop.data,
     pack: 'fontAwesomeIcons',
   ),
   'houseLock': IconPickerIcon(
@@ -7014,7 +7014,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'homeUser': IconPickerIcon(
     name: 'homeUser',
-    data: FontAwesomeIcons.homeUser.data,
+    data: FontAwesomeIcons.houseUser.data,
     pack: 'fontAwesomeIcons',
   ),
   'houzz': IconPickerIcon(
@@ -7029,7 +7029,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'hryvnia': IconPickerIcon(
     name: 'hryvnia',
-    data: FontAwesomeIcons.hryvnia.data,
+    data: FontAwesomeIcons.hryvniaSign.data,
     pack: 'fontAwesomeIcons',
   ),
   'html5': IconPickerIcon(
@@ -7074,7 +7074,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'heartMusicCameraBolt': IconPickerIcon(
     name: 'heartMusicCameraBolt',
-    data: FontAwesomeIcons.heartMusicCameraBolt.data,
+    data: FontAwesomeIcons.icons.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidIdBadge': IconPickerIcon(
@@ -7094,7 +7094,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidDriversLicense': IconPickerIcon(
     name: 'solidDriversLicense',
-    data: FontAwesomeIcons.solidDriversLicense.data,
+    data: FontAwesomeIcons.solidIdCard.data,
     pack: 'fontAwesomeIcons',
   ),
   'idCard': IconPickerIcon(
@@ -7104,7 +7104,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'driversLicense': IconPickerIcon(
     name: 'driversLicense',
-    data: FontAwesomeIcons.driversLicense.data,
+    data: FontAwesomeIcons.idCard.data,
     pack: 'fontAwesomeIcons',
   ),
   'idCardClip': IconPickerIcon(
@@ -7114,7 +7114,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'idCardAlt': IconPickerIcon(
     name: 'idCardAlt',
-    data: FontAwesomeIcons.idCardAlt.data,
+    data: FontAwesomeIcons.idCardClip.data,
     pack: 'fontAwesomeIcons',
   ),
   'ideal': IconPickerIcon(
@@ -7144,7 +7144,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'portrait': IconPickerIcon(
     name: 'portrait',
-    data: FontAwesomeIcons.portrait.data,
+    data: FontAwesomeIcons.imagePortrait.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidImages': IconPickerIcon(
@@ -7179,12 +7179,12 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'indianRupee': IconPickerIcon(
     name: 'indianRupee',
-    data: FontAwesomeIcons.indianRupee.data,
+    data: FontAwesomeIcons.indianRupeeSign.data,
     pack: 'fontAwesomeIcons',
   ),
   'inr': IconPickerIcon(
     name: 'inr',
-    data: FontAwesomeIcons.inr.data,
+    data: FontAwesomeIcons.indianRupeeSign.data,
     pack: 'fontAwesomeIcons',
   ),
   'industry': IconPickerIcon(
@@ -7294,7 +7294,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'fighterJet': IconPickerIcon(
     name: 'fighterJet',
-    data: FontAwesomeIcons.fighterJet.data,
+    data: FontAwesomeIcons.jetFighter.data,
     pack: 'fontAwesomeIcons',
   ),
   'jetFighterUp': IconPickerIcon(
@@ -7404,7 +7404,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'firstAid': IconPickerIcon(
     name: 'firstAid',
-    data: FontAwesomeIcons.firstAid.data,
+    data: FontAwesomeIcons.kitMedical.data,
     pack: 'fontAwesomeIcons',
   ),
   'kitchenSet': IconPickerIcon(
@@ -7444,7 +7444,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'landmarkAlt': IconPickerIcon(
     name: 'landmarkAlt',
-    data: FontAwesomeIcons.landmarkAlt.data,
+    data: FontAwesomeIcons.landmarkDome.data,
     pack: 'fontAwesomeIcons',
   ),
   'landmarkFlag': IconPickerIcon(
@@ -7514,7 +7514,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'longArrowAltLeft': IconPickerIcon(
     name: 'longArrowAltLeft',
-    data: FontAwesomeIcons.longArrowAltLeft.data,
+    data: FontAwesomeIcons.leftLong.data,
     pack: 'fontAwesomeIcons',
   ),
   'leftRight': IconPickerIcon(
@@ -7524,7 +7524,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'arrowsAltH': IconPickerIcon(
     name: 'arrowsAltH',
-    data: FontAwesomeIcons.arrowsAltH.data,
+    data: FontAwesomeIcons.leftRight.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidLemon': IconPickerIcon(
@@ -7594,7 +7594,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'chain': IconPickerIcon(
     name: 'chain',
-    data: FontAwesomeIcons.chain.data,
+    data: FontAwesomeIcons.link.data,
     pack: 'fontAwesomeIcons',
   ),
   'linkSlash': IconPickerIcon(
@@ -7604,17 +7604,17 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'chainBroken': IconPickerIcon(
     name: 'chainBroken',
-    data: FontAwesomeIcons.chainBroken.data,
+    data: FontAwesomeIcons.linkSlash.data,
     pack: 'fontAwesomeIcons',
   ),
   'chainSlash': IconPickerIcon(
     name: 'chainSlash',
-    data: FontAwesomeIcons.chainSlash.data,
+    data: FontAwesomeIcons.linkSlash.data,
     pack: 'fontAwesomeIcons',
   ),
   'unlink': IconPickerIcon(
     name: 'unlink',
-    data: FontAwesomeIcons.unlink.data,
+    data: FontAwesomeIcons.linkSlash.data,
     pack: 'fontAwesomeIcons',
   ),
   'linkedin': IconPickerIcon(
@@ -7649,7 +7649,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'listSquares': IconPickerIcon(
     name: 'listSquares',
-    data: FontAwesomeIcons.listSquares.data,
+    data: FontAwesomeIcons.list.data,
     pack: 'fontAwesomeIcons',
   ),
   'listCheck': IconPickerIcon(
@@ -7659,7 +7659,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'tasks': IconPickerIcon(
     name: 'tasks',
-    data: FontAwesomeIcons.tasks.data,
+    data: FontAwesomeIcons.listCheck.data,
     pack: 'fontAwesomeIcons',
   ),
   'listOl': IconPickerIcon(
@@ -7669,12 +7669,12 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'list12': IconPickerIcon(
     name: 'list12',
-    data: FontAwesomeIcons.list12.data,
+    data: FontAwesomeIcons.listOl.data,
     pack: 'fontAwesomeIcons',
   ),
   'listNumeric': IconPickerIcon(
     name: 'listNumeric',
-    data: FontAwesomeIcons.listNumeric.data,
+    data: FontAwesomeIcons.listOl.data,
     pack: 'fontAwesomeIcons',
   ),
   'listUl': IconPickerIcon(
@@ -7684,7 +7684,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'listDots': IconPickerIcon(
     name: 'listDots',
-    data: FontAwesomeIcons.listDots.data,
+    data: FontAwesomeIcons.listUl.data,
     pack: 'fontAwesomeIcons',
   ),
   'litecoinSign': IconPickerIcon(
@@ -7704,7 +7704,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'location': IconPickerIcon(
     name: 'location',
-    data: FontAwesomeIcons.location.data,
+    data: FontAwesomeIcons.locationCrosshairs.data,
     pack: 'fontAwesomeIcons',
   ),
   'locationDot': IconPickerIcon(
@@ -7714,7 +7714,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'mapMarkerAlt': IconPickerIcon(
     name: 'mapMarkerAlt',
-    data: FontAwesomeIcons.mapMarkerAlt.data,
+    data: FontAwesomeIcons.locationDot.data,
     pack: 'fontAwesomeIcons',
   ),
   'locationPin': IconPickerIcon(
@@ -7724,7 +7724,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'mapMarker': IconPickerIcon(
     name: 'mapMarker',
-    data: FontAwesomeIcons.mapMarker.data,
+    data: FontAwesomeIcons.locationPin.data,
     pack: 'fontAwesomeIcons',
   ),
   'locationPinLock': IconPickerIcon(
@@ -7784,7 +7784,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'search': IconPickerIcon(
     name: 'search',
-    data: FontAwesomeIcons.search.data,
+    data: FontAwesomeIcons.magnifyingGlass.data,
     pack: 'fontAwesomeIcons',
   ),
   'magnifyingGlassArrowRight': IconPickerIcon(
@@ -7804,7 +7804,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'searchDollar': IconPickerIcon(
     name: 'searchDollar',
-    data: FontAwesomeIcons.searchDollar.data,
+    data: FontAwesomeIcons.magnifyingGlassDollar.data,
     pack: 'fontAwesomeIcons',
   ),
   'magnifyingGlassLocation': IconPickerIcon(
@@ -7814,7 +7814,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'searchLocation': IconPickerIcon(
     name: 'searchLocation',
-    data: FontAwesomeIcons.searchLocation.data,
+    data: FontAwesomeIcons.magnifyingGlassLocation.data,
     pack: 'fontAwesomeIcons',
   ),
   'magnifyingGlassMinus': IconPickerIcon(
@@ -7824,7 +7824,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'searchMinus': IconPickerIcon(
     name: 'searchMinus',
-    data: FontAwesomeIcons.searchMinus.data,
+    data: FontAwesomeIcons.magnifyingGlassMinus.data,
     pack: 'fontAwesomeIcons',
   ),
   'magnifyingGlassPlus': IconPickerIcon(
@@ -7834,7 +7834,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'searchPlus': IconPickerIcon(
     name: 'searchPlus',
-    data: FontAwesomeIcons.searchPlus.data,
+    data: FontAwesomeIcons.magnifyingGlassPlus.data,
     pack: 'fontAwesomeIcons',
   ),
   'mailchimp': IconPickerIcon(
@@ -7869,7 +7869,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'mapMarked': IconPickerIcon(
     name: 'mapMarked',
-    data: FontAwesomeIcons.mapMarked.data,
+    data: FontAwesomeIcons.mapLocation.data,
     pack: 'fontAwesomeIcons',
   ),
   'mapLocationDot': IconPickerIcon(
@@ -7879,7 +7879,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'mapMarkedAlt': IconPickerIcon(
     name: 'mapMarkedAlt',
-    data: FontAwesomeIcons.mapMarkedAlt.data,
+    data: FontAwesomeIcons.mapLocationDot.data,
     pack: 'fontAwesomeIcons',
   ),
   'mapPin': IconPickerIcon(
@@ -7929,7 +7929,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'marsStrokeH': IconPickerIcon(
     name: 'marsStrokeH',
-    data: FontAwesomeIcons.marsStrokeH.data,
+    data: FontAwesomeIcons.marsStrokeRight.data,
     pack: 'fontAwesomeIcons',
   ),
   'marsStrokeUp': IconPickerIcon(
@@ -7939,7 +7939,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'marsStrokeV': IconPickerIcon(
     name: 'marsStrokeV',
-    data: FontAwesomeIcons.marsStrokeV.data,
+    data: FontAwesomeIcons.marsStrokeUp.data,
     pack: 'fontAwesomeIcons',
   ),
   'martiniGlass': IconPickerIcon(
@@ -7949,7 +7949,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'glassMartiniAlt': IconPickerIcon(
     name: 'glassMartiniAlt',
-    data: FontAwesomeIcons.glassMartiniAlt.data,
+    data: FontAwesomeIcons.martiniGlass.data,
     pack: 'fontAwesomeIcons',
   ),
   'martiniGlassCitrus': IconPickerIcon(
@@ -7959,7 +7959,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'cocktail': IconPickerIcon(
     name: 'cocktail',
-    data: FontAwesomeIcons.cocktail.data,
+    data: FontAwesomeIcons.martiniGlassCitrus.data,
     pack: 'fontAwesomeIcons',
   ),
   'martiniGlassEmpty': IconPickerIcon(
@@ -7969,7 +7969,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'glassMartini': IconPickerIcon(
     name: 'glassMartini',
-    data: FontAwesomeIcons.glassMartini.data,
+    data: FontAwesomeIcons.martiniGlassEmpty.data,
     pack: 'fontAwesomeIcons',
   ),
   'mask': IconPickerIcon(
@@ -7994,7 +7994,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'theaterMasks': IconPickerIcon(
     name: 'theaterMasks',
-    data: FontAwesomeIcons.theaterMasks.data,
+    data: FontAwesomeIcons.masksTheater.data,
     pack: 'fontAwesomeIcons',
   ),
   'mastodon': IconPickerIcon(
@@ -8019,7 +8019,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'expandArrowsAlt': IconPickerIcon(
     name: 'expandArrowsAlt',
-    data: FontAwesomeIcons.expandArrowsAlt.data,
+    data: FontAwesomeIcons.maximize.data,
     pack: 'fontAwesomeIcons',
   ),
   'mdb': IconPickerIcon(
@@ -8044,7 +8044,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'mediumM': IconPickerIcon(
     name: 'mediumM',
-    data: FontAwesomeIcons.mediumM.data,
+    data: FontAwesomeIcons.medium.data,
     pack: 'fontAwesomeIcons',
   ),
   'medrt': IconPickerIcon(
@@ -8089,7 +8089,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidCommentAlt': IconPickerIcon(
     name: 'solidCommentAlt',
-    data: FontAwesomeIcons.solidCommentAlt.data,
+    data: FontAwesomeIcons.solidMessage.data,
     pack: 'fontAwesomeIcons',
   ),
   'message': IconPickerIcon(
@@ -8099,7 +8099,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'commentAlt': IconPickerIcon(
     name: 'commentAlt',
-    data: FontAwesomeIcons.commentAlt.data,
+    data: FontAwesomeIcons.message.data,
     pack: 'fontAwesomeIcons',
   ),
   'meta': IconPickerIcon(
@@ -8134,7 +8134,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'microphoneAlt': IconPickerIcon(
     name: 'microphoneAlt',
-    data: FontAwesomeIcons.microphoneAlt.data,
+    data: FontAwesomeIcons.microphoneLines.data,
     pack: 'fontAwesomeIcons',
   ),
   'microphoneLinesSlash': IconPickerIcon(
@@ -8144,7 +8144,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'microphoneAltSlash': IconPickerIcon(
     name: 'microphoneAltSlash',
-    data: FontAwesomeIcons.microphoneAltSlash.data,
+    data: FontAwesomeIcons.microphoneLinesSlash.data,
     pack: 'fontAwesomeIcons',
   ),
   'microphoneSlash': IconPickerIcon(
@@ -8174,7 +8174,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'compressArrowsAlt': IconPickerIcon(
     name: 'compressArrowsAlt',
-    data: FontAwesomeIcons.compressArrowsAlt.data,
+    data: FontAwesomeIcons.minimize.data,
     pack: 'fontAwesomeIcons',
   ),
   'mintbit': IconPickerIcon(
@@ -8189,7 +8189,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'subtract': IconPickerIcon(
     name: 'subtract',
-    data: FontAwesomeIcons.subtract.data,
+    data: FontAwesomeIcons.minus.data,
     pack: 'fontAwesomeIcons',
   ),
   'mitten': IconPickerIcon(
@@ -8224,12 +8224,12 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'mobileAndroid': IconPickerIcon(
     name: 'mobileAndroid',
-    data: FontAwesomeIcons.mobileAndroid.data,
+    data: FontAwesomeIcons.mobile.data,
     pack: 'fontAwesomeIcons',
   ),
   'mobilePhone': IconPickerIcon(
     name: 'mobilePhone',
-    data: FontAwesomeIcons.mobilePhone.data,
+    data: FontAwesomeIcons.mobile.data,
     pack: 'fontAwesomeIcons',
   ),
   'mobileButton': IconPickerIcon(
@@ -8249,7 +8249,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'mobileAndroidAlt': IconPickerIcon(
     name: 'mobileAndroidAlt',
-    data: FontAwesomeIcons.mobileAndroidAlt.data,
+    data: FontAwesomeIcons.mobileScreen.data,
     pack: 'fontAwesomeIcons',
   ),
   'mobileScreenButton': IconPickerIcon(
@@ -8259,7 +8259,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'mobileAlt': IconPickerIcon(
     name: 'mobileAlt',
-    data: FontAwesomeIcons.mobileAlt.data,
+    data: FontAwesomeIcons.mobileScreenButton.data,
     pack: 'fontAwesomeIcons',
   ),
   'modx': IconPickerIcon(
@@ -8284,7 +8284,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidMoneyBillAlt': IconPickerIcon(
     name: 'solidMoneyBillAlt',
-    data: FontAwesomeIcons.solidMoneyBillAlt.data,
+    data: FontAwesomeIcons.solidMoneyBill1.data,
     pack: 'fontAwesomeIcons',
   ),
   'moneyBill1': IconPickerIcon(
@@ -8294,7 +8294,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'moneyBillAlt': IconPickerIcon(
     name: 'moneyBillAlt',
-    data: FontAwesomeIcons.moneyBillAlt.data,
+    data: FontAwesomeIcons.moneyBill1.data,
     pack: 'fontAwesomeIcons',
   ),
   'moneyBill1Wave': IconPickerIcon(
@@ -8304,7 +8304,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'moneyBillWaveAlt': IconPickerIcon(
     name: 'moneyBillWaveAlt',
-    data: FontAwesomeIcons.moneyBillWaveAlt.data,
+    data: FontAwesomeIcons.moneyBill1Wave.data,
     pack: 'fontAwesomeIcons',
   ),
   'moneyBillTransfer': IconPickerIcon(
@@ -8344,7 +8344,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'moneyCheckAlt': IconPickerIcon(
     name: 'moneyCheckAlt',
-    data: FontAwesomeIcons.moneyCheckAlt.data,
+    data: FontAwesomeIcons.moneyCheckDollar.data,
     pack: 'fontAwesomeIcons',
   ),
   'monument': IconPickerIcon(
@@ -8419,7 +8419,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'coffee': IconPickerIcon(
     name: 'coffee',
-    data: FontAwesomeIcons.coffee.data,
+    data: FontAwesomeIcons.mugSaucer.data,
     pack: 'fontAwesomeIcons',
   ),
   'music': IconPickerIcon(
@@ -8509,7 +8509,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidStickyNote': IconPickerIcon(
     name: 'solidStickyNote',
-    data: FontAwesomeIcons.solidStickyNote.data,
+    data: FontAwesomeIcons.solidNoteSticky.data,
     pack: 'fontAwesomeIcons',
   ),
   'noteSticky': IconPickerIcon(
@@ -8519,7 +8519,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'stickyNote': IconPickerIcon(
     name: 'stickyNote',
-    data: FontAwesomeIcons.stickyNote.data,
+    data: FontAwesomeIcons.noteSticky.data,
     pack: 'fontAwesomeIcons',
   ),
   'notesMedical': IconPickerIcon(
@@ -8649,7 +8649,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'dedent': IconPickerIcon(
     name: 'dedent',
-    data: FontAwesomeIcons.dedent.data,
+    data: FontAwesomeIcons.outdent.data,
     pack: 'fontAwesomeIcons',
   ),
   'p': IconPickerIcon(
@@ -8689,7 +8689,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'paintBrush': IconPickerIcon(
     name: 'paintBrush',
-    data: FontAwesomeIcons.paintBrush.data,
+    data: FontAwesomeIcons.paintbrush.data,
     pack: 'fontAwesomeIcons',
   ),
   'palette': IconPickerIcon(
@@ -8749,7 +8749,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidFileClipboard': IconPickerIcon(
     name: 'solidFileClipboard',
-    data: FontAwesomeIcons.solidFileClipboard.data,
+    data: FontAwesomeIcons.solidPaste.data,
     pack: 'fontAwesomeIcons',
   ),
   'paste': IconPickerIcon(
@@ -8759,7 +8759,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'fileClipboard': IconPickerIcon(
     name: 'fileClipboard',
-    data: FontAwesomeIcons.fileClipboard.data,
+    data: FontAwesomeIcons.paste.data,
     pack: 'fontAwesomeIcons',
   ),
   'patreon': IconPickerIcon(
@@ -8799,7 +8799,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'penAlt': IconPickerIcon(
     name: 'penAlt',
-    data: FontAwesomeIcons.penAlt.data,
+    data: FontAwesomeIcons.penClip.data,
     pack: 'fontAwesomeIcons',
   ),
   'penFancy': IconPickerIcon(
@@ -8819,7 +8819,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'pencilRuler': IconPickerIcon(
     name: 'pencilRuler',
-    data: FontAwesomeIcons.pencilRuler.data,
+    data: FontAwesomeIcons.penRuler.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidPenToSquare': IconPickerIcon(
@@ -8829,7 +8829,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidEdit': IconPickerIcon(
     name: 'solidEdit',
-    data: FontAwesomeIcons.solidEdit.data,
+    data: FontAwesomeIcons.solidPenToSquare.data,
     pack: 'fontAwesomeIcons',
   ),
   'penToSquare': IconPickerIcon(
@@ -8839,7 +8839,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'edit': IconPickerIcon(
     name: 'edit',
-    data: FontAwesomeIcons.edit.data,
+    data: FontAwesomeIcons.penToSquare.data,
     pack: 'fontAwesomeIcons',
   ),
   'pencil': IconPickerIcon(
@@ -8849,7 +8849,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'pencilAlt': IconPickerIcon(
     name: 'pencilAlt',
-    data: FontAwesomeIcons.pencilAlt.data,
+    data: FontAwesomeIcons.pencil.data,
     pack: 'fontAwesomeIcons',
   ),
   'peopleArrows': IconPickerIcon(
@@ -8859,7 +8859,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'peopleArrowsLeftRight': IconPickerIcon(
     name: 'peopleArrowsLeftRight',
-    data: FontAwesomeIcons.peopleArrowsLeftRight.data,
+    data: FontAwesomeIcons.peopleArrows.data,
     pack: 'fontAwesomeIcons',
   ),
   'peopleCarryBox': IconPickerIcon(
@@ -8869,7 +8869,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'peopleCarry': IconPickerIcon(
     name: 'peopleCarry',
-    data: FontAwesomeIcons.peopleCarry.data,
+    data: FontAwesomeIcons.peopleCarryBox.data,
     pack: 'fontAwesomeIcons',
   ),
   'peopleGroup': IconPickerIcon(
@@ -8914,7 +8914,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'percentage': IconPickerIcon(
     name: 'percentage',
-    data: FontAwesomeIcons.percentage.data,
+    data: FontAwesomeIcons.percent.data,
     pack: 'fontAwesomeIcons',
   ),
   'periscope': IconPickerIcon(
@@ -8929,7 +8929,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'male': IconPickerIcon(
     name: 'male',
-    data: FontAwesomeIcons.male.data,
+    data: FontAwesomeIcons.person.data,
     pack: 'fontAwesomeIcons',
   ),
   'personArrowDownToLine': IconPickerIcon(
@@ -8949,7 +8949,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'biking': IconPickerIcon(
     name: 'biking',
-    data: FontAwesomeIcons.biking.data,
+    data: FontAwesomeIcons.personBiking.data,
     pack: 'fontAwesomeIcons',
   ),
   'personBooth': IconPickerIcon(
@@ -9014,7 +9014,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'digging': IconPickerIcon(
     name: 'digging',
-    data: FontAwesomeIcons.digging.data,
+    data: FontAwesomeIcons.personDigging.data,
     pack: 'fontAwesomeIcons',
   ),
   'personDotsFromLine': IconPickerIcon(
@@ -9024,7 +9024,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'diagnoses': IconPickerIcon(
     name: 'diagnoses',
-    data: FontAwesomeIcons.diagnoses.data,
+    data: FontAwesomeIcons.personDotsFromLine.data,
     pack: 'fontAwesomeIcons',
   ),
   'personDress': IconPickerIcon(
@@ -9034,7 +9034,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'female': IconPickerIcon(
     name: 'female',
-    data: FontAwesomeIcons.female.data,
+    data: FontAwesomeIcons.personDress.data,
     pack: 'fontAwesomeIcons',
   ),
   'personDressBurst': IconPickerIcon(
@@ -9074,7 +9074,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'hiking': IconPickerIcon(
     name: 'hiking',
-    data: FontAwesomeIcons.hiking.data,
+    data: FontAwesomeIcons.personHiking.data,
     pack: 'fontAwesomeIcons',
   ),
   'personMilitaryPointing': IconPickerIcon(
@@ -9099,7 +9099,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'pray': IconPickerIcon(
     name: 'pray',
-    data: FontAwesomeIcons.pray.data,
+    data: FontAwesomeIcons.personPraying.data,
     pack: 'fontAwesomeIcons',
   ),
   'personPregnant': IconPickerIcon(
@@ -9124,7 +9124,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'running': IconPickerIcon(
     name: 'running',
-    data: FontAwesomeIcons.running.data,
+    data: FontAwesomeIcons.personRunning.data,
     pack: 'fontAwesomeIcons',
   ),
   'personShelter': IconPickerIcon(
@@ -9139,7 +9139,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'skating': IconPickerIcon(
     name: 'skating',
-    data: FontAwesomeIcons.skating.data,
+    data: FontAwesomeIcons.personSkating.data,
     pack: 'fontAwesomeIcons',
   ),
   'personSkiing': IconPickerIcon(
@@ -9149,7 +9149,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'skiing': IconPickerIcon(
     name: 'skiing',
-    data: FontAwesomeIcons.skiing.data,
+    data: FontAwesomeIcons.personSkiing.data,
     pack: 'fontAwesomeIcons',
   ),
   'personSkiingNordic': IconPickerIcon(
@@ -9159,7 +9159,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'skiingNordic': IconPickerIcon(
     name: 'skiingNordic',
-    data: FontAwesomeIcons.skiingNordic.data,
+    data: FontAwesomeIcons.personSkiingNordic.data,
     pack: 'fontAwesomeIcons',
   ),
   'personSnowboarding': IconPickerIcon(
@@ -9169,7 +9169,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'snowboarding': IconPickerIcon(
     name: 'snowboarding',
-    data: FontAwesomeIcons.snowboarding.data,
+    data: FontAwesomeIcons.personSnowboarding.data,
     pack: 'fontAwesomeIcons',
   ),
   'personSwimming': IconPickerIcon(
@@ -9179,7 +9179,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'swimmer': IconPickerIcon(
     name: 'swimmer',
-    data: FontAwesomeIcons.swimmer.data,
+    data: FontAwesomeIcons.personSwimming.data,
     pack: 'fontAwesomeIcons',
   ),
   'personThroughWindow': IconPickerIcon(
@@ -9194,7 +9194,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'walking': IconPickerIcon(
     name: 'walking',
-    data: FontAwesomeIcons.walking.data,
+    data: FontAwesomeIcons.personWalking.data,
     pack: 'fontAwesomeIcons',
   ),
   'personWalkingArrowLoopLeft': IconPickerIcon(
@@ -9224,7 +9224,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'blind': IconPickerIcon(
     name: 'blind',
-    data: FontAwesomeIcons.blind.data,
+    data: FontAwesomeIcons.personWalkingWithCane.data,
     pack: 'fontAwesomeIcons',
   ),
   'pesetaSign': IconPickerIcon(
@@ -9264,7 +9264,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'phoneAlt': IconPickerIcon(
     name: 'phoneAlt',
-    data: FontAwesomeIcons.phoneAlt.data,
+    data: FontAwesomeIcons.phoneFlip.data,
     pack: 'fontAwesomeIcons',
   ),
   'phoneSlash': IconPickerIcon(
@@ -9279,7 +9279,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'volumeControlPhone': IconPickerIcon(
     name: 'volumeControlPhone',
-    data: FontAwesomeIcons.volumeControlPhone.data,
+    data: FontAwesomeIcons.phoneVolume.data,
     pack: 'fontAwesomeIcons',
   ),
   'photoFilm': IconPickerIcon(
@@ -9289,7 +9289,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'photoVideo': IconPickerIcon(
     name: 'photoVideo',
-    data: FontAwesomeIcons.photoVideo.data,
+    data: FontAwesomeIcons.photoFilm.data,
     pack: 'fontAwesomeIcons',
   ),
   'php': IconPickerIcon(
@@ -9464,7 +9464,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'add': IconPickerIcon(
     name: 'add',
-    data: FontAwesomeIcons.add.data,
+    data: FontAwesomeIcons.plus.data,
     pack: 'fontAwesomeIcons',
   ),
   'plusMinus': IconPickerIcon(
@@ -9489,7 +9489,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'pooBolt': IconPickerIcon(
     name: 'pooBolt',
-    data: FontAwesomeIcons.pooBolt.data,
+    data: FontAwesomeIcons.pooStorm.data,
     pack: 'fontAwesomeIcons',
   ),
   'poop': IconPickerIcon(
@@ -9519,7 +9519,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'prescriptionBottleAlt': IconPickerIcon(
     name: 'prescriptionBottleAlt',
-    data: FontAwesomeIcons.prescriptionBottleAlt.data,
+    data: FontAwesomeIcons.prescriptionBottleMedical.data,
     pack: 'fontAwesomeIcons',
   ),
   'print': IconPickerIcon(
@@ -9594,7 +9594,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'quoteLeftAlt': IconPickerIcon(
     name: 'quoteLeftAlt',
-    data: FontAwesomeIcons.quoteLeftAlt.data,
+    data: FontAwesomeIcons.quoteLeft.data,
     pack: 'fontAwesomeIcons',
   ),
   'quoteRight': IconPickerIcon(
@@ -9604,7 +9604,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'quoteRightAlt': IconPickerIcon(
     name: 'quoteRightAlt',
-    data: FontAwesomeIcons.quoteRightAlt.data,
+    data: FontAwesomeIcons.quoteRight.data,
     pack: 'fontAwesomeIcons',
   ),
   'r': IconPickerIcon(
@@ -9684,7 +9684,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'ad': IconPickerIcon(
     name: 'ad',
-    data: FontAwesomeIcons.ad.data,
+    data: FontAwesomeIcons.rectangleAd.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidRectangleList': IconPickerIcon(
@@ -9694,7 +9694,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidListAlt': IconPickerIcon(
     name: 'solidListAlt',
-    data: FontAwesomeIcons.solidListAlt.data,
+    data: FontAwesomeIcons.solidRectangleList.data,
     pack: 'fontAwesomeIcons',
   ),
   'rectangleList': IconPickerIcon(
@@ -9704,7 +9704,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'listAlt': IconPickerIcon(
     name: 'listAlt',
-    data: FontAwesomeIcons.listAlt.data,
+    data: FontAwesomeIcons.rectangleList.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidRectangleXmark': IconPickerIcon(
@@ -9714,17 +9714,17 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidRectangleTimes': IconPickerIcon(
     name: 'solidRectangleTimes',
-    data: FontAwesomeIcons.solidRectangleTimes.data,
+    data: FontAwesomeIcons.solidRectangleXmark.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidTimesRectangle': IconPickerIcon(
     name: 'solidTimesRectangle',
-    data: FontAwesomeIcons.solidTimesRectangle.data,
+    data: FontAwesomeIcons.solidRectangleXmark.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidWindowClose': IconPickerIcon(
     name: 'solidWindowClose',
-    data: FontAwesomeIcons.solidWindowClose.data,
+    data: FontAwesomeIcons.solidRectangleXmark.data,
     pack: 'fontAwesomeIcons',
   ),
   'rectangleXmark': IconPickerIcon(
@@ -9734,17 +9734,17 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'rectangleTimes': IconPickerIcon(
     name: 'rectangleTimes',
-    data: FontAwesomeIcons.rectangleTimes.data,
+    data: FontAwesomeIcons.rectangleXmark.data,
     pack: 'fontAwesomeIcons',
   ),
   'timesRectangle': IconPickerIcon(
     name: 'timesRectangle',
-    data: FontAwesomeIcons.timesRectangle.data,
+    data: FontAwesomeIcons.rectangleXmark.data,
     pack: 'fontAwesomeIcons',
   ),
   'windowClose': IconPickerIcon(
     name: 'windowClose',
-    data: FontAwesomeIcons.windowClose.data,
+    data: FontAwesomeIcons.rectangleXmark.data,
     pack: 'fontAwesomeIcons',
   ),
   'recycle': IconPickerIcon(
@@ -9799,7 +9799,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'mailReply': IconPickerIcon(
     name: 'mailReply',
-    data: FontAwesomeIcons.mailReply.data,
+    data: FontAwesomeIcons.reply.data,
     pack: 'fontAwesomeIcons',
   ),
   'replyAll': IconPickerIcon(
@@ -9809,7 +9809,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'mailReplyAll': IconPickerIcon(
     name: 'mailReplyAll',
-    data: FontAwesomeIcons.mailReplyAll.data,
+    data: FontAwesomeIcons.replyAll.data,
     pack: 'fontAwesomeIcons',
   ),
   'replyd': IconPickerIcon(
@@ -9859,7 +9859,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'signOutAlt': IconPickerIcon(
     name: 'signOutAlt',
-    data: FontAwesomeIcons.signOutAlt.data,
+    data: FontAwesomeIcons.rightFromBracket.data,
     pack: 'fontAwesomeIcons',
   ),
   'rightLeft': IconPickerIcon(
@@ -9869,7 +9869,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'exchangeAlt': IconPickerIcon(
     name: 'exchangeAlt',
-    data: FontAwesomeIcons.exchangeAlt.data,
+    data: FontAwesomeIcons.rightLeft.data,
     pack: 'fontAwesomeIcons',
   ),
   'rightLong': IconPickerIcon(
@@ -9879,7 +9879,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'longArrowAltRight': IconPickerIcon(
     name: 'longArrowAltRight',
-    data: FontAwesomeIcons.longArrowAltRight.data,
+    data: FontAwesomeIcons.rightLong.data,
     pack: 'fontAwesomeIcons',
   ),
   'rightToBracket': IconPickerIcon(
@@ -9889,7 +9889,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'signInAlt': IconPickerIcon(
     name: 'signInAlt',
-    data: FontAwesomeIcons.signInAlt.data,
+    data: FontAwesomeIcons.rightToBracket.data,
     pack: 'fontAwesomeIcons',
   ),
   'ring': IconPickerIcon(
@@ -9964,7 +9964,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'syncAlt': IconPickerIcon(
     name: 'syncAlt',
-    data: FontAwesomeIcons.syncAlt.data,
+    data: FontAwesomeIcons.rotate.data,
     pack: 'fontAwesomeIcons',
   ),
   'rotateLeft': IconPickerIcon(
@@ -9974,17 +9974,17 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'rotateBack': IconPickerIcon(
     name: 'rotateBack',
-    data: FontAwesomeIcons.rotateBack.data,
+    data: FontAwesomeIcons.rotateLeft.data,
     pack: 'fontAwesomeIcons',
   ),
   'rotateBackward': IconPickerIcon(
     name: 'rotateBackward',
-    data: FontAwesomeIcons.rotateBackward.data,
+    data: FontAwesomeIcons.rotateLeft.data,
     pack: 'fontAwesomeIcons',
   ),
   'undoAlt': IconPickerIcon(
     name: 'undoAlt',
-    data: FontAwesomeIcons.undoAlt.data,
+    data: FontAwesomeIcons.rotateLeft.data,
     pack: 'fontAwesomeIcons',
   ),
   'rotateRight': IconPickerIcon(
@@ -9994,12 +9994,12 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'redoAlt': IconPickerIcon(
     name: 'redoAlt',
-    data: FontAwesomeIcons.redoAlt.data,
+    data: FontAwesomeIcons.rotateRight.data,
     pack: 'fontAwesomeIcons',
   ),
   'rotateForward': IconPickerIcon(
     name: 'rotateForward',
-    data: FontAwesomeIcons.rotateForward.data,
+    data: FontAwesomeIcons.rotateRight.data,
     pack: 'fontAwesomeIcons',
   ),
   'route': IconPickerIcon(
@@ -10014,7 +10014,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'feed': IconPickerIcon(
     name: 'feed',
-    data: FontAwesomeIcons.feed.data,
+    data: FontAwesomeIcons.rss.data,
     pack: 'fontAwesomeIcons',
   ),
   'rubleSign': IconPickerIcon(
@@ -10024,17 +10024,17 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'rouble': IconPickerIcon(
     name: 'rouble',
-    data: FontAwesomeIcons.rouble.data,
+    data: FontAwesomeIcons.rubleSign.data,
     pack: 'fontAwesomeIcons',
   ),
   'rub': IconPickerIcon(
     name: 'rub',
-    data: FontAwesomeIcons.rub.data,
+    data: FontAwesomeIcons.rubleSign.data,
     pack: 'fontAwesomeIcons',
   ),
   'ruble': IconPickerIcon(
     name: 'ruble',
-    data: FontAwesomeIcons.ruble.data,
+    data: FontAwesomeIcons.rubleSign.data,
     pack: 'fontAwesomeIcons',
   ),
   'rug': IconPickerIcon(
@@ -10069,7 +10069,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'rupee': IconPickerIcon(
     name: 'rupee',
-    data: FontAwesomeIcons.rupee.data,
+    data: FontAwesomeIcons.rupeeSign.data,
     pack: 'fontAwesomeIcons',
   ),
   'rupiahSign': IconPickerIcon(
@@ -10134,7 +10134,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'balanceScale': IconPickerIcon(
     name: 'balanceScale',
-    data: FontAwesomeIcons.balanceScale.data,
+    data: FontAwesomeIcons.scaleBalanced.data,
     pack: 'fontAwesomeIcons',
   ),
   'scaleUnbalanced': IconPickerIcon(
@@ -10144,7 +10144,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'balanceScaleLeft': IconPickerIcon(
     name: 'balanceScaleLeft',
-    data: FontAwesomeIcons.balanceScaleLeft.data,
+    data: FontAwesomeIcons.scaleUnbalanced.data,
     pack: 'fontAwesomeIcons',
   ),
   'scaleUnbalancedFlip': IconPickerIcon(
@@ -10154,7 +10154,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'balanceScaleRight': IconPickerIcon(
     name: 'balanceScaleRight',
-    data: FontAwesomeIcons.balanceScaleRight.data,
+    data: FontAwesomeIcons.scaleUnbalancedFlip.data,
     pack: 'fontAwesomeIcons',
   ),
   'schlix': IconPickerIcon(
@@ -10199,7 +10199,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'cut': IconPickerIcon(
     name: 'cut',
-    data: FontAwesomeIcons.cut.data,
+    data: FontAwesomeIcons.scissors.data,
     pack: 'fontAwesomeIcons',
   ),
   'screenpal': IconPickerIcon(
@@ -10219,7 +10219,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'tools': IconPickerIcon(
     name: 'tools',
-    data: FontAwesomeIcons.tools.data,
+    data: FontAwesomeIcons.screwdriverWrench.data,
     pack: 'fontAwesomeIcons',
   ),
   'scribd': IconPickerIcon(
@@ -10239,7 +10239,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'torah': IconPickerIcon(
     name: 'torah',
-    data: FontAwesomeIcons.torah.data,
+    data: FontAwesomeIcons.scrollTorah.data,
     pack: 'fontAwesomeIcons',
   ),
   'sdCard': IconPickerIcon(
@@ -10264,7 +10264,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'sprout': IconPickerIcon(
     name: 'sprout',
-    data: FontAwesomeIcons.sprout.data,
+    data: FontAwesomeIcons.seedling.data,
     pack: 'fontAwesomeIcons',
   ),
   'sellcast': IconPickerIcon(
@@ -10294,7 +10294,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'triangleCircleSquare': IconPickerIcon(
     name: 'triangleCircleSquare',
-    data: FontAwesomeIcons.triangleCircleSquare.data,
+    data: FontAwesomeIcons.shapes.data,
     pack: 'fontAwesomeIcons',
   ),
   'share': IconPickerIcon(
@@ -10304,7 +10304,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'mailForward': IconPickerIcon(
     name: 'mailForward',
-    data: FontAwesomeIcons.mailForward.data,
+    data: FontAwesomeIcons.share.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidShareFromSquare': IconPickerIcon(
@@ -10314,7 +10314,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidShareSquare': IconPickerIcon(
     name: 'solidShareSquare',
-    data: FontAwesomeIcons.solidShareSquare.data,
+    data: FontAwesomeIcons.solidShareFromSquare.data,
     pack: 'fontAwesomeIcons',
   ),
   'shareFromSquare': IconPickerIcon(
@@ -10324,7 +10324,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'shareSquare': IconPickerIcon(
     name: 'shareSquare',
-    data: FontAwesomeIcons.shareSquare.data,
+    data: FontAwesomeIcons.shareFromSquare.data,
     pack: 'fontAwesomeIcons',
   ),
   'shareNodes': IconPickerIcon(
@@ -10334,7 +10334,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'shareAlt': IconPickerIcon(
     name: 'shareAlt',
-    data: FontAwesomeIcons.shareAlt.data,
+    data: FontAwesomeIcons.shareNodes.data,
     pack: 'fontAwesomeIcons',
   ),
   'sheetPlastic': IconPickerIcon(
@@ -10349,22 +10349,22 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'ils': IconPickerIcon(
     name: 'ils',
-    data: FontAwesomeIcons.ils.data,
+    data: FontAwesomeIcons.shekelSign.data,
     pack: 'fontAwesomeIcons',
   ),
   'shekel': IconPickerIcon(
     name: 'shekel',
-    data: FontAwesomeIcons.shekel.data,
+    data: FontAwesomeIcons.shekelSign.data,
     pack: 'fontAwesomeIcons',
   ),
   'sheqel': IconPickerIcon(
     name: 'sheqel',
-    data: FontAwesomeIcons.sheqel.data,
+    data: FontAwesomeIcons.shekelSign.data,
     pack: 'fontAwesomeIcons',
   ),
   'sheqelSign': IconPickerIcon(
     name: 'sheqelSign',
-    data: FontAwesomeIcons.sheqelSign.data,
+    data: FontAwesomeIcons.shekelSign.data,
     pack: 'fontAwesomeIcons',
   ),
   'shield': IconPickerIcon(
@@ -10374,7 +10374,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'shieldBlank': IconPickerIcon(
     name: 'shieldBlank',
-    data: FontAwesomeIcons.shieldBlank.data,
+    data: FontAwesomeIcons.shield.data,
     pack: 'fontAwesomeIcons',
   ),
   'shieldCat': IconPickerIcon(
@@ -10394,7 +10394,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'shieldAlt': IconPickerIcon(
     name: 'shieldAlt',
-    data: FontAwesomeIcons.shieldAlt.data,
+    data: FontAwesomeIcons.shieldHalved.data,
     pack: 'fontAwesomeIcons',
   ),
   'shieldHeart': IconPickerIcon(
@@ -10419,12 +10419,12 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'tShirt': IconPickerIcon(
     name: 'tShirt',
-    data: FontAwesomeIcons.tShirt.data,
+    data: FontAwesomeIcons.shirt.data,
     pack: 'fontAwesomeIcons',
   ),
   'tshirt': IconPickerIcon(
     name: 'tshirt',
-    data: FontAwesomeIcons.tshirt.data,
+    data: FontAwesomeIcons.shirt.data,
     pack: 'fontAwesomeIcons',
   ),
   'shirtsinbulk': IconPickerIcon(
@@ -10449,7 +10449,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'storeAlt': IconPickerIcon(
     name: 'storeAlt',
-    data: FontAwesomeIcons.storeAlt.data,
+    data: FontAwesomeIcons.shop.data,
     pack: 'fontAwesomeIcons',
   ),
   'shopLock': IconPickerIcon(
@@ -10464,7 +10464,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'storeAltSlash': IconPickerIcon(
     name: 'storeAltSlash',
-    data: FontAwesomeIcons.storeAltSlash.data,
+    data: FontAwesomeIcons.shopSlash.data,
     pack: 'fontAwesomeIcons',
   ),
   'shopify': IconPickerIcon(
@@ -10494,7 +10494,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'random': IconPickerIcon(
     name: 'random',
-    data: FontAwesomeIcons.random.data,
+    data: FontAwesomeIcons.shuffle.data,
     pack: 'fontAwesomeIcons',
   ),
   'shuttleSpace': IconPickerIcon(
@@ -10504,7 +10504,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'spaceShuttle': IconPickerIcon(
     name: 'spaceShuttle',
-    data: FontAwesomeIcons.spaceShuttle.data,
+    data: FontAwesomeIcons.shuttleSpace.data,
     pack: 'fontAwesomeIcons',
   ),
   'signHanging': IconPickerIcon(
@@ -10514,7 +10514,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'sign': IconPickerIcon(
     name: 'sign',
-    data: FontAwesomeIcons.sign.data,
+    data: FontAwesomeIcons.signHanging.data,
     pack: 'fontAwesomeIcons',
   ),
   'signal': IconPickerIcon(
@@ -10524,12 +10524,12 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'signal5': IconPickerIcon(
     name: 'signal5',
-    data: FontAwesomeIcons.signal5.data,
+    data: FontAwesomeIcons.signal.data,
     pack: 'fontAwesomeIcons',
   ),
   'signalPerfect': IconPickerIcon(
     name: 'signalPerfect',
-    data: FontAwesomeIcons.signalPerfect.data,
+    data: FontAwesomeIcons.signal.data,
     pack: 'fontAwesomeIcons',
   ),
   'signalMessenger': IconPickerIcon(
@@ -10549,7 +10549,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'mapSigns': IconPickerIcon(
     name: 'mapSigns',
-    data: FontAwesomeIcons.mapSigns.data,
+    data: FontAwesomeIcons.signsPost.data,
     pack: 'fontAwesomeIcons',
   ),
   'simCard': IconPickerIcon(
@@ -10619,7 +10619,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'slackHash': IconPickerIcon(
     name: 'slackHash',
-    data: FontAwesomeIcons.slackHash.data,
+    data: FontAwesomeIcons.slack.data,
     pack: 'fontAwesomeIcons',
   ),
   'slash': IconPickerIcon(
@@ -10639,7 +10639,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'slidersH': IconPickerIcon(
     name: 'slidersH',
-    data: FontAwesomeIcons.slidersH.data,
+    data: FontAwesomeIcons.sliders.data,
     pack: 'fontAwesomeIcons',
   ),
   'slideshare': IconPickerIcon(
@@ -10664,7 +10664,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'snapchatGhost': IconPickerIcon(
     name: 'snapchatGhost',
-    data: FontAwesomeIcons.snapchatGhost.data,
+    data: FontAwesomeIcons.snapchat.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidSnowflake': IconPickerIcon(
@@ -10709,7 +10709,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'unsorted': IconPickerIcon(
     name: 'unsorted',
-    data: FontAwesomeIcons.unsorted.data,
+    data: FontAwesomeIcons.sort.data,
     pack: 'fontAwesomeIcons',
   ),
   'sortDown': IconPickerIcon(
@@ -10719,7 +10719,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'sortDesc': IconPickerIcon(
     name: 'sortDesc',
-    data: FontAwesomeIcons.sortDesc.data,
+    data: FontAwesomeIcons.sortDown.data,
     pack: 'fontAwesomeIcons',
   ),
   'sortUp': IconPickerIcon(
@@ -10729,7 +10729,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'sortAsc': IconPickerIcon(
     name: 'sortAsc',
-    data: FontAwesomeIcons.sortAsc.data,
+    data: FontAwesomeIcons.sortUp.data,
     pack: 'fontAwesomeIcons',
   ),
   'soundcloud': IconPickerIcon(
@@ -10759,7 +10759,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'pastafarianism': IconPickerIcon(
     name: 'pastafarianism',
-    data: FontAwesomeIcons.pastafarianism.data,
+    data: FontAwesomeIcons.spaghettiMonsterFlying.data,
     pack: 'fontAwesomeIcons',
   ),
   'speakap': IconPickerIcon(
@@ -10799,7 +10799,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'utensilSpoon': IconPickerIcon(
     name: 'utensilSpoon',
-    data: FontAwesomeIcons.utensilSpoon.data,
+    data: FontAwesomeIcons.spoon.data,
     pack: 'fontAwesomeIcons',
   ),
   'spotify': IconPickerIcon(
@@ -10819,7 +10819,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'airFreshener': IconPickerIcon(
     name: 'airFreshener',
-    data: FontAwesomeIcons.airFreshener.data,
+    data: FontAwesomeIcons.sprayCanSparkles.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidSquare': IconPickerIcon(
@@ -10839,7 +10839,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'externalLinkSquare': IconPickerIcon(
     name: 'externalLinkSquare',
-    data: FontAwesomeIcons.externalLinkSquare.data,
+    data: FontAwesomeIcons.squareArrowUpRight.data,
     pack: 'fontAwesomeIcons',
   ),
   'squareBehance': IconPickerIcon(
@@ -10849,7 +10849,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'behanceSquare': IconPickerIcon(
     name: 'behanceSquare',
-    data: FontAwesomeIcons.behanceSquare.data,
+    data: FontAwesomeIcons.squareBehance.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidSquareCaretDown': IconPickerIcon(
@@ -10859,7 +10859,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidCaretSquareDown': IconPickerIcon(
     name: 'solidCaretSquareDown',
-    data: FontAwesomeIcons.solidCaretSquareDown.data,
+    data: FontAwesomeIcons.solidSquareCaretDown.data,
     pack: 'fontAwesomeIcons',
   ),
   'squareCaretDown': IconPickerIcon(
@@ -10869,7 +10869,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'caretSquareDown': IconPickerIcon(
     name: 'caretSquareDown',
-    data: FontAwesomeIcons.caretSquareDown.data,
+    data: FontAwesomeIcons.squareCaretDown.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidSquareCaretLeft': IconPickerIcon(
@@ -10879,7 +10879,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidCaretSquareLeft': IconPickerIcon(
     name: 'solidCaretSquareLeft',
-    data: FontAwesomeIcons.solidCaretSquareLeft.data,
+    data: FontAwesomeIcons.solidSquareCaretLeft.data,
     pack: 'fontAwesomeIcons',
   ),
   'squareCaretLeft': IconPickerIcon(
@@ -10889,7 +10889,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'caretSquareLeft': IconPickerIcon(
     name: 'caretSquareLeft',
-    data: FontAwesomeIcons.caretSquareLeft.data,
+    data: FontAwesomeIcons.squareCaretLeft.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidSquareCaretRight': IconPickerIcon(
@@ -10899,7 +10899,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidCaretSquareRight': IconPickerIcon(
     name: 'solidCaretSquareRight',
-    data: FontAwesomeIcons.solidCaretSquareRight.data,
+    data: FontAwesomeIcons.solidSquareCaretRight.data,
     pack: 'fontAwesomeIcons',
   ),
   'squareCaretRight': IconPickerIcon(
@@ -10909,7 +10909,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'caretSquareRight': IconPickerIcon(
     name: 'caretSquareRight',
-    data: FontAwesomeIcons.caretSquareRight.data,
+    data: FontAwesomeIcons.squareCaretRight.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidSquareCaretUp': IconPickerIcon(
@@ -10919,7 +10919,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidCaretSquareUp': IconPickerIcon(
     name: 'solidCaretSquareUp',
-    data: FontAwesomeIcons.solidCaretSquareUp.data,
+    data: FontAwesomeIcons.solidSquareCaretUp.data,
     pack: 'fontAwesomeIcons',
   ),
   'squareCaretUp': IconPickerIcon(
@@ -10929,7 +10929,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'caretSquareUp': IconPickerIcon(
     name: 'caretSquareUp',
-    data: FontAwesomeIcons.caretSquareUp.data,
+    data: FontAwesomeIcons.squareCaretUp.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidSquareCheck': IconPickerIcon(
@@ -10939,7 +10939,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidCheckSquare': IconPickerIcon(
     name: 'solidCheckSquare',
-    data: FontAwesomeIcons.solidCheckSquare.data,
+    data: FontAwesomeIcons.solidSquareCheck.data,
     pack: 'fontAwesomeIcons',
   ),
   'squareCheck': IconPickerIcon(
@@ -10949,7 +10949,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'checkSquare': IconPickerIcon(
     name: 'checkSquare',
-    data: FontAwesomeIcons.checkSquare.data,
+    data: FontAwesomeIcons.squareCheck.data,
     pack: 'fontAwesomeIcons',
   ),
   'squareDribbble': IconPickerIcon(
@@ -10959,7 +10959,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'dribbbleSquare': IconPickerIcon(
     name: 'dribbbleSquare',
-    data: FontAwesomeIcons.dribbbleSquare.data,
+    data: FontAwesomeIcons.squareDribbble.data,
     pack: 'fontAwesomeIcons',
   ),
   'squareEnvelope': IconPickerIcon(
@@ -10969,7 +10969,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'envelopeSquare': IconPickerIcon(
     name: 'envelopeSquare',
-    data: FontAwesomeIcons.envelopeSquare.data,
+    data: FontAwesomeIcons.squareEnvelope.data,
     pack: 'fontAwesomeIcons',
   ),
   'squareFacebook': IconPickerIcon(
@@ -10979,7 +10979,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'facebookSquare': IconPickerIcon(
     name: 'facebookSquare',
-    data: FontAwesomeIcons.facebookSquare.data,
+    data: FontAwesomeIcons.squareFacebook.data,
     pack: 'fontAwesomeIcons',
   ),
   'squareFontAwesome': IconPickerIcon(
@@ -10994,7 +10994,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'fontAwesomeAlt': IconPickerIcon(
     name: 'fontAwesomeAlt',
-    data: FontAwesomeIcons.fontAwesomeAlt.data,
+    data: FontAwesomeIcons.squareFontAwesomeStroke.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidSquareFull': IconPickerIcon(
@@ -11014,7 +11014,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'gitSquare': IconPickerIcon(
     name: 'gitSquare',
-    data: FontAwesomeIcons.gitSquare.data,
+    data: FontAwesomeIcons.squareGit.data,
     pack: 'fontAwesomeIcons',
   ),
   'squareGithub': IconPickerIcon(
@@ -11024,7 +11024,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'githubSquare': IconPickerIcon(
     name: 'githubSquare',
-    data: FontAwesomeIcons.githubSquare.data,
+    data: FontAwesomeIcons.squareGithub.data,
     pack: 'fontAwesomeIcons',
   ),
   'squareGitlab': IconPickerIcon(
@@ -11034,7 +11034,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'gitlabSquare': IconPickerIcon(
     name: 'gitlabSquare',
-    data: FontAwesomeIcons.gitlabSquare.data,
+    data: FontAwesomeIcons.squareGitlab.data,
     pack: 'fontAwesomeIcons',
   ),
   'squareGooglePlus': IconPickerIcon(
@@ -11044,7 +11044,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'googlePlusSquare': IconPickerIcon(
     name: 'googlePlusSquare',
-    data: FontAwesomeIcons.googlePlusSquare.data,
+    data: FontAwesomeIcons.squareGooglePlus.data,
     pack: 'fontAwesomeIcons',
   ),
   'squareH': IconPickerIcon(
@@ -11054,7 +11054,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'hSquare': IconPickerIcon(
     name: 'hSquare',
-    data: FontAwesomeIcons.hSquare.data,
+    data: FontAwesomeIcons.squareH.data,
     pack: 'fontAwesomeIcons',
   ),
   'squareHackerNews': IconPickerIcon(
@@ -11064,7 +11064,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'hackerNewsSquare': IconPickerIcon(
     name: 'hackerNewsSquare',
-    data: FontAwesomeIcons.hackerNewsSquare.data,
+    data: FontAwesomeIcons.squareHackerNews.data,
     pack: 'fontAwesomeIcons',
   ),
   'squareInstagram': IconPickerIcon(
@@ -11074,7 +11074,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'instagramSquare': IconPickerIcon(
     name: 'instagramSquare',
-    data: FontAwesomeIcons.instagramSquare.data,
+    data: FontAwesomeIcons.squareInstagram.data,
     pack: 'fontAwesomeIcons',
   ),
   'squareJs': IconPickerIcon(
@@ -11084,7 +11084,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'jsSquare': IconPickerIcon(
     name: 'jsSquare',
-    data: FontAwesomeIcons.jsSquare.data,
+    data: FontAwesomeIcons.squareJs.data,
     pack: 'fontAwesomeIcons',
   ),
   'squareLastfm': IconPickerIcon(
@@ -11094,7 +11094,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'lastfmSquare': IconPickerIcon(
     name: 'lastfmSquare',
-    data: FontAwesomeIcons.lastfmSquare.data,
+    data: FontAwesomeIcons.squareLastfm.data,
     pack: 'fontAwesomeIcons',
   ),
   'squareLetterboxd': IconPickerIcon(
@@ -11109,7 +11109,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidMinusSquare': IconPickerIcon(
     name: 'solidMinusSquare',
-    data: FontAwesomeIcons.solidMinusSquare.data,
+    data: FontAwesomeIcons.solidSquareMinus.data,
     pack: 'fontAwesomeIcons',
   ),
   'squareMinus': IconPickerIcon(
@@ -11119,7 +11119,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'minusSquare': IconPickerIcon(
     name: 'minusSquare',
-    data: FontAwesomeIcons.minusSquare.data,
+    data: FontAwesomeIcons.squareMinus.data,
     pack: 'fontAwesomeIcons',
   ),
   'squareNfi': IconPickerIcon(
@@ -11134,7 +11134,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'odnoklassnikiSquare': IconPickerIcon(
     name: 'odnoklassnikiSquare',
-    data: FontAwesomeIcons.odnoklassnikiSquare.data,
+    data: FontAwesomeIcons.squareOdnoklassniki.data,
     pack: 'fontAwesomeIcons',
   ),
   'squareParking': IconPickerIcon(
@@ -11144,7 +11144,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'parking': IconPickerIcon(
     name: 'parking',
-    data: FontAwesomeIcons.parking.data,
+    data: FontAwesomeIcons.squareParking.data,
     pack: 'fontAwesomeIcons',
   ),
   'squarePen': IconPickerIcon(
@@ -11154,12 +11154,12 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'penSquare': IconPickerIcon(
     name: 'penSquare',
-    data: FontAwesomeIcons.penSquare.data,
+    data: FontAwesomeIcons.squarePen.data,
     pack: 'fontAwesomeIcons',
   ),
   'pencilSquare': IconPickerIcon(
     name: 'pencilSquare',
-    data: FontAwesomeIcons.pencilSquare.data,
+    data: FontAwesomeIcons.squarePen.data,
     pack: 'fontAwesomeIcons',
   ),
   'squarePersonConfined': IconPickerIcon(
@@ -11174,7 +11174,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'phoneSquare': IconPickerIcon(
     name: 'phoneSquare',
-    data: FontAwesomeIcons.phoneSquare.data,
+    data: FontAwesomeIcons.squarePhone.data,
     pack: 'fontAwesomeIcons',
   ),
   'squarePhoneFlip': IconPickerIcon(
@@ -11184,7 +11184,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'phoneSquareAlt': IconPickerIcon(
     name: 'phoneSquareAlt',
-    data: FontAwesomeIcons.phoneSquareAlt.data,
+    data: FontAwesomeIcons.squarePhoneFlip.data,
     pack: 'fontAwesomeIcons',
   ),
   'squarePiedPiper': IconPickerIcon(
@@ -11194,7 +11194,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'piedPiperSquare': IconPickerIcon(
     name: 'piedPiperSquare',
-    data: FontAwesomeIcons.piedPiperSquare.data,
+    data: FontAwesomeIcons.squarePiedPiper.data,
     pack: 'fontAwesomeIcons',
   ),
   'squarePinterest': IconPickerIcon(
@@ -11204,7 +11204,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'pinterestSquare': IconPickerIcon(
     name: 'pinterestSquare',
-    data: FontAwesomeIcons.pinterestSquare.data,
+    data: FontAwesomeIcons.squarePinterest.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidSquarePlus': IconPickerIcon(
@@ -11214,7 +11214,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidPlusSquare': IconPickerIcon(
     name: 'solidPlusSquare',
-    data: FontAwesomeIcons.solidPlusSquare.data,
+    data: FontAwesomeIcons.solidSquarePlus.data,
     pack: 'fontAwesomeIcons',
   ),
   'squarePlus': IconPickerIcon(
@@ -11224,7 +11224,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'plusSquare': IconPickerIcon(
     name: 'plusSquare',
-    data: FontAwesomeIcons.plusSquare.data,
+    data: FontAwesomeIcons.squarePlus.data,
     pack: 'fontAwesomeIcons',
   ),
   'squarePollHorizontal': IconPickerIcon(
@@ -11234,7 +11234,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'pollH': IconPickerIcon(
     name: 'pollH',
-    data: FontAwesomeIcons.pollH.data,
+    data: FontAwesomeIcons.squarePollHorizontal.data,
     pack: 'fontAwesomeIcons',
   ),
   'squarePollVertical': IconPickerIcon(
@@ -11244,7 +11244,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'poll': IconPickerIcon(
     name: 'poll',
-    data: FontAwesomeIcons.poll.data,
+    data: FontAwesomeIcons.squarePollVertical.data,
     pack: 'fontAwesomeIcons',
   ),
   'squareReddit': IconPickerIcon(
@@ -11254,7 +11254,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'redditSquare': IconPickerIcon(
     name: 'redditSquare',
-    data: FontAwesomeIcons.redditSquare.data,
+    data: FontAwesomeIcons.squareReddit.data,
     pack: 'fontAwesomeIcons',
   ),
   'squareRootVariable': IconPickerIcon(
@@ -11264,7 +11264,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'squareRootAlt': IconPickerIcon(
     name: 'squareRootAlt',
-    data: FontAwesomeIcons.squareRootAlt.data,
+    data: FontAwesomeIcons.squareRootVariable.data,
     pack: 'fontAwesomeIcons',
   ),
   'squareRss': IconPickerIcon(
@@ -11274,7 +11274,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'rssSquare': IconPickerIcon(
     name: 'rssSquare',
-    data: FontAwesomeIcons.rssSquare.data,
+    data: FontAwesomeIcons.squareRss.data,
     pack: 'fontAwesomeIcons',
   ),
   'squareShareNodes': IconPickerIcon(
@@ -11284,7 +11284,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'shareAltSquare': IconPickerIcon(
     name: 'shareAltSquare',
-    data: FontAwesomeIcons.shareAltSquare.data,
+    data: FontAwesomeIcons.squareShareNodes.data,
     pack: 'fontAwesomeIcons',
   ),
   'squareSnapchat': IconPickerIcon(
@@ -11294,7 +11294,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'snapchatSquare': IconPickerIcon(
     name: 'snapchatSquare',
-    data: FontAwesomeIcons.snapchatSquare.data,
+    data: FontAwesomeIcons.squareSnapchat.data,
     pack: 'fontAwesomeIcons',
   ),
   'squareSteam': IconPickerIcon(
@@ -11304,7 +11304,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'steamSquare': IconPickerIcon(
     name: 'steamSquare',
-    data: FontAwesomeIcons.steamSquare.data,
+    data: FontAwesomeIcons.squareSteam.data,
     pack: 'fontAwesomeIcons',
   ),
   'squareThreads': IconPickerIcon(
@@ -11319,7 +11319,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'tumblrSquare': IconPickerIcon(
     name: 'tumblrSquare',
-    data: FontAwesomeIcons.tumblrSquare.data,
+    data: FontAwesomeIcons.squareTumblr.data,
     pack: 'fontAwesomeIcons',
   ),
   'squareTwitter': IconPickerIcon(
@@ -11329,7 +11329,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'twitterSquare': IconPickerIcon(
     name: 'twitterSquare',
-    data: FontAwesomeIcons.twitterSquare.data,
+    data: FontAwesomeIcons.squareTwitter.data,
     pack: 'fontAwesomeIcons',
   ),
   'squareUpRight': IconPickerIcon(
@@ -11339,7 +11339,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'externalLinkSquareAlt': IconPickerIcon(
     name: 'externalLinkSquareAlt',
-    data: FontAwesomeIcons.externalLinkSquareAlt.data,
+    data: FontAwesomeIcons.squareUpRight.data,
     pack: 'fontAwesomeIcons',
   ),
   'squareViadeo': IconPickerIcon(
@@ -11349,7 +11349,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'viadeoSquare': IconPickerIcon(
     name: 'viadeoSquare',
-    data: FontAwesomeIcons.viadeoSquare.data,
+    data: FontAwesomeIcons.squareViadeo.data,
     pack: 'fontAwesomeIcons',
   ),
   'squareVimeo': IconPickerIcon(
@@ -11359,7 +11359,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'vimeoSquare': IconPickerIcon(
     name: 'vimeoSquare',
-    data: FontAwesomeIcons.vimeoSquare.data,
+    data: FontAwesomeIcons.squareVimeo.data,
     pack: 'fontAwesomeIcons',
   ),
   'squareVirus': IconPickerIcon(
@@ -11374,7 +11374,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'whatsappSquare': IconPickerIcon(
     name: 'whatsappSquare',
-    data: FontAwesomeIcons.whatsappSquare.data,
+    data: FontAwesomeIcons.squareWhatsapp.data,
     pack: 'fontAwesomeIcons',
   ),
   'squareXTwitter': IconPickerIcon(
@@ -11389,7 +11389,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'xingSquare': IconPickerIcon(
     name: 'xingSquare',
-    data: FontAwesomeIcons.xingSquare.data,
+    data: FontAwesomeIcons.squareXing.data,
     pack: 'fontAwesomeIcons',
   ),
   'squareXmark': IconPickerIcon(
@@ -11399,12 +11399,12 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'timesSquare': IconPickerIcon(
     name: 'timesSquare',
-    data: FontAwesomeIcons.timesSquare.data,
+    data: FontAwesomeIcons.squareXmark.data,
     pack: 'fontAwesomeIcons',
   ),
   'xmarkSquare': IconPickerIcon(
     name: 'xmarkSquare',
-    data: FontAwesomeIcons.xmarkSquare.data,
+    data: FontAwesomeIcons.squareXmark.data,
     pack: 'fontAwesomeIcons',
   ),
   'squareYoutube': IconPickerIcon(
@@ -11414,7 +11414,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'youtubeSquare': IconPickerIcon(
     name: 'youtubeSquare',
-    data: FontAwesomeIcons.youtubeSquare.data,
+    data: FontAwesomeIcons.squareYoutube.data,
     pack: 'fontAwesomeIcons',
   ),
   'squarespace': IconPickerIcon(
@@ -11444,17 +11444,17 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'rodAsclepius': IconPickerIcon(
     name: 'rodAsclepius',
-    data: FontAwesomeIcons.rodAsclepius.data,
+    data: FontAwesomeIcons.staffSnake.data,
     pack: 'fontAwesomeIcons',
   ),
   'rodSnake': IconPickerIcon(
     name: 'rodSnake',
-    data: FontAwesomeIcons.rodSnake.data,
+    data: FontAwesomeIcons.staffSnake.data,
     pack: 'fontAwesomeIcons',
   ),
   'staffAesculapius': IconPickerIcon(
     name: 'staffAesculapius',
-    data: FontAwesomeIcons.staffAesculapius.data,
+    data: FontAwesomeIcons.staffSnake.data,
     pack: 'fontAwesomeIcons',
   ),
   'stairs': IconPickerIcon(
@@ -11504,7 +11504,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidStarHalfAlt': IconPickerIcon(
     name: 'solidStarHalfAlt',
-    data: FontAwesomeIcons.solidStarHalfAlt.data,
+    data: FontAwesomeIcons.solidStarHalfStroke.data,
     pack: 'fontAwesomeIcons',
   ),
   'starHalfStroke': IconPickerIcon(
@@ -11514,7 +11514,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'starHalfAlt': IconPickerIcon(
     name: 'starHalfAlt',
-    data: FontAwesomeIcons.starHalfAlt.data,
+    data: FontAwesomeIcons.starHalfStroke.data,
     pack: 'fontAwesomeIcons',
   ),
   'starOfDavid': IconPickerIcon(
@@ -11549,12 +11549,12 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'gbp': IconPickerIcon(
     name: 'gbp',
-    data: FontAwesomeIcons.gbp.data,
+    data: FontAwesomeIcons.sterlingSign.data,
     pack: 'fontAwesomeIcons',
   ),
   'poundSign': IconPickerIcon(
     name: 'poundSign',
-    data: FontAwesomeIcons.poundSign.data,
+    data: FontAwesomeIcons.sterlingSign.data,
     pack: 'fontAwesomeIcons',
   ),
   'stethoscope': IconPickerIcon(
@@ -11659,7 +11659,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'medkit': IconPickerIcon(
     name: 'medkit',
-    data: FontAwesomeIcons.medkit.data,
+    data: FontAwesomeIcons.suitcaseMedical.data,
     pack: 'fontAwesomeIcons',
   ),
   'suitcaseRolling': IconPickerIcon(
@@ -11744,7 +11744,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'th': IconPickerIcon(
     name: 'th',
-    data: FontAwesomeIcons.th.data,
+    data: FontAwesomeIcons.tableCells.data,
     pack: 'fontAwesomeIcons',
   ),
   'tableCellsLarge': IconPickerIcon(
@@ -11754,7 +11754,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'thLarge': IconPickerIcon(
     name: 'thLarge',
-    data: FontAwesomeIcons.thLarge.data,
+    data: FontAwesomeIcons.tableCellsLarge.data,
     pack: 'fontAwesomeIcons',
   ),
   'tableColumns': IconPickerIcon(
@@ -11764,7 +11764,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'columns': IconPickerIcon(
     name: 'columns',
-    data: FontAwesomeIcons.columns.data,
+    data: FontAwesomeIcons.tableColumns.data,
     pack: 'fontAwesomeIcons',
   ),
   'tableList': IconPickerIcon(
@@ -11774,7 +11774,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'thList': IconPickerIcon(
     name: 'thList',
-    data: FontAwesomeIcons.thList.data,
+    data: FontAwesomeIcons.tableList.data,
     pack: 'fontAwesomeIcons',
   ),
   'tableTennisPaddleBall': IconPickerIcon(
@@ -11784,12 +11784,12 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'pingPongPaddleBall': IconPickerIcon(
     name: 'pingPongPaddleBall',
-    data: FontAwesomeIcons.pingPongPaddleBall.data,
+    data: FontAwesomeIcons.tableTennisPaddleBall.data,
     pack: 'fontAwesomeIcons',
   ),
   'tableTennis': IconPickerIcon(
     name: 'tableTennis',
-    data: FontAwesomeIcons.tableTennis.data,
+    data: FontAwesomeIcons.tableTennisPaddleBall.data,
     pack: 'fontAwesomeIcons',
   ),
   'tablet': IconPickerIcon(
@@ -11799,7 +11799,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'tabletAndroid': IconPickerIcon(
     name: 'tabletAndroid',
-    data: FontAwesomeIcons.tabletAndroid.data,
+    data: FontAwesomeIcons.tablet.data,
     pack: 'fontAwesomeIcons',
   ),
   'tabletButton': IconPickerIcon(
@@ -11814,7 +11814,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'tabletAlt': IconPickerIcon(
     name: 'tabletAlt',
-    data: FontAwesomeIcons.tabletAlt.data,
+    data: FontAwesomeIcons.tabletScreenButton.data,
     pack: 'fontAwesomeIcons',
   ),
   'tablets': IconPickerIcon(
@@ -11829,7 +11829,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'digitalTachograph': IconPickerIcon(
     name: 'digitalTachograph',
-    data: FontAwesomeIcons.digitalTachograph.data,
+    data: FontAwesomeIcons.tachographDigital.data,
     pack: 'fontAwesomeIcons',
   ),
   'tag': IconPickerIcon(
@@ -11864,7 +11864,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'cab': IconPickerIcon(
     name: 'cab',
-    data: FontAwesomeIcons.cab.data,
+    data: FontAwesomeIcons.taxi.data,
     pack: 'fontAwesomeIcons',
   ),
   'teamspeak': IconPickerIcon(
@@ -11889,7 +11889,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'telegramPlane': IconPickerIcon(
     name: 'telegramPlane',
-    data: FontAwesomeIcons.telegramPlane.data,
+    data: FontAwesomeIcons.telegram.data,
     pack: 'fontAwesomeIcons',
   ),
   'temperatureArrowDown': IconPickerIcon(
@@ -11899,7 +11899,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'temperatureDown': IconPickerIcon(
     name: 'temperatureDown',
-    data: FontAwesomeIcons.temperatureDown.data,
+    data: FontAwesomeIcons.temperatureArrowDown.data,
     pack: 'fontAwesomeIcons',
   ),
   'temperatureArrowUp': IconPickerIcon(
@@ -11909,7 +11909,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'temperatureUp': IconPickerIcon(
     name: 'temperatureUp',
-    data: FontAwesomeIcons.temperatureUp.data,
+    data: FontAwesomeIcons.temperatureArrowUp.data,
     pack: 'fontAwesomeIcons',
   ),
   'temperatureEmpty': IconPickerIcon(
@@ -11919,17 +11919,17 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'temperature0': IconPickerIcon(
     name: 'temperature0',
-    data: FontAwesomeIcons.temperature0.data,
+    data: FontAwesomeIcons.temperatureEmpty.data,
     pack: 'fontAwesomeIcons',
   ),
   'thermometer0': IconPickerIcon(
     name: 'thermometer0',
-    data: FontAwesomeIcons.thermometer0.data,
+    data: FontAwesomeIcons.temperatureEmpty.data,
     pack: 'fontAwesomeIcons',
   ),
   'thermometerEmpty': IconPickerIcon(
     name: 'thermometerEmpty',
-    data: FontAwesomeIcons.thermometerEmpty.data,
+    data: FontAwesomeIcons.temperatureEmpty.data,
     pack: 'fontAwesomeIcons',
   ),
   'temperatureFull': IconPickerIcon(
@@ -11939,17 +11939,17 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'temperature4': IconPickerIcon(
     name: 'temperature4',
-    data: FontAwesomeIcons.temperature4.data,
+    data: FontAwesomeIcons.temperatureFull.data,
     pack: 'fontAwesomeIcons',
   ),
   'thermometer4': IconPickerIcon(
     name: 'thermometer4',
-    data: FontAwesomeIcons.thermometer4.data,
+    data: FontAwesomeIcons.temperatureFull.data,
     pack: 'fontAwesomeIcons',
   ),
   'thermometerFull': IconPickerIcon(
     name: 'thermometerFull',
-    data: FontAwesomeIcons.thermometerFull.data,
+    data: FontAwesomeIcons.temperatureFull.data,
     pack: 'fontAwesomeIcons',
   ),
   'temperatureHalf': IconPickerIcon(
@@ -11959,17 +11959,17 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'temperature2': IconPickerIcon(
     name: 'temperature2',
-    data: FontAwesomeIcons.temperature2.data,
+    data: FontAwesomeIcons.temperatureHalf.data,
     pack: 'fontAwesomeIcons',
   ),
   'thermometer2': IconPickerIcon(
     name: 'thermometer2',
-    data: FontAwesomeIcons.thermometer2.data,
+    data: FontAwesomeIcons.temperatureHalf.data,
     pack: 'fontAwesomeIcons',
   ),
   'thermometerHalf': IconPickerIcon(
     name: 'thermometerHalf',
-    data: FontAwesomeIcons.thermometerHalf.data,
+    data: FontAwesomeIcons.temperatureHalf.data,
     pack: 'fontAwesomeIcons',
   ),
   'temperatureHigh': IconPickerIcon(
@@ -11989,17 +11989,17 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'temperature1': IconPickerIcon(
     name: 'temperature1',
-    data: FontAwesomeIcons.temperature1.data,
+    data: FontAwesomeIcons.temperatureQuarter.data,
     pack: 'fontAwesomeIcons',
   ),
   'thermometer1': IconPickerIcon(
     name: 'thermometer1',
-    data: FontAwesomeIcons.thermometer1.data,
+    data: FontAwesomeIcons.temperatureQuarter.data,
     pack: 'fontAwesomeIcons',
   ),
   'thermometerQuarter': IconPickerIcon(
     name: 'thermometerQuarter',
-    data: FontAwesomeIcons.thermometerQuarter.data,
+    data: FontAwesomeIcons.temperatureQuarter.data,
     pack: 'fontAwesomeIcons',
   ),
   'temperatureThreeQuarters': IconPickerIcon(
@@ -12009,17 +12009,17 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'temperature3': IconPickerIcon(
     name: 'temperature3',
-    data: FontAwesomeIcons.temperature3.data,
+    data: FontAwesomeIcons.temperatureThreeQuarters.data,
     pack: 'fontAwesomeIcons',
   ),
   'thermometer3': IconPickerIcon(
     name: 'thermometer3',
-    data: FontAwesomeIcons.thermometer3.data,
+    data: FontAwesomeIcons.temperatureThreeQuarters.data,
     pack: 'fontAwesomeIcons',
   ),
   'thermometerThreeQuarters': IconPickerIcon(
     name: 'thermometerThreeQuarters',
-    data: FontAwesomeIcons.thermometerThreeQuarters.data,
+    data: FontAwesomeIcons.temperatureThreeQuarters.data,
     pack: 'fontAwesomeIcons',
   ),
   'tencentWeibo': IconPickerIcon(
@@ -12034,7 +12034,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'tenge': IconPickerIcon(
     name: 'tenge',
-    data: FontAwesomeIcons.tenge.data,
+    data: FontAwesomeIcons.tengeSign.data,
     pack: 'fontAwesomeIcons',
   ),
   'tent': IconPickerIcon(
@@ -12084,7 +12084,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'removeFormat': IconPickerIcon(
     name: 'removeFormat',
-    data: FontAwesomeIcons.removeFormat.data,
+    data: FontAwesomeIcons.textSlash.data,
     pack: 'fontAwesomeIcons',
   ),
   'textWidth': IconPickerIcon(
@@ -12149,7 +12149,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'thumbTack': IconPickerIcon(
     name: 'thumbTack',
-    data: FontAwesomeIcons.thumbTack.data,
+    data: FontAwesomeIcons.thumbtack.data,
     pack: 'fontAwesomeIcons',
   ),
   'ticket': IconPickerIcon(
@@ -12164,7 +12164,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'ticketAlt': IconPickerIcon(
     name: 'ticketAlt',
-    data: FontAwesomeIcons.ticketAlt.data,
+    data: FontAwesomeIcons.ticketSimple.data,
     pack: 'fontAwesomeIcons',
   ),
   'tiktok': IconPickerIcon(
@@ -12239,7 +12239,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'broadcastTower': IconPickerIcon(
     name: 'broadcastTower',
-    data: FontAwesomeIcons.broadcastTower.data,
+    data: FontAwesomeIcons.towerBroadcast.data,
     pack: 'fontAwesomeIcons',
   ),
   'towerCell': IconPickerIcon(
@@ -12289,7 +12289,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'subway': IconPickerIcon(
     name: 'subway',
-    data: FontAwesomeIcons.subway.data,
+    data: FontAwesomeIcons.trainSubway.data,
     pack: 'fontAwesomeIcons',
   ),
   'trainTram': IconPickerIcon(
@@ -12304,7 +12304,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'transgenderAlt': IconPickerIcon(
     name: 'transgenderAlt',
-    data: FontAwesomeIcons.transgenderAlt.data,
+    data: FontAwesomeIcons.transgender.data,
     pack: 'fontAwesomeIcons',
   ),
   'trash': IconPickerIcon(
@@ -12319,7 +12319,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'trashRestore': IconPickerIcon(
     name: 'trashRestore',
-    data: FontAwesomeIcons.trashRestore.data,
+    data: FontAwesomeIcons.trashArrowUp.data,
     pack: 'fontAwesomeIcons',
   ),
   'solidTrashCan': IconPickerIcon(
@@ -12329,7 +12329,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'solidTrashAlt': IconPickerIcon(
     name: 'solidTrashAlt',
-    data: FontAwesomeIcons.solidTrashAlt.data,
+    data: FontAwesomeIcons.solidTrashCan.data,
     pack: 'fontAwesomeIcons',
   ),
   'trashCan': IconPickerIcon(
@@ -12339,7 +12339,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'trashAlt': IconPickerIcon(
     name: 'trashAlt',
-    data: FontAwesomeIcons.trashAlt.data,
+    data: FontAwesomeIcons.trashCan.data,
     pack: 'fontAwesomeIcons',
   ),
   'trashCanArrowUp': IconPickerIcon(
@@ -12349,7 +12349,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'trashRestoreAlt': IconPickerIcon(
     name: 'trashRestoreAlt',
-    data: FontAwesomeIcons.trashRestoreAlt.data,
+    data: FontAwesomeIcons.trashCanArrowUp.data,
     pack: 'fontAwesomeIcons',
   ),
   'tree': IconPickerIcon(
@@ -12374,12 +12374,12 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'exclamationTriangle': IconPickerIcon(
     name: 'exclamationTriangle',
-    data: FontAwesomeIcons.exclamationTriangle.data,
+    data: FontAwesomeIcons.triangleExclamation.data,
     pack: 'fontAwesomeIcons',
   ),
   'warning': IconPickerIcon(
     name: 'warning',
-    data: FontAwesomeIcons.warning.data,
+    data: FontAwesomeIcons.triangleExclamation.data,
     pack: 'fontAwesomeIcons',
   ),
   'trophy': IconPickerIcon(
@@ -12419,7 +12419,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'shippingFast': IconPickerIcon(
     name: 'shippingFast',
-    data: FontAwesomeIcons.shippingFast.data,
+    data: FontAwesomeIcons.truckFast.data,
     pack: 'fontAwesomeIcons',
   ),
   'truckField': IconPickerIcon(
@@ -12444,7 +12444,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'ambulance': IconPickerIcon(
     name: 'ambulance',
-    data: FontAwesomeIcons.ambulance.data,
+    data: FontAwesomeIcons.truckMedical.data,
     pack: 'fontAwesomeIcons',
   ),
   'truckMonster': IconPickerIcon(
@@ -12474,7 +12474,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'truckLoading': IconPickerIcon(
     name: 'truckLoading',
-    data: FontAwesomeIcons.truckLoading.data,
+    data: FontAwesomeIcons.truckRampBox.data,
     pack: 'fontAwesomeIcons',
   ),
   'tty': IconPickerIcon(
@@ -12484,7 +12484,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'teletype': IconPickerIcon(
     name: 'teletype',
-    data: FontAwesomeIcons.teletype.data,
+    data: FontAwesomeIcons.tty.data,
     pack: 'fontAwesomeIcons',
   ),
   'tumblr': IconPickerIcon(
@@ -12499,7 +12499,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'turkishLira': IconPickerIcon(
     name: 'turkishLira',
-    data: FontAwesomeIcons.turkishLira.data,
+    data: FontAwesomeIcons.turkishLiraSign.data,
     pack: 'fontAwesomeIcons',
   ),
   'turnDown': IconPickerIcon(
@@ -12509,7 +12509,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'levelDownAlt': IconPickerIcon(
     name: 'levelDownAlt',
-    data: FontAwesomeIcons.levelDownAlt.data,
+    data: FontAwesomeIcons.turnDown.data,
     pack: 'fontAwesomeIcons',
   ),
   'turnUp': IconPickerIcon(
@@ -12519,7 +12519,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'levelUpAlt': IconPickerIcon(
     name: 'levelUpAlt',
-    data: FontAwesomeIcons.levelUpAlt.data,
+    data: FontAwesomeIcons.turnUp.data,
     pack: 'fontAwesomeIcons',
   ),
   'tv': IconPickerIcon(
@@ -12529,12 +12529,12 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'television': IconPickerIcon(
     name: 'television',
-    data: FontAwesomeIcons.television.data,
+    data: FontAwesomeIcons.tv.data,
     pack: 'fontAwesomeIcons',
   ),
   'tvAlt': IconPickerIcon(
     name: 'tvAlt',
-    data: FontAwesomeIcons.tvAlt.data,
+    data: FontAwesomeIcons.tv.data,
     pack: 'fontAwesomeIcons',
   ),
   'twitch': IconPickerIcon(
@@ -12624,7 +12624,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'unlockAlt': IconPickerIcon(
     name: 'unlockAlt',
-    data: FontAwesomeIcons.unlockAlt.data,
+    data: FontAwesomeIcons.unlockKeyhole.data,
     pack: 'fontAwesomeIcons',
   ),
   'unsplash': IconPickerIcon(
@@ -12644,7 +12644,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'arrowsAltV': IconPickerIcon(
     name: 'arrowsAltV',
-    data: FontAwesomeIcons.arrowsAltV.data,
+    data: FontAwesomeIcons.upDown.data,
     pack: 'fontAwesomeIcons',
   ),
   'upDownLeftRight': IconPickerIcon(
@@ -12654,7 +12654,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'arrowsAlt': IconPickerIcon(
     name: 'arrowsAlt',
-    data: FontAwesomeIcons.arrowsAlt.data,
+    data: FontAwesomeIcons.upDownLeftRight.data,
     pack: 'fontAwesomeIcons',
   ),
   'upLong': IconPickerIcon(
@@ -12664,7 +12664,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'longArrowAltUp': IconPickerIcon(
     name: 'longArrowAltUp',
-    data: FontAwesomeIcons.longArrowAltUp.data,
+    data: FontAwesomeIcons.upLong.data,
     pack: 'fontAwesomeIcons',
   ),
   'upRightAndDownLeftFromCenter': IconPickerIcon(
@@ -12674,7 +12674,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'expandAlt': IconPickerIcon(
     name: 'expandAlt',
-    data: FontAwesomeIcons.expandAlt.data,
+    data: FontAwesomeIcons.upRightAndDownLeftFromCenter.data,
     pack: 'fontAwesomeIcons',
   ),
   'upRightFromSquare': IconPickerIcon(
@@ -12684,7 +12684,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'externalLinkAlt': IconPickerIcon(
     name: 'externalLinkAlt',
-    data: FontAwesomeIcons.externalLinkAlt.data,
+    data: FontAwesomeIcons.upRightFromSquare.data,
     pack: 'fontAwesomeIcons',
   ),
   'upload': IconPickerIcon(
@@ -12739,7 +12739,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'userMd': IconPickerIcon(
     name: 'userMd',
-    data: FontAwesomeIcons.userMd.data,
+    data: FontAwesomeIcons.userDoctor.data,
     pack: 'fontAwesomeIcons',
   ),
   'userGear': IconPickerIcon(
@@ -12749,7 +12749,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'userCog': IconPickerIcon(
     name: 'userCog',
-    data: FontAwesomeIcons.userCog.data,
+    data: FontAwesomeIcons.userGear.data,
     pack: 'fontAwesomeIcons',
   ),
   'userGraduate': IconPickerIcon(
@@ -12764,7 +12764,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'userFriends': IconPickerIcon(
     name: 'userFriends',
-    data: FontAwesomeIcons.userFriends.data,
+    data: FontAwesomeIcons.userGroup.data,
     pack: 'fontAwesomeIcons',
   ),
   'userInjured': IconPickerIcon(
@@ -12774,22 +12774,22 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'userLarge': IconPickerIcon(
     name: 'userLarge',
-    data: FontAwesomeIcons.userLarge.data,
+    data: FontAwesomeIcons.user.data,
     pack: 'fontAwesomeIcons',
   ),
   'userAlt': IconPickerIcon(
     name: 'userAlt',
-    data: FontAwesomeIcons.userAlt.data,
+    data: FontAwesomeIcons.user.data,
     pack: 'fontAwesomeIcons',
   ),
   'userLargeSlash': IconPickerIcon(
     name: 'userLargeSlash',
-    data: FontAwesomeIcons.userLargeSlash.data,
+    data: FontAwesomeIcons.userSlash.data,
     pack: 'fontAwesomeIcons',
   ),
   'userAltSlash': IconPickerIcon(
     name: 'userAltSlash',
-    data: FontAwesomeIcons.userAltSlash.data,
+    data: FontAwesomeIcons.userSlash.data,
     pack: 'fontAwesomeIcons',
   ),
   'userLock': IconPickerIcon(
@@ -12819,7 +12819,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'userEdit': IconPickerIcon(
     name: 'userEdit',
-    data: FontAwesomeIcons.userEdit.data,
+    data: FontAwesomeIcons.userPen.data,
     pack: 'fontAwesomeIcons',
   ),
   'userPlus': IconPickerIcon(
@@ -12859,7 +12859,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'userTimes': IconPickerIcon(
     name: 'userTimes',
-    data: FontAwesomeIcons.userTimes.data,
+    data: FontAwesomeIcons.userXmark.data,
     pack: 'fontAwesomeIcons',
   ),
   'users': IconPickerIcon(
@@ -12879,7 +12879,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'usersCog': IconPickerIcon(
     name: 'usersCog',
-    data: FontAwesomeIcons.usersCog.data,
+    data: FontAwesomeIcons.usersGear.data,
     pack: 'fontAwesomeIcons',
   ),
   'usersLine': IconPickerIcon(
@@ -12924,7 +12924,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'cutlery': IconPickerIcon(
     name: 'cutlery',
-    data: FontAwesomeIcons.cutlery.data,
+    data: FontAwesomeIcons.utensils.data,
     pack: 'fontAwesomeIcons',
   ),
   'v': IconPickerIcon(
@@ -12944,7 +12944,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'shuttleVan': IconPickerIcon(
     name: 'shuttleVan',
-    data: FontAwesomeIcons.shuttleVan.data,
+    data: FontAwesomeIcons.vanShuttle.data,
     pack: 'fontAwesomeIcons',
   ),
   'vault': IconPickerIcon(
@@ -13019,7 +13019,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'videoCamera': IconPickerIcon(
     name: 'videoCamera',
-    data: FontAwesomeIcons.videoCamera.data,
+    data: FontAwesomeIcons.video.data,
     pack: 'fontAwesomeIcons',
   ),
   'videoSlash': IconPickerIcon(
@@ -13099,7 +13099,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'volleyballBall': IconPickerIcon(
     name: 'volleyballBall',
-    data: FontAwesomeIcons.volleyballBall.data,
+    data: FontAwesomeIcons.volleyball.data,
     pack: 'fontAwesomeIcons',
   ),
   'volumeHigh': IconPickerIcon(
@@ -13109,7 +13109,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'volumeUp': IconPickerIcon(
     name: 'volumeUp',
-    data: FontAwesomeIcons.volumeUp.data,
+    data: FontAwesomeIcons.volumeHigh.data,
     pack: 'fontAwesomeIcons',
   ),
   'volumeLow': IconPickerIcon(
@@ -13119,7 +13119,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'volumeDown': IconPickerIcon(
     name: 'volumeDown',
-    data: FontAwesomeIcons.volumeDown.data,
+    data: FontAwesomeIcons.volumeLow.data,
     pack: 'fontAwesomeIcons',
   ),
   'volumeOff': IconPickerIcon(
@@ -13134,12 +13134,12 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'volumeMute': IconPickerIcon(
     name: 'volumeMute',
-    data: FontAwesomeIcons.volumeMute.data,
+    data: FontAwesomeIcons.volumeXmark.data,
     pack: 'fontAwesomeIcons',
   ),
   'volumeTimes': IconPickerIcon(
     name: 'volumeTimes',
-    data: FontAwesomeIcons.volumeTimes.data,
+    data: FontAwesomeIcons.volumeXmark.data,
     pack: 'fontAwesomeIcons',
   ),
   'vrCardboard': IconPickerIcon(
@@ -13174,7 +13174,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'magic': IconPickerIcon(
     name: 'magic',
-    data: FontAwesomeIcons.magic.data,
+    data: FontAwesomeIcons.wandMagic.data,
     pack: 'fontAwesomeIcons',
   ),
   'wandMagicSparkles': IconPickerIcon(
@@ -13184,7 +13184,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'magicWandSparkles': IconPickerIcon(
     name: 'magicWandSparkles',
-    data: FontAwesomeIcons.magicWandSparkles.data,
+    data: FontAwesomeIcons.wandMagicSparkles.data,
     pack: 'fontAwesomeIcons',
   ),
   'wandSparkles': IconPickerIcon(
@@ -13214,12 +13214,12 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'ladderWater': IconPickerIcon(
     name: 'ladderWater',
-    data: FontAwesomeIcons.ladderWater.data,
+    data: FontAwesomeIcons.waterLadder.data,
     pack: 'fontAwesomeIcons',
   ),
   'swimmingPool': IconPickerIcon(
     name: 'swimmingPool',
-    data: FontAwesomeIcons.swimmingPool.data,
+    data: FontAwesomeIcons.waterLadder.data,
     pack: 'fontAwesomeIcons',
   ),
   'waveSquare': IconPickerIcon(
@@ -13259,7 +13259,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'weight': IconPickerIcon(
     name: 'weight',
-    data: FontAwesomeIcons.weight.data,
+    data: FontAwesomeIcons.weightScale.data,
     pack: 'fontAwesomeIcons',
   ),
   'weixin': IconPickerIcon(
@@ -13279,7 +13279,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'wheatAlt': IconPickerIcon(
     name: 'wheatAlt',
-    data: FontAwesomeIcons.wheatAlt.data,
+    data: FontAwesomeIcons.wheatAwn.data,
     pack: 'fontAwesomeIcons',
   ),
   'wheatAwnCircleExclamation': IconPickerIcon(
@@ -13299,7 +13299,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'wheelchairAlt': IconPickerIcon(
     name: 'wheelchairAlt',
-    data: FontAwesomeIcons.wheelchairAlt.data,
+    data: FontAwesomeIcons.wheelchairMove.data,
     pack: 'fontAwesomeIcons',
   ),
   'whiskeyGlass': IconPickerIcon(
@@ -13309,7 +13309,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'glassWhiskey': IconPickerIcon(
     name: 'glassWhiskey',
-    data: FontAwesomeIcons.glassWhiskey.data,
+    data: FontAwesomeIcons.whiskeyGlass.data,
     pack: 'fontAwesomeIcons',
   ),
   'whmcs': IconPickerIcon(
@@ -13324,12 +13324,12 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'wifi3': IconPickerIcon(
     name: 'wifi3',
-    data: FontAwesomeIcons.wifi3.data,
+    data: FontAwesomeIcons.wifi.data,
     pack: 'fontAwesomeIcons',
   ),
   'wifiStrong': IconPickerIcon(
     name: 'wifiStrong',
-    data: FontAwesomeIcons.wifiStrong.data,
+    data: FontAwesomeIcons.wifi.data,
     pack: 'fontAwesomeIcons',
   ),
   'wikipediaW': IconPickerIcon(
@@ -13394,7 +13394,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'wineGlassAlt': IconPickerIcon(
     name: 'wineGlassAlt',
-    data: FontAwesomeIcons.wineGlassAlt.data,
+    data: FontAwesomeIcons.wineGlassEmpty.data,
     pack: 'fontAwesomeIcons',
   ),
   'wirsindhandwerk': IconPickerIcon(
@@ -13404,7 +13404,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'wsh': IconPickerIcon(
     name: 'wsh',
-    data: FontAwesomeIcons.wsh.data,
+    data: FontAwesomeIcons.wirsindhandwerk.data,
     pack: 'fontAwesomeIcons',
   ),
   'wix': IconPickerIcon(
@@ -13434,12 +13434,12 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'krw': IconPickerIcon(
     name: 'krw',
-    data: FontAwesomeIcons.krw.data,
+    data: FontAwesomeIcons.wonSign.data,
     pack: 'fontAwesomeIcons',
   ),
   'won': IconPickerIcon(
     name: 'won',
-    data: FontAwesomeIcons.won.data,
+    data: FontAwesomeIcons.wonSign.data,
     pack: 'fontAwesomeIcons',
   ),
   'wordpress': IconPickerIcon(
@@ -13479,7 +13479,7 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'rendact': IconPickerIcon(
     name: 'rendact',
-    data: FontAwesomeIcons.rendact.data,
+    data: FontAwesomeIcons.wpressr.data,
     pack: 'fontAwesomeIcons',
   ),
   'wrench': IconPickerIcon(
@@ -13519,22 +13519,22 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'close': IconPickerIcon(
     name: 'close',
-    data: FontAwesomeIcons.close.data,
+    data: FontAwesomeIcons.xmark.data,
     pack: 'fontAwesomeIcons',
   ),
   'multiply': IconPickerIcon(
     name: 'multiply',
-    data: FontAwesomeIcons.multiply.data,
+    data: FontAwesomeIcons.xmark.data,
     pack: 'fontAwesomeIcons',
   ),
   'remove': IconPickerIcon(
     name: 'remove',
-    data: FontAwesomeIcons.remove.data,
+    data: FontAwesomeIcons.xmark.data,
     pack: 'fontAwesomeIcons',
   ),
   'times': IconPickerIcon(
     name: 'times',
-    data: FontAwesomeIcons.times.data,
+    data: FontAwesomeIcons.xmark.data,
     pack: 'fontAwesomeIcons',
   ),
   'xmarksLines': IconPickerIcon(
@@ -13589,22 +13589,22 @@ final Map<String, IconPickerIcon> fontAwesomeIcons = {
   ),
   'cny': IconPickerIcon(
     name: 'cny',
-    data: FontAwesomeIcons.cny.data,
+    data: FontAwesomeIcons.yenSign.data,
     pack: 'fontAwesomeIcons',
   ),
   'jpy': IconPickerIcon(
     name: 'jpy',
-    data: FontAwesomeIcons.jpy.data,
+    data: FontAwesomeIcons.yenSign.data,
     pack: 'fontAwesomeIcons',
   ),
   'rmb': IconPickerIcon(
     name: 'rmb',
-    data: FontAwesomeIcons.rmb.data,
+    data: FontAwesomeIcons.yenSign.data,
     pack: 'fontAwesomeIcons',
   ),
   'yen': IconPickerIcon(
     name: 'yen',
-    data: FontAwesomeIcons.yen.data,
+    data: FontAwesomeIcons.yenSign.data,
     pack: 'fontAwesomeIcons',
   ),
   'yinYang': IconPickerIcon(

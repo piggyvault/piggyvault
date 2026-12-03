@@ -1,5 +1,4 @@
 import 'package:equatable/equatable.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:piggy_flutter/models/models.dart';
 
 // TODO(abhith): need to re-visit filters handling in states
@@ -12,22 +11,21 @@ abstract class CategoryTransactionsState extends Equatable {
 }
 
 class CategoryTransactionsEmpty extends CategoryTransactionsState {
-  CategoryTransactionsEmpty(GetTransactionsInput? filters) : super(filters);
+  const CategoryTransactionsEmpty(super.filters);
 }
 
 class CategoryTransactionsLoading extends CategoryTransactionsState {
-  CategoryTransactionsLoading(GetTransactionsInput filters) : super(filters);
+  const CategoryTransactionsLoading(GetTransactionsInput super.filters);
 }
 
 class CategoryTransactionsLoaded extends CategoryTransactionsState {
   final TransactionsResult allCategoryTransactions;
   final TransactionsResult filterdCategoryTransactions;
-  final GetTransactionsInput? filters;
 
-  CategoryTransactionsLoaded({
+  const CategoryTransactionsLoaded({
     required this.allCategoryTransactions,
     required this.filterdCategoryTransactions,
-    required this.filters,
+    required GetTransactionsInput? filters,
   }) : super(filters);
 
   @override
@@ -39,5 +37,5 @@ class CategoryTransactionsLoaded extends CategoryTransactionsState {
 }
 
 class CategoryTransactionsError extends CategoryTransactionsState {
-  CategoryTransactionsError(GetTransactionsInput filters) : super(filters);
+  const CategoryTransactionsError(GetTransactionsInput super.filters);
 }

@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:piggy_flutter/design_system/design_system.dart';
 import 'package:piggy_flutter/intro_views/Constants/constants.dart';
 import 'package:piggy_flutter/intro_views/Models/page_button_view_model.dart';
 
@@ -13,7 +14,12 @@ class DefaultButton extends StatelessWidget {
   final Widget? child;
 
   //Constructor
-  DefaultButton({this.onTap, this.pageButtonViewModel, this.child});
+  const DefaultButton({
+    super.key,
+    this.onTap,
+    this.pageButtonViewModel,
+    this.child,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -30,8 +36,12 @@ class DefaultButton extends StatelessWidget {
       opacity = pageButtonViewModel!.slidePercent;
     }
 
-    return TextButton(
+    return PiggyButton(
       onPressed: onTap,
+      style: PiggyButtonStyle.quiet,
+      height: 44,
+      padding: EdgeInsets.zero,
+      foregroundColor: DefaultTextStyle.of(context).style.color,
       child: Opacity(
         opacity: opacity!,
         child: DefaultTextStyle.merge(style: style, child: child!),
@@ -51,7 +61,12 @@ class DoneButton extends StatelessWidget {
   final Widget? child;
 
   //Constructor
-  DoneButton({this.onTap, this.pageButtonViewModel, this.child});
+  const DoneButton({
+    super.key,
+    this.onTap,
+    this.pageButtonViewModel,
+    this.child,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -64,8 +79,12 @@ class DoneButton extends StatelessWidget {
       opacity = 1.0 - pageButtonViewModel!.slidePercent!;
     }
 
-    return TextButton(
+    return PiggyButton(
       onPressed: onTap,
+      style: PiggyButtonStyle.quiet,
+      height: 44,
+      padding: EdgeInsets.zero,
+      foregroundColor: DefaultTextStyle.of(context).style.color,
       child: Opacity(
         opacity: opacity,
         child: DefaultTextStyle.merge(
@@ -105,7 +124,6 @@ class PageIndicatorButtons extends StatelessWidget {
                 slideDirection == SlideDirection.leftToRight)) &&
         showNextButton) {
       return DefaultButton(
-        child: nextText,
         onTap: onPressedNextButton,
         pageButtonViewModel: PageButtonViewModel(
           //View Model
@@ -114,13 +132,13 @@ class PageIndicatorButtons extends StatelessWidget {
           slidePercent: slidePercent,
           slideDirection: slideDirection,
         ),
+        child: nextText,
       );
     } else if (activePageIndex == totalPages - 1 ||
         (activePageIndex == totalPages - 2 &&
                 slideDirection == SlideDirection.rightToLeft ||
             doneButtonPersist!)) {
       return DoneButton(
-        child: doneText,
         onTap: onPressedDoneButton,
         pageButtonViewModel: PageButtonViewModel(
           //view Model
@@ -129,6 +147,7 @@ class PageIndicatorButtons extends StatelessWidget {
           slidePercent: doneButtonPersist! ? 0.0 : slidePercent,
           slideDirection: slideDirection,
         ),
+        child: doneText,
       );
     } else {
       return Container();
@@ -140,7 +159,6 @@ class PageIndicatorButtons extends StatelessWidget {
         activePageIndex >= 1 &&
         showBackButton) {
       return DefaultButton(
-        child: backText,
         onTap: onPressedBackButton,
         pageButtonViewModel: PageButtonViewModel(
           //View Model
@@ -149,13 +167,13 @@ class PageIndicatorButtons extends StatelessWidget {
           slidePercent: slidePercent,
           slideDirection: slideDirection,
         ),
+        child: backText,
       );
     } else if ((activePageIndex < totalPages - 1 ||
             (activePageIndex == totalPages - 1 &&
                 slideDirection == SlideDirection.leftToRight)) &&
         showSkipButton!) {
       return DefaultButton(
-        child: skipText,
         onTap: onPressedSkipButton,
         pageButtonViewModel: PageButtonViewModel(
           //View Model
@@ -164,6 +182,7 @@ class PageIndicatorButtons extends StatelessWidget {
           slidePercent: slidePercent,
           slideDirection: slideDirection,
         ),
+        child: skipText,
       );
     } else {
       return Container();
@@ -171,7 +190,8 @@ class PageIndicatorButtons extends StatelessWidget {
   }
 
   //Constructor
-  PageIndicatorButtons({
+  const PageIndicatorButtons({
+    super.key,
     required this.activePageIndex,
     required this.totalPages,
     this.onPressedDoneButton,

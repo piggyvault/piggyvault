@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:piggy_flutter/intro_views/Constants/constants.dart';
 import 'package:piggy_flutter/intro_views/Models/slide_update_model.dart';
 
@@ -15,12 +15,13 @@ class PageDragger extends StatefulWidget {
   final StreamController<SlideUpdate>? slideUpdateStream;
 
   //Constructor
-  PageDragger({
+  const PageDragger({
+    super.key,
     this.canDragLeftToRight,
     this.canDragRightToLeft,
     this.slideUpdateStream,
     this.fullTransitionPX = FULL_TARNSITION_PX,
-  }) : assert(fullTransitionPX != null);
+  });
 
   @override
   _PageDraggerState createState() => _PageDraggerState();
@@ -33,12 +34,12 @@ class _PageDraggerState extends State<PageDragger> {
   double slidePercent = 0.0;
 
   // This methods executes when user starts dragging.
-  onDragStart(DragStartDetails details) {
+  void onDragStart(DragStartDetails details) {
     dragStart = details.globalPosition;
   }
 
   // This methods executes while user is dragging.
-  onDragUpdate(DragUpdateDetails details) {
+  void onDragUpdate(DragUpdateDetails details) {
     if (dragStart != null) {
       //Getting new position details
       final newPosition = details.globalPosition;
@@ -70,7 +71,7 @@ class _PageDraggerState extends State<PageDragger> {
   }
 
   // This method executes when user ends dragging.
-  onDragEnd(DragEndDetails details) {
+  void onDragEnd(DragEndDetails details) {
     // Adding to slideUpdateStream
     widget.slideUpdateStream!.add(
       SlideUpdate(SlideDirection.none, slidePercent, UpdateType.doneDragging),

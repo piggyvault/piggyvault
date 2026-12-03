@@ -4,6 +4,6 @@ abstract class AppServiceBase {
   late RestClient rest;
 
   AppServiceBase() {
-    rest = new RestClient();
+    rest = RestClient();
   }
 }

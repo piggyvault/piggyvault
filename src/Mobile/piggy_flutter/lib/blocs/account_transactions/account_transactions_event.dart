@@ -1,5 +1,4 @@
 import 'package:equatable/equatable.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:piggy_flutter/models/models.dart';
 
 abstract class AccountTransactionsEvent extends Equatable {
@@ -11,7 +10,7 @@ abstract class AccountTransactionsEvent extends Equatable {
 class FetchAccountTransactions extends AccountTransactionsEvent {
   final GetTransactionsInput input;
 
-  FetchAccountTransactions({required this.input}) : assert(input != null);
+  const FetchAccountTransactions({required this.input});
 
   @override
   List<Object> get props => [input];
@@ -20,5 +19,5 @@ class FetchAccountTransactions extends AccountTransactionsEvent {
 class FilterAccountTransactions extends AccountTransactionsEvent {
   final String query;
 
-  FilterAccountTransactions(this.query);
+  const FilterAccountTransactions(this.query);
 }

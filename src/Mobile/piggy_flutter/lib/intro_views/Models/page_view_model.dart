@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 //view model for pages
 
@@ -67,16 +67,16 @@ class PageViewModel {
   });
 
   TextStyle get mergedTitleTextStyle {
-    return TextStyle(
+    return const TextStyle(
       color: Colors.white,
       fontSize: 50.0,
-    ).merge(this.textStyle).merge(this.titleTextStyle);
+    ).merge(textStyle).merge(titleTextStyle);
   }
 
   TextStyle get mergedBodyTextStyle {
-    return TextStyle(
+    return const TextStyle(
       color: Colors.white,
       fontSize: 24.0,
-    ).merge(this.textStyle).merge(this.bodyTextStyle);
+    ).merge(textStyle).merge(bodyTextStyle);
   }
 }

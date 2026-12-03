@@ -1,104 +1,73 @@
-import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:piggy_flutter/design_system/design_system.dart';
 import 'package:piggy_flutter/models/models.dart';
-import 'package:piggy_flutter/theme/piggy_app_theme.dart';
 import 'package:piggy_flutter/utils/common.dart';
 
+/// Expense totals per category, each followed by the accounts it was spent
+/// from.
 class CategorywiseAccountsList extends StatelessWidget {
-  CategorywiseAccountsList({Key? key, required this.items, bool? visible})
-    : visible = visible ?? items.isNotEmpty,
-      super(key: key);
+  const CategorywiseAccountsList({super.key, required this.items});
 
   final List<CategoryReportGroupedListItem> items;
-  final DateFormat formatter = DateFormat("EEE, MMM d, ''yy");
-  final bool visible;
 
   @override
   Widget build(BuildContext context) {
-    final List<Widget> groupedItems = [];
-
-    groupedItems.addAll(
-      items.map(
-        (CategoryReportGroupedListItem item) =>
-            buildGroupedItemTile(context, item),
-      ),
-    );
-
-    return Material(
-      color: Colors.transparent,
-      child: AnimatedOpacity(
-        duration: const Duration(milliseconds: 300),
-        opacity: visible ? 1.0 : 0.0,
-        child: ListView(
-          padding: const EdgeInsets.all(0),
-          children: groupedItems.toList(),
-        ),
-      ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: <Widget>[
+        for (int index = 0; index < items.length; index++)
+          PiggyEntrance(
+            index: index,
+            child: _CategorySection(item: items[index]),
+          ),
+      ],
     );
   }
+}
 
-  ExpansionTile buildGroupedItemTile(
-    BuildContext context,
-    CategoryReportGroupedListItem item,
-  ) {
-    final Iterable<Widget> accounts = item.accounts.map(
-      (CategoryReportGroupedListItemAccount account) =>
-          buildAccountList(context, account),
+class _CategorySection extends StatelessWidget {
+  const _CategorySection({required this.item});
+
+  final CategoryReportGroupedListItem item;
+
+  @override
+  Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
+    final TextStyle? secondary = theme.textTheme.bodySmall?.copyWith(
+      color: theme.colorScheme.onSurfaceVariant,
     );
 
-    return ExpansionTile(
-      key: PageStorageKey<String?>(item.categoryName),
-      title: Row(
-        mainAxisSize: MainAxisSize.max,
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: <Widget>[
-          Text(
-            '${item.categoryName}',
-            style: Theme.of(context).textTheme.titleLarge!.copyWith(
-              fontSize: 16.0,
-              color: Theme.of(context).colorScheme.secondary,
+    return PiggySection(
+      header: item.categoryName ?? 'Uncategorized',
+      children: <Widget>[
+        PiggyListTile(
+          title: const Text('Total'),
+          trailing: PiggyAmountText(
+            '${item.totalAmountInDefaultCurrency.toMoney()} Rs',
+            type: PiggyAmountType.expense,
+            alignment: AlignmentDirectional.centerEnd,
+          ),
+        ),
+        for (final CategoryReportGroupedListItemAccount account
+            in item.accounts)
+          MergeSemantics(
+            child: PiggyListTile(
+              title: Text(account.accountName ?? ''),
+              subtitle: Text(
+                '${account.amountInDefaultCurrency.toMoney()} Rs',
+                style: secondary,
+              ),
+              trailing: PiggyAmountText(
+                '${account.amount.toMoney()} ${account.currencyCode ?? ''}'
+                    .trim(),
+                type: PiggyAmountType.expense,
+                alignment: AlignmentDirectional.centerEnd,
+                style: theme.textTheme.bodyLarge,
+              ),
             ),
           ),
-          Row(
-            children: <Widget>[
-              // Chip(
-              //   label: Text('${item.totalInflow.toMoney()}Rs'),
-              //   backgroundColor: Colors.greenAccent.shade100,
-              // ),
-              Chip(
-                label: Text(
-                  '${item.totalAmountInDefaultCurrency.toMoney()} Rs',
-                ),
-                backgroundColor: Colors.red.shade100,
-              ),
-            ],
-          ),
-        ],
-      ),
-      initiallyExpanded: true,
-      children: accounts.toList(),
-    );
-  }
-
-  MergeSemantics buildAccountList(
-    BuildContext context,
-    CategoryReportGroupedListItemAccount account,
-  ) {
-    final TextTheme textTheme = Theme.of(context).textTheme;
-    return MergeSemantics(
-      child: ListTile(
-        dense: true,
-        title: Text(account.accountName!, style: textTheme.bodyLarge),
-        subtitle: Text(
-          '${account.amountInDefaultCurrency.toMoney()}',
-          style: TextStyle(
-            color: PiggyAppTheme.nearlyBlue,
-            fontSize: 12,
-            fontWeight: FontWeight.w300,
-          ),
-        ),
-        trailing: Text('${account.amount.toMoney()} ${account.currencyCode}'),
-      ),
+      ],
     );
   }
 }

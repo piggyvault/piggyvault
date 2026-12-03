@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:piggy_flutter/intro_views/Constants/constants.dart';
 import 'package:piggy_flutter/intro_views/Models/page_bubble_view_model.dart';
 import 'package:piggy_flutter/intro_views/Models/pager_indicator_view_model.dart';
@@ -11,7 +11,7 @@ class PagerIndicator extends StatelessWidget {
   final PagerIndicatorViewModel? viewModel;
 
   //Constructor
-  PagerIndicator({this.viewModel});
+  const PagerIndicator({super.key, this.viewModel});
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +22,7 @@ class PagerIndicator extends StatelessWidget {
       final page = viewModel!.pages[i];
 
       //calculating percent active
-      var percentActive;
+      double? percentActive;
       if (i == viewModel!.activeIndex) {
         percentActive = 1.0 - viewModel!.slidePercent!;
       } else if (i == viewModel!.activeIndex - 1 &&

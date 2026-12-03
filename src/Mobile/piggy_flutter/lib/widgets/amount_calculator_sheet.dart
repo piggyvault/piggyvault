@@ -1,20 +1,19 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_simple_calculator/flutter_simple_calculator.dart';
-import 'package:piggy_flutter/theme/piggy_app_theme.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:piggy_flutter/design_system/design_system.dart';
 
+/// Opens the calculator in a [PiggySheet] and completes with the calculated
+/// amount, or null when dismissed.
 Future<double?> showAmountCalculator(
   BuildContext context, {
   double? initialAmount,
   String? currencySymbol,
 }) {
-  return showModalBottomSheet<double>(
+  return PiggySheet.show<double>(
     context: context,
-    isScrollControlled: true,
-    useSafeArea: true,
-    backgroundColor: PiggyAppTheme.white,
-    shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
-    ),
+    title: 'Enter amount',
+    allowExpansion: false,
+    halfSize: 0.75,
     builder: (context) => AmountCalculatorSheet(
       initialAmount: initialAmount,
       currencySymbol: currencySymbol,
@@ -78,124 +77,94 @@ class _AmountCalculatorSheetState extends State<AmountCalculatorSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final calculatorHeight = (MediaQuery.sizeOf(context).height * 0.48)
-        .clamp(340.0, 420.0)
+    final PiggyTokens tokens = PiggyTokens.of(context);
+    final ThemeData theme = Theme.of(context);
+    final ColorScheme colors = theme.colorScheme;
+    final double screenHeight = MediaQuery.sizeOf(context).height;
+    final double calculatorHeight = (screenHeight * 0.34)
+        .clamp(240.0, 360.0)
         .toDouble();
+    final TextStyle? keyStyle = theme.textTheme.titleMedium?.copyWith(
+      color: colors.onSurface,
+    );
 
     return ConstrainedBox(
-      constraints: BoxConstraints(
-        maxHeight: MediaQuery.sizeOf(context).height * 0.85,
-      ),
+      constraints: BoxConstraints(maxHeight: screenHeight * 0.75),
       child: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (widget.currencySymbol != null) ...[
+              Align(
+                alignment: AlignmentDirectional.centerStart,
                 child: Container(
-                  width: 36,
-                  height: 4,
+                  padding: EdgeInsets.symmetric(
+                    horizontal: tokens.spacing.m,
+                    vertical: tokens.spacing.xs,
+                  ),
                   decoration: BoxDecoration(
-                    color: PiggyAppTheme.lightText.withValues(alpha: 0.35),
-                    borderRadius: BorderRadius.circular(4),
+                    color: tokens.surfaceMuted,
+                    borderRadius: tokens.radii.pillBorderRadius,
+                  ),
+                  child: Text(
+                    widget.currencySymbol!,
+                    style: theme.textTheme.titleMedium,
                   ),
                 ),
               ),
-              const SizedBox(height: 20),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Expanded(
-                    child: Text(
-                      'Enter amount',
-                      style: Theme.of(context).textTheme.titleLarge,
-                    ),
-                  ),
-                  if (widget.currencySymbol != null) ...[
-                    const SizedBox(width: 12),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 6,
-                      ),
-                      decoration: BoxDecoration(
-                        color: PiggyAppTheme.background,
-                        borderRadius: BorderRadius.circular(16),
-                      ),
-                      child: Text(
-                        widget.currencySymbol!,
-                        style: Theme.of(context).textTheme.titleMedium,
-                      ),
-                    ),
-                  ],
-                ],
-              ),
-              const SizedBox(height: 12),
-              SizedBox(
-                height: calculatorHeight,
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(18),
-                  child: SimpleCalculator(
-                    key: const ValueKey('amount-calculator'),
-                    value: _value,
-                    maximumDigits: 12,
-                    hideSurroundingBorder: true,
-                    onChanged: _onCalculatorChanged,
-                    theme: CalculatorThemeData(
-                      borderWidth: 0,
-                      displayColor: PiggyAppTheme.background,
-                      expressionColor: PiggyAppTheme.background,
-                      numColor: PiggyAppTheme.background,
-                      operatorColor: PiggyAppTheme.background,
-                      commandColor: PiggyAppTheme.background,
-                      equalColor: PiggyAppTheme.darkText,
-                      displayStyle: Theme.of(context).textTheme.headlineMedium
-                          ?.copyWith(
-                            color: PiggyAppTheme.darkText,
-                            fontWeight: FontWeight.w600,
-                          ),
-                      expressionStyle: Theme.of(context).textTheme.bodyMedium
-                          ?.copyWith(color: PiggyAppTheme.lightText),
-                      numStyle: Theme.of(context).textTheme.titleMedium
-                          ?.copyWith(color: PiggyAppTheme.darkText),
-                      operatorStyle: Theme.of(context).textTheme.titleMedium
-                          ?.copyWith(color: PiggyAppTheme.darkText),
-                      commandStyle: Theme.of(context).textTheme.titleMedium
-                          ?.copyWith(color: PiggyAppTheme.darkText),
-                      equalStyle: Theme.of(context).textTheme.titleMedium
-                          ?.copyWith(
-                            color: PiggyAppTheme.white,
-                            fontWeight: FontWeight.w600,
-                          ),
-                    ),
-                  ),
-                ),
-              ),
-              if (_error != null) ...[
-                const SizedBox(height: 8),
-                Text(
-                  _error!,
-                  style: TextStyle(color: Theme.of(context).colorScheme.error),
-                ),
-              ],
-              const SizedBox(height: 12),
-              FilledButton(
-                key: const ValueKey('calculator-use-amount'),
-                onPressed: _useAmount,
-                style: FilledButton.styleFrom(
-                  backgroundColor: PiggyAppTheme.darkText,
-                  foregroundColor: PiggyAppTheme.white,
-                  minimumSize: const Size.fromHeight(52),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                ),
-                child: const Text('Use amount'),
-              ),
+              SizedBox(height: tokens.spacing.m),
             ],
-          ),
+            SizedBox(
+              height: calculatorHeight,
+              child: ClipRRect(
+                borderRadius: tokens.radii.cardBorderRadius,
+                child: SimpleCalculator(
+                  key: const ValueKey('amount-calculator'),
+                  value: _value,
+                  maximumDigits: 12,
+                  hideSurroundingBorder: true,
+                  onChanged: _onCalculatorChanged,
+                  theme: CalculatorThemeData(
+                    borderWidth: 0,
+                    borderColor: tokens.surface,
+                    displayColor: tokens.surface,
+                    expressionColor: tokens.surface,
+                    numColor: tokens.surfaceMuted,
+                    operatorColor: tokens.surfaceMuted,
+                    commandColor: tokens.surfaceMuted,
+                    equalColor: colors.primary,
+                    displayStyle: theme.textTheme.headlineMedium?.copyWith(
+                      color: colors.onSurface,
+                      fontWeight: FontWeight.w600,
+                    ),
+                    expressionStyle: theme.textTheme.bodyMedium?.copyWith(
+                      color: colors.onSurfaceVariant,
+                    ),
+                    numStyle: keyStyle,
+                    operatorStyle: keyStyle,
+                    commandStyle: keyStyle,
+                    equalStyle: theme.textTheme.titleMedium?.copyWith(
+                      color: colors.onPrimary,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            if (_error != null) ...[
+              SizedBox(height: tokens.spacing.s),
+              Text(_error!, style: TextStyle(color: colors.error)),
+            ],
+            SizedBox(height: tokens.spacing.m),
+            PiggyButton(
+              key: const ValueKey('calculator-use-amount'),
+              onPressed: _useAmount,
+              label: 'Use amount',
+              expand: true,
+              child: const Text('Use amount'),
+            ),
+          ],
         ),
       ),
     );

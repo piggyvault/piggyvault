@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:piggy_flutter/intro_views/Models/page_view_model.dart';
 
 /// This is the class which contains the Page UI.
@@ -13,7 +13,8 @@ class Page extends StatelessWidget {
   final MainAxisAlignment columnMainAxisAlignment;
 
   //Constructor
-  Page({
+  const Page({
+    super.key,
     this.pageViewModel,
     this.percentVisible = 1.0,
     this.columnMainAxisAlignment = MainAxisAlignment.spaceAround,
@@ -21,14 +22,14 @@ class Page extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return new Container(
+    return Container(
       padding: const EdgeInsets.all(8.0),
       width: double.infinity,
       color: pageViewModel!.pageColor,
-      child: new Opacity(
+      child: Opacity(
         //Opacity is used to create fade in effect
         opacity: percentVisible!,
-        child: new LayoutBuilder(
+        child: LayoutBuilder(
           builder: (BuildContext context, BoxConstraints constraints) {
             final isLandscape =
                 constraints.maxWidth > constraints.maxHeight &&
@@ -42,27 +43,27 @@ class Page extends StatelessWidget {
 
   /// when device is Portrait place title, image and body in a column
   Widget _buildPortraitPage() {
-    return new Column(
-      key: Key("Portrait Page"),
+    return Column(
+      key: const Key("Portrait Page"),
       mainAxisAlignment: columnMainAxisAlignment,
       mainAxisSize: MainAxisSize.max,
       children: <Widget>[
         SafeArea(
-          child: new _TitlePageTransform(
+          child: _TitlePageTransform(
             percentVisible: percentVisible,
             pageViewModel: pageViewModel,
           ),
         ), //Transform
         Expanded(
           flex: 4,
-          child: new _ImagePageTransform(
+          child: _ImagePageTransform(
             percentVisible: percentVisible,
             pageViewModel: pageViewModel,
           ),
         ), //Transform
         Flexible(
           flex: 2,
-          child: new _BodyPageTransform(
+          child: _BodyPageTransform(
             percentVisible: percentVisible,
             pageViewModel: pageViewModel,
           ),
@@ -73,26 +74,26 @@ class Page extends StatelessWidget {
 
   /// if Device is Landscape reorder with row and column
   Widget __buildLandscapePage() {
-    return new Row(
+    return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
       mainAxisSize: MainAxisSize.max,
       children: <Widget>[
         Expanded(
-          child: new _ImagePageTransform(
+          child: _ImagePageTransform(
             percentVisible: percentVisible,
             pageViewModel: pageViewModel,
           ),
         ), //Transform
 
-        new Flexible(
-          child: new Column(
+        Flexible(
+          child: Column(
             mainAxisAlignment: columnMainAxisAlignment,
             mainAxisSize: MainAxisSize.max,
             children: <Widget>[
               Expanded(
                 flex: 2,
                 child: SafeArea(
-                  child: new _TitlePageTransform(
+                  child: _TitlePageTransform(
                     percentVisible: percentVisible,
                     pageViewModel: pageViewModel,
                   ),
@@ -100,7 +101,7 @@ class Page extends StatelessWidget {
               ), //Transform
               Expanded(
                 flex: 4,
-                child: new _BodyPageTransform(
+                child: _BodyPageTransform(
                   percentVisible: percentVisible,
                   pageViewModel: pageViewModel,
                 ),
@@ -120,21 +121,20 @@ class _BodyPageTransform extends StatelessWidget {
   final PageViewModel? pageViewModel;
 
   const _BodyPageTransform({
-    Key? key,
     required this.percentVisible,
     required this.pageViewModel,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
-    return new Transform(
+    return Transform(
       //Used for vertical transformation
-      transform: new Matrix4.translationValues(
+      transform: Matrix4.translationValues(
         0.0,
         30.0 * (1 - percentVisible!),
         0.0,
       ),
-      child: new Padding(
+      child: Padding(
         padding: const EdgeInsets.only(bottom: 75.0, left: 10.0, right: 10.0),
         child: DefaultTextStyle.merge(
           style: pageViewModel!.mergedBodyTextStyle,
@@ -153,23 +153,22 @@ class _ImagePageTransform extends StatelessWidget {
   final PageViewModel? pageViewModel;
 
   const _ImagePageTransform({
-    Key? key,
     required this.percentVisible,
     required this.pageViewModel,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
-    return new Transform(
+    return Transform(
       //Used for vertical transformation
-      transform: new Matrix4.translationValues(
+      transform: Matrix4.translationValues(
         0.0,
         50.0 * (1 - percentVisible!),
         0.0,
       ),
-      child: new Padding(
-        padding: new EdgeInsets.only(top: 20.0, bottom: 40.0),
-        child: new Container(
+      child: Padding(
+        padding: const EdgeInsets.only(top: 20.0, bottom: 40.0),
+        child: Container(
           child: pageViewModel!.mainImage, //Loading main
         ), //Container
       ), //Padding
@@ -184,22 +183,21 @@ class _TitlePageTransform extends StatelessWidget {
   final PageViewModel? pageViewModel;
 
   const _TitlePageTransform({
-    Key? key,
     required this.percentVisible,
     required this.pageViewModel,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
-    return new Transform(
+    return Transform(
       //Used for vertical transformation
-      transform: new Matrix4.translationValues(
+      transform: Matrix4.translationValues(
         0.0,
         30.0 * (1 - percentVisible!),
         0.0,
       ),
-      child: new Padding(
-        padding: new EdgeInsets.only(
+      child: Padding(
+        padding: const EdgeInsets.only(
           top: 5.0,
           bottom: 5.0,
           left: 10.0,

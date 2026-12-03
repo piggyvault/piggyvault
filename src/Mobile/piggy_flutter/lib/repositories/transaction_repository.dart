@@ -1,15 +1,12 @@
 import 'dart:async';
 
 import 'package:collection/collection.dart' show IterableExtension;
-import 'package:flutter/cupertino.dart';
 import 'package:intl/intl.dart';
-import 'package:piggy_flutter/models/api_response.dart';
 import 'package:piggy_flutter/models/models.dart';
 import 'package:piggy_flutter/repositories/piggy_api_client.dart';
 
 class TransactionRepository {
-  TransactionRepository({required this.piggyApiClient})
-    : assert(piggyApiClient != null);
+  TransactionRepository({required this.piggyApiClient});
 
   final PiggyApiClient piggyApiClient;
 
@@ -63,16 +60,16 @@ class TransactionRepository {
 
   List<TransactionGroupItem> groupTransactions({
     required List<Transaction> transactions,
-    TransactionsGroupBy? groupBy = TransactionsGroupBy.Date,
+    TransactionsGroupBy? groupBy = TransactionsGroupBy.date,
   }) {
     List<TransactionGroupItem> sections = [];
     var formatter = DateFormat("EEE, MMM d, ''yy");
     String? key;
 
-    transactions.forEach((Transaction transaction) {
-      if (groupBy == TransactionsGroupBy.Date) {
+    for (var transaction in transactions) {
+      if (groupBy == TransactionsGroupBy.date) {
         key = formatter.format(DateTime.parse(transaction.transactionTime!));
-      } else if (groupBy == TransactionsGroupBy.Category) {
+      } else if (groupBy == TransactionsGroupBy.category) {
         key = transaction.categoryName;
       }
 
@@ -92,7 +89,7 @@ class TransactionRepository {
       }
 
       section.transactions.add(transaction);
-    });
+    }
 
     return sections;
   }

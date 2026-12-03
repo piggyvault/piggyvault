@@ -151,6 +151,19 @@ class RecentTransactionsBloc
         );
       }
     });
+    if (authBloc.state is AuthAuthenticated) {
+      add(
+        FetchRecentTransactions(
+          input: GetTransactionsInput(
+            type: 'tenant',
+            accountId: null,
+            startDate: DateTime.now().add(const Duration(days: -30)),
+            endDate: DateTime.now().add(const Duration(days: 1)),
+            groupBy: TransactionsGroupBy.date,
+          ),
+        ),
+      );
+    }
 
     transactionBlocSubscription = transactionsBloc.stream.listen((state) {
       if (state is TransactionSaved) {

@@ -27,6 +27,9 @@ class AccountsBloc extends Bloc<AccountsEvent, AccountsState> {
         add(LoadAccounts());
       }
     });
+    if (authBloc.state is AuthAuthenticated) {
+      add(LoadAccounts());
+    }
 
     transactionBlocSubscription = transactionsBloc.stream.listen((state) {
       if (state is TransactionSaved) {

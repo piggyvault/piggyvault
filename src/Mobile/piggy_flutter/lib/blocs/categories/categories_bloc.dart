@@ -31,6 +31,9 @@ class CategoriesBloc extends Bloc<CategoriesEvent, CategoriesState> {
         add(CategoriesLoad());
       }
     });
+    if (authBloc.state is AuthAuthenticated) {
+      add(CategoriesLoad());
+    }
   }
 
   final CategoryRepository categoryRepository;

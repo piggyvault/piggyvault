@@ -440,6 +440,7 @@ class TransactionFormPageState extends State<TransactionFormPage> {
               final Category? category = await PiggySheet.show<Category>(
                 context: context,
                 title: 'Choose a category',
+                isExpanded: true,
                 builder: (BuildContext context) => _CategoryPicker(
                   categories: state.categories,
                   selectedCategoryId: field.value?.id,
@@ -711,69 +712,66 @@ class _CategoryPickerState extends State<_CategoryPicker> {
               .compareTo((second.name ?? '').toLowerCase()),
         );
 
-    return SizedBox(
-      height: MediaQuery.sizeOf(context).height * 0.38,
-      child: Column(
-        children: <Widget>[
-          PiggySearchBar(
-            placeholder: 'Search categories',
-            onChanged: (String query) =>
-                setState(() => _query = query.trim().toLowerCase()),
-          ),
-          SizedBox(height: tokens.spacing.s),
-          Expanded(
-            child: categories.isEmpty
-                ? Center(
-                    child: Text(
-                      widget.categories.isEmpty
-                          ? 'No categories available.'
-                          : 'No categories match your search.',
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: theme.colorScheme.onSurfaceVariant,
-                      ),
+    return Column(
+      children: <Widget>[
+        PiggySearchBar(
+          placeholder: 'Search categories',
+          onChanged: (String query) =>
+              setState(() => _query = query.trim().toLowerCase()),
+        ),
+        SizedBox(height: tokens.spacing.s),
+        Expanded(
+          child: categories.isEmpty
+              ? Center(
+                  child: Text(
+                    widget.categories.isEmpty
+                        ? 'No categories available.'
+                        : 'No categories match your search.',
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
                     ),
-                  )
-                : ListView.separated(
-                    padding: EdgeInsets.zero,
-                    itemCount: categories.length,
-                    separatorBuilder: (_, _) =>
-                        SizedBox(height: tokens.spacing.xs),
-                    itemBuilder: (BuildContext context, int index) {
-                      final Category category = categories[index];
-                      final bool isSelected =
-                          category.id == widget.selectedCategoryId;
-                      return ListTile(
-                        contentPadding: EdgeInsets.symmetric(
-                          horizontal: tokens.spacing.s,
-                        ),
-                        leading: Container(
-                          width: 40,
-                          height: 40,
-                          decoration: BoxDecoration(
-                            color: theme.colorScheme.primaryContainer,
-                            borderRadius: BorderRadius.circular(14),
-                          ),
-                          child: Icon(
-                            getIconOrDefault(category.icon),
-                            color: theme.colorScheme.onPrimaryContainer,
-                            size: 20,
-                          ),
-                        ),
-                        title: Text(category.name ?? ''),
-                        selected: isSelected,
-                        trailing: isSelected
-                            ? Icon(
-                                Icons.check_circle,
-                                color: theme.colorScheme.primary,
-                              )
-                            : null,
-                        onTap: () => Navigator.of(context).pop(category),
-                      );
-                    },
                   ),
-          ),
-        ],
-      ),
+                )
+              : ListView.separated(
+                  padding: EdgeInsets.zero,
+                  itemCount: categories.length,
+                  separatorBuilder: (_, _) =>
+                      SizedBox(height: tokens.spacing.xs),
+                  itemBuilder: (BuildContext context, int index) {
+                    final Category category = categories[index];
+                    final bool isSelected =
+                        category.id == widget.selectedCategoryId;
+                    return ListTile(
+                      contentPadding: EdgeInsets.symmetric(
+                        horizontal: tokens.spacing.s,
+                      ),
+                      leading: Container(
+                        width: 40,
+                        height: 40,
+                        decoration: BoxDecoration(
+                          color: theme.colorScheme.primaryContainer,
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                        child: Icon(
+                          getIconOrDefault(category.icon),
+                          color: theme.colorScheme.onPrimaryContainer,
+                          size: 20,
+                        ),
+                      ),
+                      title: Text(category.name ?? ''),
+                      selected: isSelected,
+                      trailing: isSelected
+                          ? Icon(
+                              Icons.check_circle,
+                              color: theme.colorScheme.primary,
+                            )
+                          : null,
+                      onTap: () => Navigator.of(context).pop(category),
+                    );
+                  },
+                ),
+        ),
+      ],
     );
   }
 }

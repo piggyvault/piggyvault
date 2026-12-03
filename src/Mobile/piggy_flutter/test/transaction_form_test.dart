@@ -92,8 +92,27 @@ void main() {
     await tester.tap(find.text('Select a category'));
     await tester.pumpAndSettle();
     expect(find.text('Choose a category'), findsOneWidget);
-    expect(find.text('Groceries'), findsOneWidget);
-    expect(find.text('Transport'), findsOneWidget);
+    expect(find.text('Category 01'), findsOneWidget);
+    expect(find.text('Category 12'), findsNothing);
+
+    final categoryList = find.descendant(
+      of: find.byType(PiggySheet),
+      matching: find.byType(ListView),
+    );
+    expect(
+      tester.getSize(categoryList).height,
+      greaterThan(MediaQuery.sizeOf(tester.element(categoryList)).height * 0.6),
+    );
+    final categoryScrollable = find.descendant(
+      of: categoryList,
+      matching: find.byType(Scrollable),
+    );
+    await tester.scrollUntilVisible(
+      find.text('Category 12'),
+      300,
+      scrollable: categoryScrollable,
+    );
+    expect(find.text('Category 12'), findsOneWidget);
 
     await tester.enterText(
       find.descendant(
@@ -103,7 +122,7 @@ void main() {
       'trans',
     );
     await tester.pumpAndSettle();
-    expect(find.text('Groceries'), findsNothing);
+    expect(find.text('Category 01'), findsNothing);
     expect(find.text('Transport'), findsOneWidget);
 
     await tester.tap(find.text('Transport'));
@@ -124,6 +143,25 @@ void main() {
     );
     expect(find.text('Everyday Checking'), findsOneWidget);
     expect(find.text('Savings'), findsOneWidget);
+    expect(find.text('Account 12'), findsNothing);
+    final accountList = find.descendant(
+      of: find.byType(PiggySheet),
+      matching: find.byType(ListView),
+    );
+    expect(
+      tester.getSize(accountList).height,
+      greaterThan(MediaQuery.sizeOf(tester.element(accountList)).height * 0.6),
+    );
+    final accountScrollable = find.descendant(
+      of: accountList,
+      matching: find.byType(Scrollable),
+    );
+    await tester.scrollUntilVisible(
+      find.text('Account 12'),
+      300,
+      scrollable: accountScrollable,
+    );
+    expect(find.text('Account 12'), findsOneWidget);
     await tester.enterText(
       find.descendant(
         of: find.byType(PiggySearchBar),
@@ -257,6 +295,16 @@ class _EmptyAccountRepository extends AccountRepository {
             false,
           ),
           Account('savings', 'Savings', 'Savings', r'$', 5000, 'USD', false),
+          for (int index = 1; index <= 12; index++)
+            Account(
+              'account-$index',
+              'Account ${index.toString().padLeft(2, '0')}',
+              'Checking',
+              r'$',
+              1200,
+              'USD',
+              false,
+            ),
         ],
         familyAccounts: const [],
       );
@@ -268,6 +316,11 @@ class _EmptyCategoryRepository extends CategoryRepository {
 
   @override
   Future<List<Category>> getTenantCategories() async => <Category>[
+    for (int index = 1; index <= 12; index++)
+      Category(
+        id: 'category-$index',
+        name: 'Category ${index.toString().padLeft(2, '0')}',
+      ),
     Category(id: 'groceries', name: 'Groceries'),
     Category(id: 'transport', name: 'Transport'),
   ];

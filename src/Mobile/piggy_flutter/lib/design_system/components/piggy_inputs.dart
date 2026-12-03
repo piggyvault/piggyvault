@@ -152,6 +152,7 @@ class PiggyDropdown<T> extends StatelessWidget {
                   final T? selectedItem = await PiggySheet.show<T>(
                     context: context,
                     title: hint ?? label ?? 'Choose an option',
+                    isExpanded: true,
                     builder: (BuildContext context) => _PiggyDropdownPicker<T>(
                       items: items,
                       itemLabel: itemLabel,
@@ -238,60 +239,57 @@ class _PiggyDropdownPickerState<T> extends State<_PiggyDropdownPicker<T>> {
       return widget.itemLabel(item).toLowerCase().contains(_query);
     }).toList();
 
-    return SizedBox(
-      height: (MediaQuery.sizeOf(context).height * 0.42).clamp(280.0, 480.0),
-      child: Column(
-        children: <Widget>[
-          PiggySearchBar(
-            placeholder: widget.searchHint,
-            onChanged: (String query) =>
-                setState(() => _query = query.trim().toLowerCase()),
-          ),
-          SizedBox(height: tokens.spacing.s),
-          Expanded(
-            child: filteredItems.isEmpty
-                ? Center(
-                    child: Text(
-                      widget.emptyMessage ??
-                          (widget.items.isEmpty
-                              ? 'No options available.'
-                              : 'No options match your search.'),
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: theme.colorScheme.onSurfaceVariant,
-                      ),
+    return Column(
+      children: <Widget>[
+        PiggySearchBar(
+          placeholder: widget.searchHint,
+          onChanged: (String query) =>
+              setState(() => _query = query.trim().toLowerCase()),
+        ),
+        SizedBox(height: tokens.spacing.s),
+        Expanded(
+          child: filteredItems.isEmpty
+              ? Center(
+                  child: Text(
+                    widget.emptyMessage ??
+                        (widget.items.isEmpty
+                            ? 'No options available.'
+                            : 'No options match your search.'),
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
                     ),
-                  )
-                : ListView.separated(
-                    padding: EdgeInsets.zero,
-                    itemCount: filteredItems.length,
-                    separatorBuilder: (_, _) =>
-                        SizedBox(height: tokens.spacing.xs),
-                    itemBuilder: (BuildContext context, int index) {
-                      final T item = filteredItems[index];
-                      final Widget? leading = widget.itemLeading?.call(item);
-                      final String? subtitle = widget.itemSubtitle?.call(item);
-                      final bool isSelected = item == widget.selectedValue;
-                      return ListTile(
-                        contentPadding: EdgeInsets.symmetric(
-                          horizontal: tokens.spacing.s,
-                        ),
-                        leading: leading,
-                        title: Text(widget.itemLabel(item)),
-                        subtitle: subtitle == null ? null : Text(subtitle),
-                        selected: isSelected,
-                        trailing: isSelected
-                            ? Icon(
-                                Icons.check_circle,
-                                color: theme.colorScheme.primary,
-                              )
-                            : null,
-                        onTap: () => Navigator.of(context).pop(item),
-                      );
-                    },
                   ),
-          ),
-        ],
-      ),
+                )
+              : ListView.separated(
+                  padding: EdgeInsets.zero,
+                  itemCount: filteredItems.length,
+                  separatorBuilder: (_, _) =>
+                      SizedBox(height: tokens.spacing.xs),
+                  itemBuilder: (BuildContext context, int index) {
+                    final T item = filteredItems[index];
+                    final Widget? leading = widget.itemLeading?.call(item);
+                    final String? subtitle = widget.itemSubtitle?.call(item);
+                    final bool isSelected = item == widget.selectedValue;
+                    return ListTile(
+                      contentPadding: EdgeInsets.symmetric(
+                        horizontal: tokens.spacing.s,
+                      ),
+                      leading: leading,
+                      title: Text(widget.itemLabel(item)),
+                      subtitle: subtitle == null ? null : Text(subtitle),
+                      selected: isSelected,
+                      trailing: isSelected
+                          ? Icon(
+                              Icons.check_circle,
+                              color: theme.colorScheme.primary,
+                            )
+                          : null,
+                      onTap: () => Navigator.of(context).pop(item),
+                    );
+                  },
+                ),
+        ),
+      ],
     );
   }
 }

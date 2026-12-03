@@ -4,10 +4,16 @@ import 'package:piggy_flutter/design_system/tokens/piggy_tokens.dart';
 
 /// Glass bottom sheet with an optional title.
 class PiggySheet extends StatelessWidget {
-  const PiggySheet({super.key, this.title, required this.child});
+  const PiggySheet({
+    super.key,
+    this.title,
+    required this.child,
+    this.isExpanded = false,
+  });
 
   final String? title;
   final Widget child;
+  final bool isExpanded;
 
   /// Presents [builder] inside a [PiggySheet] and completes with the value the
   /// sheet is popped with.
@@ -16,13 +22,18 @@ class PiggySheet extends StatelessWidget {
     required WidgetBuilder builder,
     String? title,
     bool isDismissible = true,
+    bool isExpanded = false,
   }) {
     return GlassModalSheet.show<T>(
       context: context,
       isDismissible: isDismissible,
+      initialState: isExpanded ? GlassSheetState.full : GlassSheetState.half,
       topBorderRadius: PiggyTokens.of(context).radii.sheet,
-      builder: (BuildContext sheetContext) =>
-          PiggySheet(title: title, child: builder(sheetContext)),
+      builder: (BuildContext sheetContext) => PiggySheet(
+        title: title,
+        isExpanded: isExpanded,
+        child: builder(sheetContext),
+      ),
     );
   }
 
@@ -40,7 +51,7 @@ class PiggySheet extends StatelessWidget {
           tokens.spacing.l,
         ),
         child: Column(
-          mainAxisSize: MainAxisSize.min,
+          mainAxisSize: isExpanded ? MainAxisSize.max : MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
             if (title != null)
@@ -57,7 +68,10 @@ class PiggySheet extends StatelessWidget {
                   ),
                 ),
               ),
-            Flexible(fit: FlexFit.loose, child: child),
+            if (isExpanded)
+              Expanded(child: child)
+            else
+              Flexible(fit: FlexFit.loose, child: child),
           ],
         ),
       ),

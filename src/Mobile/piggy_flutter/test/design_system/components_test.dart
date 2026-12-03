@@ -335,6 +335,58 @@ void main() {
     expect(pressed, isTrue);
   });
 
+  testWidgets('primary PiggyIconButton uses untinted prominent glass', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      _host(
+        PiggyIconButton(
+          icon: const Icon(Icons.check),
+          onPressed: () {},
+          style: PiggyButtonStyle.primary,
+        ),
+      ),
+    );
+
+    final GlassIconButton button = tester.widget<GlassIconButton>(
+      find.byType(GlassIconButton),
+    );
+    expect(button.style, GlassButtonStyle.prominent);
+    expect(button.surfaceStyle, GlassSurfaceStyle.glass);
+    expect(button.tintColor, isNull);
+  });
+
+  testWidgets('PiggyButton renders as glass and dispatches its action', (
+    WidgetTester tester,
+  ) async {
+    bool pressed = false;
+    await tester.pumpWidget(
+      _host(
+        Center(
+          child: PiggyButton(
+            onPressed: () => pressed = true,
+            label: 'Save changes',
+            child: const Text('Save changes'),
+          ),
+        ),
+      ),
+    );
+    final GlassButton button = tester.widget<GlassButton>(
+      find.byType(GlassButton),
+    );
+    expect(button.shape, isA<LiquidRoundedSuperellipse>());
+    expect(
+      (button.shape as LiquidRoundedSuperellipse).borderRadius,
+      PiggyTokens.light.radii.card,
+    );
+    expect(button.style, GlassButtonStyle.prominent);
+    expect(button.surfaceStyle, GlassSurfaceStyle.glass);
+    expect(button.tintColor, isNull);
+    await tester.tap(find.text('Save changes'));
+    await tester.pumpAndSettle();
+    expect(pressed, isTrue);
+  });
+
   for (final (String label, bool expected) in <(String, bool)>[
     ('Delete', true),
     ('Keep', false),

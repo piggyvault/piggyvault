@@ -59,7 +59,7 @@ class _ComponentGalleryState extends State<ComponentGallery> {
     return PiggyScaffold(
       title: 'Component gallery',
       actions: <Widget>[
-        IconButton(
+        PiggyIconButton(
           tooltip: 'Toggle brightness',
           icon: Icon(
             brightness == Brightness.dark
@@ -174,6 +174,37 @@ class _ComponentGalleryState extends State<ComponentGallery> {
                           PiggySegment<String>(value: 'month', label: 'Month'),
                           PiggySegment<String>(value: 'year', label: 'Year'),
                         ],
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            PiggySection(
+              header: 'Actions',
+              children: <Widget>[
+                Padding(
+                  padding: EdgeInsets.all(tokens.spacing.l),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: <Widget>[
+                      PiggyButton(
+                        onPressed: () =>
+                            PiggyToast.show(context, message: 'Saved'),
+                        label: 'Save changes',
+                        expand: true,
+                        child: const Text('Save changes'),
+                      ),
+                      SizedBox(height: tokens.spacing.s),
+                      PiggyButton(
+                        onPressed: () => PiggyToast.show(
+                          context,
+                          message: 'Secondary action',
+                        ),
+                        label: 'Secondary action',
+                        style: PiggyButtonStyle.secondary,
+                        expand: true,
+                        child: const Text('Secondary action'),
                       ),
                     ],
                   ),

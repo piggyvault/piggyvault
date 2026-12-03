@@ -90,7 +90,7 @@ class _CategorywiseAccountsReportScreenState
             largeTitle: false,
             onRefresh: _refresh,
             actions: <Widget>[
-              IconButton(
+              PiggyIconButton(
                 tooltip: 'Choose date range',
                 icon: const Icon(Icons.date_range),
                 onPressed: () => unawaited(_chooseDateRange()),

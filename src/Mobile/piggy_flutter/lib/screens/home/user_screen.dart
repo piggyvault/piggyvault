@@ -165,7 +165,7 @@ class UserScreenState extends State<UserScreen> {
                 _ => 'Loading default currency…',
               },
               trailing: state is SettingsError
-                  ? IconButton(
+                  ? PiggyIconButton(
                       icon: const Icon(Icons.refresh),
                       tooltip: 'Retry',
                       onPressed: _reloadSettings,

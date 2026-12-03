@@ -118,7 +118,7 @@ void main() {
     await tester.enterText(
       find.descendant(
         of: find.byType(PiggySearchBar),
-        matching: find.byType(TextField),
+        matching: find.byType(EditableText),
       ),
       'trans',
     );
@@ -166,7 +166,7 @@ void main() {
     await tester.enterText(
       find.descendant(
         of: find.byType(PiggySearchBar),
-        matching: find.byType(TextField),
+        matching: find.byType(EditableText),
       ),
       'sav',
     );
@@ -189,24 +189,24 @@ void main() {
     final calculatorSheet = tester.widget<GlassModalSheet>(
       find.byType(GlassModalSheet),
     );
-    expect(
-      calculatorSheet.detents,
-      const <GlassSheetDetent>{GlassSheetDetent.medium},
-    );
+    expect(calculatorSheet.detents, const <GlassSheetDetent>{
+      GlassSheetDetent.medium,
+    });
     expect(calculatorSheet.halfSize, 0.75);
     expect(
-      tester.getRect(
-        find.byKey(const ValueKey('calculator-use-amount')),
-      ).bottom,
+      tester
+          .getRect(find.byKey(const ValueKey('calculator-use-amount')))
+          .bottom,
       lessThanOrEqualTo(
         tester
-            .getRect(
-              find.ancestor(
-                of: find.byKey(const ValueKey('calculator-use-amount')),
-                matching: find.byType(SingleChildScrollView),
-              ),
-            )
-            .bottom + 1,
+                .getRect(
+                  find.ancestor(
+                    of: find.byKey(const ValueKey('calculator-use-amount')),
+                    matching: find.byType(SingleChildScrollView),
+                  ),
+                )
+                .bottom +
+            1,
       ),
     );
 
@@ -301,8 +301,9 @@ void main() {
 }
 
 final Finder _saveButton = find.byWidgetPredicate(
-  (Widget widget) => widget is FilledButton,
-  description: 'FilledButton (save)',
+  (Widget widget) =>
+      widget is PiggyButton && widget.key == const ValueKey('transaction-save'),
+  description: 'PiggyButton (save transaction)',
 );
 
 class _EmptyAccountRepository extends AccountRepository {

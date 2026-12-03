@@ -157,12 +157,11 @@ class _AmountCalculatorSheetState extends State<AmountCalculatorSheet> {
               Text(_error!, style: TextStyle(color: colors.error)),
             ],
             SizedBox(height: tokens.spacing.m),
-            FilledButton(
+            PiggyButton(
               key: const ValueKey('calculator-use-amount'),
               onPressed: _useAmount,
-              style: FilledButton.styleFrom(
-                minimumSize: const Size.fromHeight(52),
-              ),
+              label: 'Use amount',
+              expand: true,
               child: const Text('Use amount'),
             ),
           ],

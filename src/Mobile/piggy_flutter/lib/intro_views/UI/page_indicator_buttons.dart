@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:piggy_flutter/design_system/design_system.dart';
 import 'package:piggy_flutter/intro_views/Constants/constants.dart';
 import 'package:piggy_flutter/intro_views/Models/page_button_view_model.dart';
 
@@ -35,8 +36,12 @@ class DefaultButton extends StatelessWidget {
       opacity = pageButtonViewModel!.slidePercent;
     }
 
-    return TextButton(
+    return PiggyButton(
       onPressed: onTap,
+      style: PiggyButtonStyle.quiet,
+      height: 44,
+      padding: EdgeInsets.zero,
+      foregroundColor: DefaultTextStyle.of(context).style.color,
       child: Opacity(
         opacity: opacity!,
         child: DefaultTextStyle.merge(style: style, child: child!),
@@ -74,8 +79,12 @@ class DoneButton extends StatelessWidget {
       opacity = 1.0 - pageButtonViewModel!.slidePercent!;
     }
 
-    return TextButton(
+    return PiggyButton(
       onPressed: onTap,
+      style: PiggyButtonStyle.quiet,
+      height: 44,
+      padding: EdgeInsets.zero,
+      foregroundColor: DefaultTextStyle.of(context).style.color,
       child: Opacity(
         opacity: opacity,
         child: DefaultTextStyle.merge(

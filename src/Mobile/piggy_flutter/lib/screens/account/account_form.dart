@@ -174,11 +174,10 @@ class _AccountFormScreenState extends State<AccountFormScreen> {
                     ),
                   ],
                   SizedBox(height: tokens.spacing.xl),
-                  FilledButton(
+                  PiggyButton(
                     onPressed: _saving ? null : _onSave,
-                    style: FilledButton.styleFrom(
-                      padding: EdgeInsets.all(tokens.spacing.l),
-                    ),
+                    label: 'Save account',
+                    expand: true,
                     child: _saving
                         ? const SizedBox.square(
                             dimension: 20,

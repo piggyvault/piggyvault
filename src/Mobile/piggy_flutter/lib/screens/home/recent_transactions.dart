@@ -186,7 +186,7 @@ class RecentTransactionsPageState extends State<RecentTransactionsPage> {
             title: 'Transactions',
             onRefresh: _refresh,
             actions: <Widget>[
-              IconButton(
+              PiggyIconButton(
                 icon: const Icon(Icons.date_range),
                 tooltip: 'Choose dates',
                 onPressed: () => unawaited(_pickDates()),

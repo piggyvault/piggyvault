@@ -132,7 +132,7 @@ class CategoryFormPageState extends State<CategoryFormPage> {
                               borderRadius: BorderRadius.circular(
                                 tokens.spacing.m,
                               ),
-                              child: IconButton(
+                              child: PiggyIconButton(
                                 tooltip: 'Choose icon',
                                 icon: AnimatedSwitcher(
                                   duration: const Duration(milliseconds: 300),
@@ -142,7 +142,6 @@ class CategoryFormPageState extends State<CategoryFormPage> {
                                     key: ValueKey<IconData?>(_icon?.data),
                                   ),
                                 ),
-                                color: theme.colorScheme.primary,
                                 onPressed: _pickIcon,
                               ),
                             ),
@@ -170,11 +169,10 @@ class CategoryFormPageState extends State<CategoryFormPage> {
                     ),
                   ),
                   SizedBox(height: tokens.spacing.xl),
-                  FilledButton(
+                  PiggyButton(
                     onPressed: _saving ? null : _saveCategory,
-                    style: FilledButton.styleFrom(
-                      padding: EdgeInsets.all(tokens.spacing.l),
-                    ),
+                    label: 'Save category',
+                    expand: true,
                     child: _saving
                         ? const SizedBox.square(
                             dimension: 20,

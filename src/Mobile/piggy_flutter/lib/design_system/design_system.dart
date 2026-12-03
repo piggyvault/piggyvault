@@ -4,6 +4,7 @@
 library;
 
 export 'components/piggy_content.dart';
+export 'components/piggy_buttons.dart';
 export 'components/piggy_inputs.dart';
 export 'components/piggy_motion.dart';
 export 'components/piggy_nav_bar.dart';

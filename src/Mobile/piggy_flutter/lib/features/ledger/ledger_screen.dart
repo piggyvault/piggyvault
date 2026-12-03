@@ -296,7 +296,7 @@ class _LedgerScreenState extends State<LedgerScreen> {
           floatingActionButton: fab,
           actions: <Widget>[
             if (widget.onEdit != null)
-              IconButton(
+              PiggyIconButton(
                 icon: const Icon(Icons.edit),
                 tooltip: widget.editTooltip,
                 onPressed: widget.onEdit,

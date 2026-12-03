@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:piggy_flutter/design_system/components/piggy_buttons.dart';
 import 'package:piggy_flutter/design_system/components/piggy_motion.dart';
 import 'package:piggy_flutter/design_system/tokens/piggy_tokens.dart';
 import 'package:skeletonizer/skeletonizer.dart';
@@ -78,13 +79,20 @@ class PiggyEmptyState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final String? label = actionLabel;
+    final VoidCallback? callback = onAction;
     return _PiggyMessageState(
       icon: icon,
       iconColor: Theme.of(context).colorScheme.onSurfaceVariant,
       title: title,
       message: message,
-      action: actionLabel != null && onAction != null
-          ? FilledButton.tonal(onPressed: onAction, child: Text(actionLabel!))
+      action: label != null && callback != null
+          ? PiggyButton(
+              onPressed: callback,
+              label: label,
+              style: PiggyButtonStyle.secondary,
+              child: Text(label),
+            )
           : null,
     );
   }
@@ -112,10 +120,11 @@ class PiggyErrorState extends StatelessWidget {
       iconColor: Theme.of(context).colorScheme.error,
       title: title,
       message: message,
-      action: FilledButton.icon(
+      action: PiggyButton(
         onPressed: onRetry,
+        label: retryLabel,
         icon: const Icon(Icons.refresh),
-        label: Text(retryLabel),
+        child: Text(retryLabel),
       ),
     );
   }

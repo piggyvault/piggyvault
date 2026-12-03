@@ -1,6 +1,7 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:piggy_flutter/design_system/components/piggy_buttons.dart';
 import 'package:piggy_flutter/design_system/tokens/piggy_tokens.dart';
 
 /// A destination shown in [PiggyNavBar].
@@ -181,17 +182,13 @@ class PiggyAddButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Tooltip(
-      message: tooltip,
-      child: GlassIconButton(
-        icon: Icon(icon),
-        iconSize: 28,
-        iconColor: Theme.of(context).colorScheme.onSurface,
-        onPressed: onPressed,
-        semanticLabel: tooltip,
-        size: 56,
-        useOwnLayer: true,
-      ),
+    return PiggyIconButton(
+      icon: Icon(icon),
+      iconSize: 28,
+      iconColor: Theme.of(context).colorScheme.onSurface,
+      onPressed: onPressed,
+      tooltip: tooltip,
+      size: 56,
     );
   }
 }

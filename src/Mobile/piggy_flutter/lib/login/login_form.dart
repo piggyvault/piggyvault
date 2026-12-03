@@ -114,13 +114,12 @@ class _LoginFormState extends State<LoginForm> {
                                   },
                                 ),
                                 SizedBox(height: tokens.spacing.xl),
-                                FilledButton(
+                                PiggyButton(
                                   onPressed: loading
                                       ? null
                                       : _onLoginButtonPressed,
-                                  style: FilledButton.styleFrom(
-                                    minimumSize: const Size.fromHeight(52),
-                                  ),
+                                  label: 'Sign in',
+                                  expand: true,
                                   child: loading
                                       ? const SizedBox.square(
                                           dimension: 20,

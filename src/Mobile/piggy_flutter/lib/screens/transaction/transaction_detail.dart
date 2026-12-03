@@ -149,18 +149,18 @@ class TransactionDetailPageState extends State<TransactionDetailPage> {
           largeTitle: false,
           actions: <Widget>[
             if (_isOwner(auth)) ...<Widget>[
-              IconButton(
+              PiggyIconButton(
                 icon: const Icon(Icons.edit),
                 tooltip: 'Edit transaction',
                 onPressed: () => _openForm(title: 'Edit Transaction'),
               ),
-              IconButton(
+              PiggyIconButton(
                 icon: const Icon(Icons.content_copy),
                 tooltip: 'Copy transaction',
                 onPressed: () =>
                     _openForm(title: 'Copy Transaction', isCopy: true),
               ),
-              IconButton(
+              PiggyIconButton(
                 icon: _deleting
                     ? const SizedBox.square(
                         dimension: 20,
@@ -344,7 +344,14 @@ class TransactionDetailPageState extends State<TransactionDetailPage> {
             ),
           ),
           SizedBox(width: tokens.spacing.s),
-          TextButton(onPressed: _postComment, child: const Text('Post')),
+          PiggyButton(
+            onPressed: _postComment,
+            label: 'Post comment',
+            style: PiggyButtonStyle.quiet,
+            height: 40,
+            padding: EdgeInsets.symmetric(horizontal: tokens.spacing.s),
+            child: const Text('Post'),
+          ),
         ],
       ),
     );

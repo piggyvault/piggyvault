@@ -298,7 +298,7 @@ class TransactionFormPageState extends State<TransactionFormPage> {
                             prefixStyle: amountStyle,
                             suffixText: _account?.currencyCode,
                             suffixStyle: amountStyle,
-                            suffixIcon: IconButton(
+                            suffixIcon: PiggyIconButton(
                               tooltip: 'Open calculator',
                               onPressed: _openAmountCalculator,
                               icon: const Icon(Icons.calculate_outlined),
@@ -376,18 +376,18 @@ class TransactionFormPageState extends State<TransactionFormPage> {
                     ),
                   ),
                   SizedBox(height: tokens.spacing.l),
-                  FilledButton.icon(
+                  PiggyButton(
+                    key: const ValueKey<String>('transaction-save'),
                     onPressed: _saving ? null : onSave,
-                    style: FilledButton.styleFrom(
-                      minimumSize: const Size.fromHeight(52),
-                    ),
+                    label: 'Save transaction',
+                    expand: true,
                     icon: _saving
                         ? const SizedBox.square(
                             dimension: 18,
                             child: CircularProgressIndicator(strokeWidth: 2),
                           )
                         : const Icon(Icons.check),
-                    label: const Text('Save transaction'),
+                    child: const Text('Save transaction'),
                   ),
                   SizedBox(height: tokens.spacing.m),
                   Text(

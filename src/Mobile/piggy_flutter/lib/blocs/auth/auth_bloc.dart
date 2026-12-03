@@ -10,9 +10,7 @@ import 'package:piggy_flutter/models/login_information_result.dart';
 import 'package:piggy_flutter/repositories/repositories.dart';
 
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
-  AuthBloc({required this.userRepository})
-    : assert(userRepository != null),
-      super(AuthUninitialized()) {
+  AuthBloc({required this.userRepository}) : super(AuthUninitialized()) {
     on<AuthEvent>((event, emit) async {
       if (event is AppStarted) {
         await initOnesignal();
@@ -75,7 +73,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   Future<void> initOnesignal() async {
     try {
       // TODO(abhith) : use secrets
-      OneSignal.initialize('9bf198c9-442b-4619-b5c9-759fc250f15b');
+      await OneSignal.initialize('9bf198c9-442b-4619-b5c9-759fc250f15b');
 
       await OneSignal.Notifications.requestPermission(true);
     } catch (error) {

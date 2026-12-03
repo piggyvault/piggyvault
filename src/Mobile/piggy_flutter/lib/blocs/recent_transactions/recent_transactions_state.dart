@@ -1,5 +1,4 @@
 import 'package:equatable/equatable.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:piggy_flutter/models/models.dart';
 
 abstract class RecentTransactionsState extends Equatable {
@@ -11,24 +10,23 @@ abstract class RecentTransactionsState extends Equatable {
 }
 
 class RecentTransactionsEmpty extends RecentTransactionsState {
-  RecentTransactionsEmpty(GetTransactionsInput? filters) : super(filters);
+  const RecentTransactionsEmpty(super.filters);
 }
 
 class RecentTransactionsLoading extends RecentTransactionsState {
-  RecentTransactionsLoading(GetTransactionsInput? filters) : super(filters);
+  const RecentTransactionsLoading(super.filters);
 }
 
 class RecentTransactionsLoaded extends RecentTransactionsState {
   final TransactionsResult allTransactions;
   final TransactionsResult filteredTransactions;
   final String latestTransactionDate;
-  final GetTransactionsInput? filters;
 
-  RecentTransactionsLoaded({
+  const RecentTransactionsLoaded({
     required this.allTransactions,
     required this.filteredTransactions,
     required this.latestTransactionDate,
-    required this.filters,
+    required GetTransactionsInput? filters,
   }) : super(filters);
 
   @override
@@ -36,5 +34,5 @@ class RecentTransactionsLoaded extends RecentTransactionsState {
 }
 
 class RecentTransactionsError extends RecentTransactionsState {
-  RecentTransactionsError(GetTransactionsInput? filters) : super(filters);
+  const RecentTransactionsError(super.filters);
 }

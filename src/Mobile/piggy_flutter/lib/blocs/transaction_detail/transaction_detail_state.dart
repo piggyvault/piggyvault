@@ -3,7 +3,6 @@ abstract class TransactionDetailState {
 }
 
 class InitialTransactionDetailState extends TransactionDetailState {
-  @override
   List<Object> get props => [];
 }
 
@@ -19,6 +18,5 @@ class TransactionDetailError extends TransactionDetailState {
   @override
   String toString() => 'TransactionDetailError { error: $errorMessage }';
 
-  @override
   List<Object> get props => [errorMessage];
 }

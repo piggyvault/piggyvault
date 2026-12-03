@@ -1,6 +1,6 @@
 import 'dart:ui' show DisplayFeature, DisplayFeatureState, DisplayFeatureType;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:piggy_flutter/utils/adaptive_layout.dart';
 
@@ -51,9 +51,9 @@ void main() {
     const child = ColoredBox(color: Colors.red);
 
     await tester.pumpWidget(
-      MediaQuery(
-        data: const MediaQueryData(size: Size(400, 800)),
-        child: const AdaptiveFrame(child: child),
+      const MediaQuery(
+        data: MediaQueryData(size: Size(400, 800)),
+        child: AdaptiveFrame(child: child),
       ),
     );
 

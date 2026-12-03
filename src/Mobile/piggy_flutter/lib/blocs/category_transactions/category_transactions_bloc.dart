@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:bloc/bloc.dart';
 import 'package:bloc_concurrency/bloc_concurrency.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:piggy_flutter/blocs/transaction/transaction.dart';
 import 'package:piggy_flutter/models/models.dart';
 import 'package:piggy_flutter/repositories/repositories.dart';
@@ -14,9 +13,7 @@ class CategoryTransactionsBloc
   CategoryTransactionsBloc({
     required this.transactionRepository,
     required this.transactionBloc,
-  }) : assert(transactionRepository != null),
-       assert(transactionBloc != null),
-       super(CategoryTransactionsEmpty(null)) {
+  }) : super(const CategoryTransactionsEmpty(null)) {
     on<CategoryTransactionsEvent>((event, emit) async {
       if (event is FetchCategoryTransactions) {
         emit(CategoryTransactionsLoading(event.input));
@@ -40,7 +37,7 @@ class CategoryTransactionsBloc
         }
       } else if (event is FilterCategoryTransactions) {
         if (state is CategoryTransactionsLoaded) {
-          if (event.query == null || event.query == '') {
+          if (event.query == '') {
             emit(
               CategoryTransactionsLoaded(
                 allCategoryTransactions: (state as CategoryTransactionsLoaded)
@@ -66,7 +63,7 @@ class CategoryTransactionsBloc
                 TransactionsResult(
                   sections: transactionRepository.groupTransactions(
                     transactions: filteredTransactions,
-                    groupBy: TransactionsGroupBy.Date,
+                    groupBy: TransactionsGroupBy.date,
                   ),
                   transactions: filteredTransactions,
                 );

@@ -1,143 +1,169 @@
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_neumorphic_plus/flutter_neumorphic.dart';
-import 'package:piggy_flutter/blocs/categories/categories.dart';
-import 'package:piggy_flutter/models/category.dart';
-import 'package:piggy_flutter/repositories/repositories.dart';
-import 'package:piggy_flutter/screens/category/category_detail.dart';
-import 'package:piggy_flutter/screens/category/category_form.dart';
-import 'package:piggy_flutter/theme/piggy_app_theme.dart';
-import 'package:piggy_flutter/utils/adaptive_layout.dart';
-import 'package:piggy_flutter/widgets/common/common_drawer.dart';
-import 'package:piggy_flutter/widgets/common/message_placeholder.dart';
-import 'package:piggy_flutter/utils/common.dart';
-import 'package:piggy_flutter/widgets/liquid_glass_add_button.dart';
+import 'dart:async';
 
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:piggy_flutter/app/routes.dart';
+import 'package:piggy_flutter/blocs/categories/categories.dart';
+import 'package:piggy_flutter/design_system/design_system.dart';
+import 'package:piggy_flutter/models/category.dart';
+import 'package:piggy_flutter/screens/category/category_form.dart';
+import 'package:piggy_flutter/utils/common.dart';
+import 'package:piggy_flutter/widgets/adaptive_primary_action.dart';
+import 'package:piggy_flutter/widgets/tab_page.dart';
+
+/// The tenant's categories, driven by [CategoriesBloc].
 class CategoryListPage extends StatelessWidget {
-  const CategoryListPage({Key? key, required this.animationController})
-    : super(key: key);
+  const CategoryListPage({super.key, this.animationController});
+
+  /// Unused; kept so existing callers still compile.
   final AnimationController? animationController;
 
-  @override
-  Widget build(BuildContext context) {
-    final controlsSide = AdaptiveLayout.verticalControlsSide(context);
-    final useSideStrip =
-        controlsSide != null &&
-        AdaptiveLayout.sideStripWidth(context, controlsSide) >=
-            AdaptiveLayout.minSideStripWidth;
+  static final List<Category> _placeholderCategories = <Category>[
+    for (int index = 0; index < 6; index++)
+      Category(id: null, name: 'Category name'),
+  ];
 
-    Future<void> addCategory() async {
-      await Navigator.push(
-        context,
-        MaterialPageRoute<DismissDialogAction>(
-          builder: (BuildContext context) => CategoryFormPage(
-            title: 'Add Category',
-            categoriesBloc: BlocProvider.of<CategoriesBloc>(context),
-          ),
-          fullscreenDialog: true,
-        ),
-      );
-    }
+  static void _reload(BuildContext context) =>
+      context.read<CategoriesBloc>().add(CategoriesLoad());
 
-    final addCategoryButton = LiquidGlassAddButton(
-      tooltip: 'Add new category',
-      onPressed: addCategory,
+  static Future<void> _refresh(BuildContext context) {
+    final CategoriesBloc bloc = context.read<CategoriesBloc>();
+    final Future<void> settled = waitForState<CategoriesState>(
+      bloc.stream,
+      (CategoriesState state) =>
+          state is CategoriesLoaded || state is CategoriesNotLoaded,
     );
+    bloc.add(CategoriesLoad());
+    return settled;
+  }
 
-    return NeumorphicTheme(
-      themeMode: ThemeMode.light,
-      theme: const NeumorphicThemeData(
-        lightSource: LightSource.topLeft,
-        accentColor: NeumorphicColors.accent,
-        appBarTheme: NeumorphicAppBarThemeData(
-          buttonStyle: NeumorphicStyle(boxShape: NeumorphicBoxShape.circle()),
-          textStyle: TextStyle(color: Colors.black54),
-          iconTheme: IconThemeData(color: Colors.black54, size: 30),
+  Future<void> _addCategory(BuildContext context) async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute<DismissDialogAction>(
+        builder: (BuildContext context) => CategoryFormPage(
+          title: 'Add Category',
+          categoriesBloc: BlocProvider.of<CategoriesBloc>(context),
         ),
-        depth: 4,
-        intensity: 0.9,
-      ),
-      child: Container(
-        color: PiggyAppTheme.background,
-        child: Scaffold(
-          backgroundColor: Colors.transparent,
-          appBar: NeumorphicAppBar(title: const Text('Categories')),
-          body: Stack(
-            children: [
-              _categoryListBuilder(),
-              if (useSideStrip)
-                SideStripPortal(
-                  side: controlsSide,
-                  child: SizedBox(
-                    width: AdaptiveLayout.minSideStripWidth,
-                    height: double.infinity,
-                    child: SafeArea(
-                      child: Padding(
-                        padding: const EdgeInsets.only(top: 80),
-                        child: Align(
-                          alignment: Alignment.bottomCenter,
-                          child: addCategoryButton,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-            ],
-          ),
-          drawer: CommonDrawer(animationController: animationController),
-          floatingActionButton: useSideStrip ? null : addCategoryButton,
-        ),
+        fullscreenDialog: true,
       ),
     );
   }
 
-  Widget _categoryListBuilder() => BlocBuilder<CategoriesBloc, CategoriesState>(
-    builder: (BuildContext context, CategoriesState state) {
-      if (state is CategoriesLoaded) {
-        if (state.categories.isNotEmpty) {
-          final Iterable<Widget> categoryTiles = state.categories.map((
-            Category category,
-          ) {
-            return MergeSemantics(
-              child: ListTile(
-                leading: SizedBox(
-                  width: 40,
-                  height: 40,
-                  child: Center(
-                    child: NeumorphicIcon(
-                      getIconOrDefault(category.icon),
-                      size: 24,
-                      style: const NeumorphicStyle(
-                        shape: NeumorphicShape.convex,
-                        surfaceIntensity: 1.0,
-                      ),
-                    ),
-                  ),
+  @override
+  Widget build(BuildContext context) {
+    return AdaptivePrimaryAction(
+      action: PiggyAddButton(
+        tooltip: 'Add new category',
+        onPressed: () => unawaited(_addCategory(context)),
+      ),
+      builder: (BuildContext context, Widget? fab) =>
+          BlocBuilder<CategoriesBloc, CategoriesState>(
+            // Save outcomes are reported by the form; keep showing the list.
+            buildWhen: (CategoriesState previous, CategoriesState current) =>
+                current is! CategorySaved && current is! CategorySaveFailure,
+            builder: (BuildContext context, CategoriesState state) =>
+                PiggyScaffold(
+                  title: 'Categories',
+                  onRefresh: () => _refresh(context),
+                  floatingActionButton: fab,
+                  slivers: _body(context, state),
                 ),
-                title: Text(category.name!),
-                onTap: () async {
-                  await Navigator.of(context).push(
-                    MaterialPageRoute<CategoryDetailPage>(
-                      builder: (BuildContext context) => CategoryDetailPage(
-                        animationController: animationController,
-                        category: category,
-                        transactionRepository:
-                            RepositoryProvider.of<TransactionRepository>(
-                              context,
-                            ),
-                      ),
-                      fullscreenDialog: true,
-                    ),
-                  );
-                },
-              ),
-            );
-          });
-          return ListView(children: categoryTiles.toList());
-        } else {
-          return MessagePlaceholder();
-        }
+          ),
+    );
+  }
+
+  List<Widget> _body(BuildContext context, CategoriesState state) {
+    if (state is CategoriesLoaded) {
+      if (state.categories.isEmpty) {
+        return <Widget>[
+          SliverFillRemaining(
+            hasScrollBody: false,
+            child: PiggyEmptyState(
+              title: 'No categories yet',
+              message: 'Add a category to organise your transactions.',
+              icon: Icons.category_outlined,
+              actionLabel: 'Add category',
+              onAction: () => unawaited(_addCategory(context)),
+            ),
+          ),
+        ];
       }
-      return const Center(child: CircularProgressIndicator());
-    },
-  );
+      return <Widget>[
+        SliverToBoxAdapter(
+          child: PiggyEntrance(
+            child: PiggySection(
+              children: <Widget>[
+                for (final Category category in state.categories)
+                  CategoryListTile(category: category),
+              ],
+            ),
+          ),
+        ),
+      ];
+    }
+    if (state is CategoriesNotLoaded) {
+      return <Widget>[
+        SliverFillRemaining(
+          hasScrollBody: false,
+          child: PiggyErrorState(
+            message: 'Categories could not be loaded.',
+            onRetry: () => _reload(context),
+          ),
+        ),
+      ];
+    }
+    return <Widget>[
+      SliverToBoxAdapter(
+        child: PiggySkeleton(
+          child: PiggySection(
+            children: <Widget>[
+              for (final Category category in _placeholderCategories)
+                CategoryListTile(category: category),
+            ],
+          ),
+        ),
+      ),
+    ];
+  }
+}
+
+/// A category row with its stored FontAwesome icon; opens the category
+/// ledger.
+class CategoryListTile extends StatelessWidget {
+  const CategoryListTile({super.key, required this.category});
+
+  final Category category;
+
+  @override
+  Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
+    return MergeSemantics(
+      child: PiggyListTile(
+        leading: SizedBox(
+          width: 40,
+          height: 40,
+          child: Center(
+            child: Icon(
+              getIconOrDefault(category.icon),
+              size: 24,
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ),
+        title: Text(
+          category.name ?? '',
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
+        onTap: category.id == null
+            ? null
+            : () => context.push(
+                Routes.categoryDetail(category.id!),
+                extra: category,
+              ),
+      ),
+    );
+  }
 }

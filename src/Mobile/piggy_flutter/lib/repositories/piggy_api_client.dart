@@ -6,7 +6,7 @@ import 'package:piggy_flutter/utils/uidata.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class PiggyApiClient {
-  PiggyApiClient({required this.httpClient}) : assert(httpClient != null);
+  PiggyApiClient({required this.httpClient});
 
   static const String baseUrl = 'https://piggyvault.abhith.net';
 
@@ -40,7 +40,7 @@ class PiggyApiClient {
 
   Future<IsTenantAvailableResult> isTenantAvailable(String tenancyName) async {
     final tenantUrl = '$baseUrl/api/services/app/Account/IsTenantAvailable';
-    final response = await this.postAsync<dynamic>(tenantUrl, {
+    final response = await postAsync<dynamic>(tenantUrl, {
       "tenancyName": tenancyName,
     });
 
@@ -56,7 +56,7 @@ class PiggyApiClient {
     required String password,
   }) async {
     final loginUrl = '$baseUrl/api/TokenAuth/Authenticate';
-    final loginResult = await this.postAsync<dynamic>(loginUrl, {
+    final loginResult = await postAsync<dynamic>(loginUrl, {
       "usernameOrEmailAddress": usernameOrEmailAddress,
       "password": password,
       "rememberClient": true,
@@ -181,11 +181,13 @@ class PiggyApiClient {
       params += '&categoryId=${input.categoryId}';
     }
 
-    if (input.startDate != null && input.startDate.toString() != '')
+    if (input.startDate != null && input.startDate.toString() != '') {
       params += '&startDate=${input.startDate}';
+    }
 
-    if (input.endDate != null && input.endDate.toString() != '')
+    if (input.endDate != null && input.endDate.toString() != '') {
       params += '&endDate=${input.endDate}';
+    }
 
     final ApiResponse<dynamic> result = await getAsync<dynamic>(
       '$baseUrl/api/services/app/transaction/GetTransactions?$params',
@@ -333,7 +335,7 @@ class PiggyApiClient {
     var tenantId = prefs.getInt(UIData.tenantId);
     var url = Uri.parse(resourcePath);
 
-    var response = await this.httpClient.get(
+    var response = await httpClient.get(
       url,
       headers: {
         'Content-type': 'application/json',

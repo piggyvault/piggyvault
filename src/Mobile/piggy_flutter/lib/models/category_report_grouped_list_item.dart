@@ -1,7 +1,7 @@
 import 'models.dart';
 
 class CategoryReportGroupedListItem {
-  CategoryReportGroupedListItem({this.categoryIcon, this.categoryName}) {}
+  CategoryReportGroupedListItem({this.categoryIcon, this.categoryName});
 
   List<CategoryReportGroupedListItemAccount> accounts = [];
 

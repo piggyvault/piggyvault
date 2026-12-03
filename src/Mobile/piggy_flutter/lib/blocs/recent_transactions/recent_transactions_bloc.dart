@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:bloc/bloc.dart';
 import 'package:bloc_concurrency/bloc_concurrency.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:intl/intl.dart';
 import 'package:piggy_flutter/blocs/auth/auth.dart';
 import 'package:piggy_flutter/blocs/transaction/transaction.dart';
@@ -30,11 +29,7 @@ class RecentTransactionsBloc
     required this.authBloc,
     required this.transactionsBloc,
     required this.transactionDetailBloc,
-  }) : assert(transactionRepository != null),
-       assert(authBloc != null),
-       assert(transactionsBloc != null),
-       assert(transactionDetailBloc != null),
-       super(RecentTransactionsEmpty(null)) {
+  }) : super(const RecentTransactionsEmpty(null)) {
     on<RecentTransactionsEvent>((event, emit) async {
       if (event is FetchRecentTransactions) {
         emit(RecentTransactionsLoading(event.input));
@@ -69,8 +64,8 @@ class RecentTransactionsBloc
             GetTransactionsInput(
               type: 'tenant',
               accountId: null,
-              startDate: DateTime.now().add(Duration(days: -30)),
-              endDate: DateTime.now().add(Duration(days: 1)),
+              startDate: DateTime.now().add(const Duration(days: -30)),
+              endDate: DateTime.now().add(const Duration(days: 1)),
               groupBy: event.groupBy,
             ),
           );
@@ -95,8 +90,8 @@ class RecentTransactionsBloc
           emit(RecentTransactionsError(state.filters));
         }
       } else if (event is FilterRecentTransactions) {
-        if (this.state is RecentTransactionsLoaded) {
-          if (event.query == null || event.query == "") {
+        if (state is RecentTransactionsLoaded) {
+          if (event.query == "") {
             emit(
               RecentTransactionsLoaded(
                 allTransactions:
@@ -121,7 +116,7 @@ class RecentTransactionsBloc
             var filteredTransactionsResult = TransactionsResult(
               sections: transactionRepository.groupTransactions(
                 transactions: filteredTransactions,
-                groupBy: TransactionsGroupBy.Date,
+                groupBy: TransactionsGroupBy.date,
               ),
               transactions: filteredTransactions,
             );
@@ -148,9 +143,9 @@ class RecentTransactionsBloc
             input: GetTransactionsInput(
               type: 'tenant',
               accountId: null,
-              startDate: DateTime.now().add(Duration(days: -30)),
-              endDate: DateTime.now().add(Duration(days: 1)),
-              groupBy: TransactionsGroupBy.Date,
+              startDate: DateTime.now().add(const Duration(days: -30)),
+              endDate: DateTime.now().add(const Duration(days: 1)),
+              groupBy: TransactionsGroupBy.date,
             ),
           ),
         );
@@ -164,9 +159,9 @@ class RecentTransactionsBloc
             input: GetTransactionsInput(
               type: 'tenant',
               accountId: null,
-              startDate: DateTime.now().add(Duration(days: -30)),
-              endDate: DateTime.now().add(Duration(days: 1)),
-              groupBy: TransactionsGroupBy.Date,
+              startDate: DateTime.now().add(const Duration(days: -30)),
+              endDate: DateTime.now().add(const Duration(days: 1)),
+              groupBy: TransactionsGroupBy.date,
             ),
           ),
         );
@@ -182,9 +177,9 @@ class RecentTransactionsBloc
             input: GetTransactionsInput(
               type: 'tenant',
               accountId: null,
-              startDate: DateTime.now().add(Duration(days: -30)),
-              endDate: DateTime.now().add(Duration(days: 1)),
-              groupBy: TransactionsGroupBy.Date,
+              startDate: DateTime.now().add(const Duration(days: -30)),
+              endDate: DateTime.now().add(const Duration(days: 1)),
+              groupBy: TransactionsGroupBy.date,
             ),
           ),
         );

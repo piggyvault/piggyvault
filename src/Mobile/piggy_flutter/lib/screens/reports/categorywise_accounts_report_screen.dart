@@ -1,570 +1,186 @@
 import 'dart:async';
 
-import 'package:auto_size_text_plus/auto_size_text_plus.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:piggy_flutter/blocs/categorywise_accounts_report/bloc.dart';
+import 'package:piggy_flutter/design_system/design_system.dart';
 import 'package:piggy_flutter/models/models.dart';
 import 'package:piggy_flutter/repositories/repositories.dart';
-import 'package:piggy_flutter/theme/piggy_app_theme.dart';
-import 'package:piggy_flutter/widgets/common/calendar_popup_view.dart';
-import 'package:piggy_flutter/widgets/common/common.dart';
-import 'package:piggy_flutter/widgets/common/error_display_widget.dart';
-import 'package:piggy_flutter/widgets/common/loading_widget.dart';
+import 'package:piggy_flutter/widgets/tab_page.dart';
 
 import 'categorywise_accounts_list.dart';
 
+/// Expenses of the selected period grouped by category and account.
 class CategorywiseAccountsReportScreen extends StatefulWidget {
-  const CategorywiseAccountsReportScreen({
-    Key? key,
-    required this.animationController,
-  }) : super(key: key);
-
-  final AnimationController? animationController;
+  const CategorywiseAccountsReportScreen({super.key});
 
   @override
-  _CategorywiseAccountsReportScreenState createState() =>
+  State<CategorywiseAccountsReportScreen> createState() =>
       _CategorywiseAccountsReportScreenState();
 }
 
 class _CategorywiseAccountsReportScreenState
-    extends State<CategorywiseAccountsReportScreen>
-    with TickerProviderStateMixin {
-  late Animation<double> topBarAnimation;
-  late Animation<double> listAnimation;
+    extends State<CategorywiseAccountsReportScreen> {
+  static final DateFormat _dateFormat = DateFormat('dd, MMM yy');
 
-  final ScrollController scrollController = ScrollController();
-  double topBarOpacity = 0.0;
+  late final CategorywiseAccountsReportBloc _bloc =
+      CategorywiseAccountsReportBloc(
+        reportRepository: RepositoryProvider.of<ReportRepository>(context),
+      );
 
-  List<Widget> listViews = <Widget>[];
-
-  CategorywiseAccountsReportBloc? reportBloc;
-  DateTime endDate = DateTime.now();
-  DateTime startDate = DateTime.utc(DateTime.now().year, 1, 1);
+  DateTime _endDate = DateTime.now();
+  DateTime _startDate = DateTime.utc(DateTime.now().year, 1, 1);
 
   @override
   void initState() {
-    reportBloc = CategorywiseAccountsReportBloc(
-      reportRepository: RepositoryProvider.of<ReportRepository>(context),
-    );
-    reportBloc!.add(
-      CategorywiseAccountsReportLoad(
-        input: GetCategoryReportInput(startDate: startDate, endDate: endDate),
-      ),
-    );
-
-    topBarAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(
-        parent: widget.animationController!,
-        curve: Interval(0, 0.5, curve: Curves.fastOutSlowIn),
-      ),
-    );
-
-    listAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(
-        parent: widget.animationController!,
-        curve: Interval(0.5, 1.0, curve: Curves.fastOutSlowIn),
-      ),
-    );
-
-    scrollController.addListener(() {
-      if (scrollController.offset >= 24) {
-        if (topBarOpacity != 1.0) {
-          setState(() {
-            topBarOpacity = 1.0;
-          });
-        }
-      } else if (scrollController.offset <= 24 &&
-          scrollController.offset >= 0) {
-        if (topBarOpacity != scrollController.offset / 24) {
-          setState(() {
-            topBarOpacity = scrollController.offset / 24;
-          });
-        }
-      } else if (scrollController.offset <= 0) {
-        if (topBarOpacity != 0.0) {
-          setState(() {
-            topBarOpacity = 0.0;
-          });
-        }
-      }
-    });
-
     super.initState();
+    _reload();
+  }
+
+  @override
+  void dispose() {
+    unawaited(_bloc.close());
+    super.dispose();
+  }
+
+  void _reload() => _bloc.add(
+    CategorywiseAccountsReportLoad(
+      input: GetCategoryReportInput(startDate: _startDate, endDate: _endDate),
+    ),
+  );
+
+  Future<void> _refresh() {
+    final Future<void> settled = waitForState<CategorywiseAccountsReportState>(
+      _bloc.stream,
+      (CategorywiseAccountsReportState state) =>
+          state is! CategorywiseAccountsReportLoading,
+    );
+    _reload();
+    return settled;
+  }
+
+  Future<void> _chooseDateRange() async {
+    final DateTimeRange? range = await showDateRangePicker(
+      context: context,
+      firstDate: DateTime(2000),
+      lastDate: DateTime.now().add(const Duration(days: 365)),
+      initialDateRange: DateTimeRange(start: _startDate, end: _endDate),
+    );
+    if (range == null || !mounted) {
+      return;
+    }
+    setState(() {
+      _startDate = range.start;
+      _endDate = range.end;
+    });
+    _reload();
   }
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      color: PiggyAppTheme.background,
-      child: Scaffold(
-        backgroundColor: Colors.transparent,
-        body: Stack(children: <Widget>[getMainListViewUI(), getAppBarUI()]),
-      ),
+    return BlocBuilder<
+      CategorywiseAccountsReportBloc,
+      CategorywiseAccountsReportState
+    >(
+      bloc: _bloc,
+      builder: (BuildContext context, CategorywiseAccountsReportState state) =>
+          PiggyScaffold(
+            title: 'Categorywise Accounts',
+            largeTitle: false,
+            onRefresh: _refresh,
+            actions: <Widget>[
+              IconButton(
+                tooltip: 'Choose date range',
+                icon: const Icon(Icons.date_range),
+                onPressed: () => unawaited(_chooseDateRange()),
+              ),
+            ],
+            slivers: <Widget>[
+              SliverToBoxAdapter(child: _periodHeader(context)),
+              ..._body(context, state),
+            ],
+          ),
     );
   }
 
-  Future<bool> getData() async {
-    await Future<dynamic>.delayed(const Duration(milliseconds: 50));
-    return true;
-  }
-
-  Widget getMainListViewUI() {
-    return FutureBuilder<bool>(
-      future: getData(),
-      builder: (BuildContext context, AsyncSnapshot<bool> snapshot) {
-        if (!snapshot.hasData) {
-          return const SizedBox();
-        } else {
-          widget.animationController!.forward();
-          return AnimatedBuilder(
-            animation: widget.animationController!,
-            builder: (BuildContext context, Widget? child) {
-              return FadeTransition(
-                opacity: listAnimation,
-                child: Transform(
-                  transform: Matrix4.translationValues(
-                    0.0,
-                    30 * (1.0 - listAnimation.value),
-                    0.0,
-                  ),
-                  child: InkWell(
-                    splashColor: Colors.transparent,
-                    focusColor: Colors.transparent,
-                    highlightColor: Colors.transparent,
-                    hoverColor: Colors.transparent,
-                    onTap: () {
-                      FocusScope.of(context).requestFocus(FocusNode());
-                    },
-                    child: Padding(
-                      padding: EdgeInsets.only(
-                        top:
-                            AppBar().preferredSize.height +
-                            MediaQuery.paddingOf(context).top,
-                      ),
-                      child: Column(
-                        children: <Widget>[
-                          Expanded(
-                            child: NestedScrollView(
-                              controller: scrollController,
-                              headerSliverBuilder:
-                                  (
-                                    BuildContext context,
-                                    bool innerBoxIsScrolled,
-                                  ) {
-                                    return <Widget>[
-                                      SliverList(
-                                        delegate: SliverChildBuilderDelegate((
-                                          BuildContext context,
-                                          int index,
-                                        ) {
-                                          return Column(
-                                            children: <Widget>[getTimeDateUI()],
-                                          );
-                                        }, childCount: 1),
-                                      ),
-                                    ];
-                                  },
-                              body: Container(
-                                color: PiggyAppTheme.buildLightTheme()
-                                    .colorScheme
-                                    .surface,
-                                child:
-                                    BlocBuilder<
-                                      CategorywiseAccountsReportBloc,
-                                      CategorywiseAccountsReportState
-                                    >(
-                                      bloc: reportBloc,
-                                      builder:
-                                          (
-                                            BuildContext context,
-                                            CategorywiseAccountsReportState
-                                            state,
-                                          ) {
-                                            return SafeArea(
-                                              top: false,
-                                              bottom: false,
-                                              child: Column(
-                                                children: <Widget>[
-                                                  Expanded(
-                                                    child: Stack(
-                                                      children: <Widget>[
-                                                        // Fade in a loading screen when results are being fetched
-                                                        LoadingWidget(
-                                                          visible:
-                                                              state
-                                                                  is CategorywiseAccountsReportLoading,
-                                                        ),
-
-                                                        // TODO(abhith): no report item case
-                                                        // // Fade in an Empty Result screen if the search contained
-                                                        // // no items
-                                                        // EmptyResultWidget(
-                                                        //     visible: state
-                                                        //         is RecentTransactionsEmpty),
-
-                                                        // Fade in an error if something went wrong when fetching
-                                                        // the results
-                                                        ErrorDisplayWidget(
-                                                          visible:
-                                                              state
-                                                                  is CategorywiseAccountsReportError,
-                                                        ),
-
-                                                        // Fade in the Result if available
-                                                        CategorywiseAccountsList(
-                                                          items:
-                                                              state
-                                                                  is CategorywiseAccountsReportLoaded
-                                                              ? state.result
-                                                              : [],
-                                                        ),
-                                                      ],
-                                                    ),
-                                                  ),
-                                                ],
-                                              ),
-                                            );
-                                          },
-                                    ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              );
-            },
-          );
-        }
-      },
-    );
-  }
-
-  Widget getTimeDateUI() {
+  Widget _periodHeader(BuildContext context) {
+    final PiggyTokens tokens = PiggyTokens.of(context);
+    final ThemeData theme = Theme.of(context);
     return Padding(
-      padding: const EdgeInsets.only(left: 18, bottom: 16),
-      child: Row(
-        children: <Widget>[
-          Expanded(
-            child: Row(
-              children: <Widget>[
-                Material(
-                  color: Colors.transparent,
-                  child: InkWell(
-                    focusColor: Colors.transparent,
-                    highlightColor: Colors.transparent,
-                    hoverColor: Colors.transparent,
-                    splashColor: Colors.grey.withOpacity(0.2),
-                    borderRadius: const BorderRadius.all(Radius.circular(4.0)),
-                    onTap: () {
-                      FocusScope.of(context).requestFocus(FocusNode());
-                      showDemoDialog(context: context);
-                    },
-                    child: Padding(
-                      padding: const EdgeInsets.only(
-                        left: 8,
-                        right: 8,
-                        top: 4,
-                        bottom: 4,
-                      ),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text(
-                            'Choose date',
-                            style: TextStyle(
-                              fontWeight: FontWeight.w100,
-                              fontSize: 16,
-                              color: Colors.grey.withOpacity(0.8),
-                            ),
-                          ),
-                          const SizedBox(height: 8),
-                          Text(
-                            '${DateFormat("dd, MMM yy").format(startDate)} - ${DateFormat("dd, MMM yy").format(endDate)}',
-                            style: TextStyle(
-                              fontWeight: FontWeight.w100,
-                              fontSize: 16,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.only(right: 8),
-            child: Container(
-              width: 1,
-              height: 42,
-              color: Colors.grey.withOpacity(0.8),
-            ),
-          ),
-          Expanded(
-            child: Row(
-              children: <Widget>[
-                Material(
-                  color: Colors.transparent,
-                  child: InkWell(
-                    focusColor: Colors.transparent,
-                    highlightColor: Colors.transparent,
-                    hoverColor: Colors.transparent,
-                    splashColor: Colors.grey.withOpacity(0.2),
-                    borderRadius: const BorderRadius.all(Radius.circular(4.0)),
-                    onTap: () {
-                      FocusScope.of(context).requestFocus(FocusNode());
-                    },
-                    child: Padding(
-                      padding: const EdgeInsets.only(
-                        left: 8,
-                        right: 8,
-                        top: 4,
-                        bottom: 4,
-                      ),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text(
-                            'Transactions Type',
-                            style: TextStyle(
-                              fontWeight: FontWeight.w100,
-                              fontSize: 16,
-                              color: Colors.grey.withOpacity(0.8),
-                            ),
-                          ),
-                          const SizedBox(height: 8),
-                          Text(
-                            'Expense',
-                            style: TextStyle(
-                              fontWeight: FontWeight.w100,
-                              fontSize: 16,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
+      padding: EdgeInsets.fromLTRB(
+        tokens.spacing.xl,
+        tokens.spacing.l,
+        tokens.spacing.xl,
+        tokens.spacing.s,
+      ),
+      child: Text(
+        'Expenses · ${_dateFormat.format(_startDate)} – '
+        '${_dateFormat.format(_endDate)}',
+        style: theme.textTheme.titleSmall?.copyWith(
+          color: theme.colorScheme.onSurfaceVariant,
+        ),
       ),
     );
   }
 
-  Widget getFilterBarUI() {
-    return Stack(
-      children: <Widget>[
-        Positioned(
-          top: 0,
-          left: 0,
-          right: 0,
-          child: Container(
-            height: 24,
-            decoration: BoxDecoration(
-              color: PiggyAppTheme.buildLightTheme().colorScheme.surface,
-              boxShadow: <BoxShadow>[
-                BoxShadow(
-                  color: Colors.grey.withOpacity(0.2),
-                  offset: const Offset(0, -2),
-                  blurRadius: 8.0,
-                ),
-              ],
-            ),
+  List<Widget> _body(
+    BuildContext context,
+    CategorywiseAccountsReportState state,
+  ) {
+    final PiggyTokens tokens = PiggyTokens.of(context);
+    if (state is CategorywiseAccountsReportError) {
+      return <Widget>[
+        SliverFillRemaining(
+          hasScrollBody: false,
+          child: PiggyErrorState(
+            message: 'The report could not be loaded.',
+            onRetry: _reload,
           ),
         ),
-        Container(
-          color: PiggyAppTheme.buildLightTheme().colorScheme.surface,
-          child: Padding(
-            padding: const EdgeInsets.only(
-              left: 16,
-              right: 16,
-              top: 8,
-              bottom: 4,
-            ),
-            child: Row(
+      ];
+    }
+    if (state is! CategorywiseAccountsReportLoaded) {
+      return <Widget>[
+        SliverToBoxAdapter(
+          child: PiggySkeleton(
+            child: Column(
               children: <Widget>[
-                Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.only(left: 8, right: 8),
-                    child: Row(
-                      children: <Widget>[
-                        Padding(
-                          padding: const EdgeInsets.only(right: 8),
-                          child: Icon(
-                            Icons.date_range,
-                            color: PiggyAppTheme.grey,
-                            size: 18,
-                          ),
-                        ),
-                        Material(
-                          color: Colors.transparent,
-                          child: InkWell(
-                            focusColor: Colors.transparent,
-                            highlightColor: Colors.transparent,
-                            hoverColor: Colors.transparent,
-                            splashColor: Colors.grey.withOpacity(0.2),
-                            borderRadius: const BorderRadius.all(
-                              Radius.circular(4.0),
-                            ),
-                            onTap: () {
-                              FocusScope.of(context).requestFocus(FocusNode());
-                              showDemoDialog(context: context);
-                            },
-                            child: Padding(
-                              padding: const EdgeInsets.only(
-                                left: 8,
-                                right: 8,
-                                top: 4,
-                                bottom: 4,
-                              ),
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: <Widget>[
-                                  Text(
-                                    '${DateFormat("dd, MMM yy").format(startDate)} - ${DateFormat("dd, MMM yy").format(endDate)}',
-                                    textAlign: TextAlign.left,
-                                    style: TextStyle(
-                                      fontFamily: PiggyAppTheme.fontName,
-                                      fontWeight: FontWeight.normal,
-                                      fontSize: 18,
-                                      letterSpacing: -0.2,
-                                      color: PiggyAppTheme.darkerText,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-        const Positioned(top: 0, left: 0, right: 0, child: Divider(height: 1)),
-      ],
-    );
-  }
-
-  void showDemoDialog({required BuildContext context}) {
-    showDialog<dynamic>(
-      context: context,
-      builder: (BuildContext context) => CalendarPopupView(
-        barrierDismissible: true,
-        // minimumDate: DateTime.now(),
-        //  maximumDate: DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day + 10),
-        initialEndDate: endDate,
-        initialStartDate: startDate,
-        onApplyClick: (DateTime startData, DateTime endData) {
-          setState(() {
-            if (startData != null && endData != null) {
-              startDate = startData;
-              endDate = endData;
-            }
-          });
-          reportBloc!.add(
-            CategorywiseAccountsReportLoad(
-              input: GetCategoryReportInput(
-                startDate: startDate,
-                endDate: endDate,
-              ),
-            ),
-          );
-        },
-        onCancelClick: () {},
-      ),
-    );
-  }
-
-  Widget getAppBarUI() {
-    return Column(
-      children: <Widget>[
-        AnimatedBuilder(
-          animation: widget.animationController!,
-          builder: (BuildContext context, Widget? child) {
-            return FadeTransition(
-              opacity: topBarAnimation,
-              child: Transform(
-                transform: Matrix4.translationValues(
-                  0.0,
-                  30 * (1.0 - topBarAnimation.value),
-                  0.0,
-                ),
-                child: Container(
-                  decoration: BoxDecoration(
-                    color: PiggyAppTheme.white.withOpacity(topBarOpacity),
-                    borderRadius: const BorderRadius.only(
-                      bottomLeft: Radius.circular(32.0),
-                    ),
-                    boxShadow: <BoxShadow>[
-                      BoxShadow(
-                        color: PiggyAppTheme.grey.withOpacity(
-                          0.4 * topBarOpacity,
-                        ),
-                        offset: const Offset(1.1, 1.1),
-                        blurRadius: 10.0,
-                      ),
-                    ],
-                  ),
-                  child: Column(
+                for (int index = 0; index < 3; index++)
+                  const PiggySection(
+                    header: 'Category',
                     children: <Widget>[
-                      SizedBox(height: MediaQuery.paddingOf(context).top),
-                      Padding(
-                        padding: EdgeInsets.only(
-                          left: 16,
-                          right: 16,
-                          top: 16 - 8.0 * topBarOpacity,
-                          bottom: 12 - 8.0 * topBarOpacity,
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: <Widget>[
-                            Expanded(
-                              child: Padding(
-                                padding: const EdgeInsets.all(8.0),
-                                child: FittedBox(
-                                  fit: BoxFit.scaleDown,
-                                  alignment: Alignment.centerLeft,
-                                  child: AutoSizeText(
-                                    'Categorywise Accounts',
-                                    textAlign: TextAlign.left,
-                                    style: TextStyle(
-                                      fontFamily: PiggyAppTheme.fontName,
-                                      fontWeight: FontWeight.w700,
-                                      fontSize: 22 + 6 - 6 * topBarOpacity,
-                                      letterSpacing: 1.2,
-                                      color: PiggyAppTheme.darkerText,
-                                    ),
-                                    maxLines: 1,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
+                      PiggyListTile(
+                        title: Text('Account name'),
+                        trailing: Text('0,000.00'),
                       ),
                     ],
                   ),
-                ),
-              ),
-            );
-          },
+              ],
+            ),
+          ),
         ),
-      ],
-    );
+      ];
+    }
+    if (state.result.isEmpty) {
+      return const <Widget>[
+        SliverFillRemaining(
+          hasScrollBody: false,
+          child: PiggyEmptyState(
+            title: 'Nothing to report',
+            message: 'No expenses were recorded in this period.',
+            icon: Icons.insights_outlined,
+          ),
+        ),
+      ];
+    }
+    return <Widget>[
+      SliverPadding(
+        padding: EdgeInsets.only(bottom: tokens.spacing.l),
+        sliver: SliverToBoxAdapter(
+          child: CategorywiseAccountsList(items: state.result),
+        ),
+      ),
+    ];
   }
 }

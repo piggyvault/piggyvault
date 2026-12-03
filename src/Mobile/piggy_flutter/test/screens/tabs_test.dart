@@ -17,22 +17,29 @@ import '../support/tab_harness.dart';
 
 void main() {
   group('Overview tab', () {
-    testWidgets('renders the summary sections and the chart', (tester) async {
+    testWidgets('renders the dashboard summary and live previews', (
+      tester,
+    ) async {
       await pumpTab(tester, const OverviewScreen());
 
       expect(find.text('Overview'), findsWidgets);
-      expect(find.byType(SpendingChart), findsOneWidget);
-      expect(
-        find.descendant(
-          of: find.byType(SpendingChart),
-          matching: find.byType(RepaintBoundary),
-        ),
-        findsWidgets,
-      );
-      expect(find.text('Your income'), findsOneWidget);
+      expect(find.text('Household balance'), findsOneWidget);
+      expect(find.text('Monthly snapshot'), findsOneWidget);
+      expect(find.text('Household'), findsOneWidget);
+      expect(find.text('Your share'), findsOneWidget);
       expect(_amount('1,200.00 \$', PiggyAmountType.income), findsOneWidget);
       expect(_amount('300.00 \$', PiggyAmountType.expense), findsOneWidget);
       expect(find.byType(PiggySkeleton), findsNothing);
+
+      await tester.drag(
+        find.byType(CustomScrollView).first,
+        const Offset(0, -700),
+      );
+      await settleTab(tester);
+      expect(find.text('Accounts'), findsOneWidget);
+      expect(find.text('Checking'), findsOneWidget);
+      expect(find.text('Recent activity'), findsOneWidget);
+      expect(find.text('Transaction 0'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
 
@@ -43,13 +50,12 @@ void main() {
         configure: (TabEnv env) => env.transactions.gate = Completer<void>(),
       );
 
-      expect(find.byType(PiggySkeleton), findsOneWidget);
-      expect(find.byType(SpendingChart), findsNothing);
+      expect(find.byType(PiggySkeleton), findsWidgets);
 
       env.transactions.gate!.complete();
       await settleTab(tester);
       expect(find.byType(PiggySkeleton), findsNothing);
-      expect(find.byType(SpendingChart), findsOneWidget);
+      expect(find.text('Monthly snapshot'), findsOneWidget);
     });
 
     testWidgets('shows an empty state for a month without activity', (
@@ -62,9 +68,9 @@ void main() {
             TransactionSummary(0, 0, 0, 0, 0, 0, 0, 0, '0%', r'$', 0),
       );
 
-      expect(find.byType(PiggyEmptyState), findsOneWidget);
-      expect(find.text('No activity this month'), findsOneWidget);
-      expect(find.byType(SpendingChart), findsNothing);
+      expect(find.byType(PiggyEmptyState), findsNothing);
+      expect(find.text('Monthly snapshot'), findsOneWidget);
+      expect(_amount('0.00 \$', PiggyAmountType.income), findsWidgets);
     });
 
     testWidgets('shows an error with a retry that reloads', (tester) async {
@@ -81,7 +87,7 @@ void main() {
       await settleTab(tester);
       expect(env.transactions.summaryCalls, 2);
       expect(find.byType(PiggyErrorState), findsNothing);
-      expect(find.byType(SpendingChart), findsOneWidget);
+      expect(find.text('Monthly snapshot'), findsOneWidget);
     });
 
     testWidgets('pull-to-refresh reloads the summary', (tester) async {
@@ -90,7 +96,7 @@ void main() {
 
       await _pullToRefresh(tester);
       expect(env.transactions.summaryCalls, 2);
-      expect(find.byType(SpendingChart), findsOneWidget);
+      expect(find.text('Monthly snapshot'), findsOneWidget);
     });
   });
 

@@ -353,12 +353,10 @@ class PiggySegmentedControl<T> extends StatelessWidget {
   }
 }
 
-/// Pill-shaped search field for lists and pickers.
+/// Pill-shaped glass search field for lists and pickers.
 ///
-/// The whole pill is the text field's hit area (at least 48 high, so it meets
-/// the Android tap-target guideline); clear and cancel live in the suffix and
-/// carry tooltips.
-class PiggySearchBar extends StatefulWidget {
+/// Uses the package search control while preserving Piggy's app-level API.
+class PiggySearchBar extends StatelessWidget {
   const PiggySearchBar({
     super.key,
     this.controller,
@@ -382,130 +380,27 @@ class PiggySearchBar extends StatefulWidget {
   static const double minHeight = 48;
 
   @override
-  State<PiggySearchBar> createState() => _PiggySearchBarState();
-}
-
-class _PiggySearchBarState extends State<PiggySearchBar> {
-  TextEditingController? _ownController;
-  FocusNode? _ownFocusNode;
-
-  TextEditingController get _controller =>
-      widget.controller ?? (_ownController ??= TextEditingController());
-
-  FocusNode get _focusNode =>
-      widget.focusNode ?? (_ownFocusNode ??= FocusNode());
-
-  @override
-  void initState() {
-    super.initState();
-    _controller.addListener(_rebuild);
-    _focusNode.addListener(_rebuild);
-  }
-
-  @override
-  void didUpdateWidget(PiggySearchBar oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (oldWidget.controller != widget.controller) {
-      (oldWidget.controller ?? _ownController)?.removeListener(_rebuild);
-      _controller.addListener(_rebuild);
-    }
-    if (oldWidget.focusNode != widget.focusNode) {
-      (oldWidget.focusNode ?? _ownFocusNode)?.removeListener(_rebuild);
-      _focusNode.addListener(_rebuild);
-    }
-  }
-
-  @override
-  void dispose() {
-    _controller.removeListener(_rebuild);
-    _focusNode.removeListener(_rebuild);
-    _ownController?.dispose();
-    _ownFocusNode?.dispose();
-    super.dispose();
-  }
-
-  void _rebuild() {
-    if (mounted) {
-      setState(() {});
-    }
-  }
-
-  void _handleClear() {
-    _controller.clear();
-    widget.onChanged?.call('');
-  }
-
-  void _handleCancel() {
-    _controller.clear();
-    _focusNode.unfocus();
-    widget.onCancel?.call();
-    widget.onChanged?.call('');
-  }
-
-  @override
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
     final ColorScheme colors = theme.colorScheme;
-    final PiggyTokens tokens = PiggyTokens.of(context);
-    final BorderRadius radius = BorderRadius.circular(tokens.radii.pill);
-    final bool hasText = _controller.text.isNotEmpty;
-    final bool showCancel = widget.onCancel != null && _focusNode.hasFocus;
-
-    final List<Widget> suffix = <Widget>[
-      if (hasText)
-        IconButton(
-          tooltip: MaterialLocalizations.of(context).deleteButtonTooltip,
-          icon: const Icon(Icons.cancel),
-          color: colors.onSurfaceVariant,
-          onPressed: _handleClear,
-        ),
-      if (showCancel)
-        IconButton(
-          tooltip: MaterialLocalizations.of(context).cancelButtonLabel,
-          icon: const Icon(Icons.close),
-          color: colors.onSurfaceVariant,
-          onPressed: _handleCancel,
-        ),
-    ];
-
-    return TextField(
-      controller: _controller,
-      focusNode: _focusNode,
-      autofocus: widget.autofocus,
-      onChanged: widget.onChanged,
-      onSubmitted: widget.onSubmitted,
-      textInputAction: TextInputAction.search,
-      style: theme.textTheme.bodyLarge?.copyWith(color: colors.onSurface),
-      decoration: InputDecoration(
-        hintText: widget.placeholder,
-        hintStyle: theme.textTheme.bodyLarge?.copyWith(
-          color: colors.onSurfaceVariant,
-        ),
-        filled: true,
-        fillColor: tokens.surfaceMuted,
-        isDense: true,
-        constraints: const BoxConstraints(minHeight: PiggySearchBar.minHeight),
-        contentPadding: EdgeInsets.symmetric(
-          horizontal: tokens.spacing.l,
-          vertical: tokens.spacing.m,
-        ),
-        prefixIcon: Icon(Icons.search, color: colors.onSurfaceVariant),
-        suffixIcon: suffix.isEmpty
-            ? null
-            : Row(mainAxisSize: MainAxisSize.min, children: suffix),
-        border: OutlineInputBorder(
-          borderRadius: radius,
-          borderSide: BorderSide.none,
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: radius,
-          borderSide: BorderSide.none,
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: radius,
-          borderSide: BorderSide(color: colors.primary, width: 1.5),
-        ),
+    return GlassSearchBar(
+      controller: controller,
+      focusNode: focusNode,
+      placeholder: placeholder,
+      onChanged: onChanged,
+      onSubmitted: onSubmitted,
+      onCancel: onCancel,
+      showsCancelButton: onCancel != null,
+      autofocus: autofocus,
+      height: minHeight,
+      searchIconColor: colors.onSurfaceVariant,
+      clearIconColor: colors.onSurfaceVariant,
+      cancelButtonColor: colors.onSurfaceVariant,
+      textStyle: theme.textTheme.bodyLarge?.copyWith(color: colors.onSurface),
+      placeholderStyle: theme.textTheme.bodyLarge?.copyWith(
+        color: colors.onSurfaceVariant,
       ),
+      useOwnLayer: true,
     );
   }
 }

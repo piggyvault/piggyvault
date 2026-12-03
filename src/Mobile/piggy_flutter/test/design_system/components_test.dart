@@ -190,6 +190,44 @@ void main() {
     });
   }
 
+  testWidgets('PiggySearchBar uses GlassSearchBar and reports input changes', (
+    WidgetTester tester,
+  ) async {
+    final SemanticsHandle semantics = tester.ensureSemantics();
+    String? query;
+    bool canceled = false;
+    await tester.pumpWidget(
+      _host(
+        PiggySearchBar(
+          onChanged: (String value) => query = value,
+          onCancel: () => canceled = true,
+        ),
+      ),
+    );
+
+    expect(find.byType(GlassSearchBar), findsOneWidget);
+    expect(
+      tester.widget<GlassSearchBar>(find.byType(GlassSearchBar)).height,
+      PiggySearchBar.minHeight,
+    );
+
+    await tester.enterText(find.byType(EditableText), 'budget');
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(query, 'budget');
+    expect(find.byIcon(CupertinoIcons.clear_circled_solid), findsOneWidget);
+    expect(find.byType(GlassButton), findsOneWidget);
+
+    tester.semantics.tap(find.semantics.byLabel('Clear'));
+    await tester.pump();
+    expect(query, '');
+
+    tester.semantics.tap(find.semantics.byLabel('Cancel'));
+    await tester.pump();
+    expect(canceled, isTrue);
+    expect(query, '');
+    semantics.dispose();
+  });
+
   test('PiggyAmountText.typeForValue maps signs', () {
     expect(PiggyAmountText.typeForValue(5), PiggyAmountType.income);
     expect(PiggyAmountText.typeForValue(-5), PiggyAmountType.expense);

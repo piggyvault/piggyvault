@@ -1,5 +1,4 @@
 import 'package:equatable/equatable.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:piggy_flutter/models/models.dart';
 
 abstract class TransactionCommentsState extends Equatable {
@@ -14,7 +13,7 @@ class TransactionCommentsLoading extends TransactionCommentsState {
 class TransactionCommentsLoaded extends TransactionCommentsState {
   final List<TransactionComment> comments;
 
-  TransactionCommentsLoaded({required this.comments});
+  const TransactionCommentsLoaded({required this.comments});
 
   @override
   List<Object> get props => [comments];
@@ -23,7 +22,7 @@ class TransactionCommentsLoaded extends TransactionCommentsState {
 class TransactionCommentsError extends TransactionCommentsState {
   final String errorMessage;
 
-  TransactionCommentsError({required this.errorMessage});
+  const TransactionCommentsError({required this.errorMessage});
 
   @override
   String toString() => 'TransactionCommentsError { error: $errorMessage }';

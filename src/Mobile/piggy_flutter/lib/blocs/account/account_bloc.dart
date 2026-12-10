@@ -14,7 +14,7 @@ class AccountBloc extends Bloc<AccountEvent, AccountState> {
     required this.accountRepository,
     required this.transactionsBloc,
     required this.transactionDetailBloc,
-  }) : super(AccountEmpty(null)) {
+  }) : super(const AccountEmpty(null)) {
     on<AccountEvent>((event, emit) async {
       if (event is FetchAccount) {
         emit(AccountLoading(event.accountId));

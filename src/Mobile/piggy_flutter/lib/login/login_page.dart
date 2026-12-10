@@ -1,21 +1,19 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:piggy_flutter/blocs/auth/auth.dart';
+import 'package:piggy_flutter/design_system/design_system.dart';
 import 'package:piggy_flutter/login/login.dart';
-import 'package:piggy_flutter/login/login_bloc.dart';
 import 'package:piggy_flutter/repositories/repositories.dart';
 
 class LoginPage extends StatelessWidget {
   final UserRepository userRepository;
 
-  LoginPage({Key? key, required this.userRepository})
-    : assert(userRepository != null),
-      super(key: key);
+  const LoginPage({super.key, required this.userRepository});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: PiggyTokens.of(context).canvas,
       body: BlocProvider(
         create: (context) {
           return LoginBloc(
@@ -23,7 +21,7 @@ class LoginPage extends StatelessWidget {
             userRepository: userRepository,
           );
         },
-        child: LoginForm(),
+        child: const LoginForm(),
       ),
     );
   }

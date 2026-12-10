@@ -1,10 +1,16 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:piggy_flutter/design_system/design_system.dart';
 import 'package:piggy_flutter/login/login.dart';
 import 'package:piggy_flutter/utils/uidata.dart';
-import 'package:piggy_flutter/widgets/primary_color_override.dart';
+import 'package:piggy_flutter/widgets/auth_hero.dart';
 
 class LoginForm extends StatefulWidget {
+  const LoginForm({super.key});
+
+  /// Keeps the form readable on tablets and in landscape.
+  static const double maxWidth = 420;
+
   @override
   State<LoginForm> createState() => _LoginFormState();
 }
@@ -15,166 +21,126 @@ class _LoginFormState extends State<LoginForm> {
   final _tenancyNameController = TextEditingController();
 
   @override
-  Widget build(BuildContext context) {
-    _onLoginButtonPressed() {
-      BlocProvider.of<LoginBloc>(context).add(
-        LoginButtonPressed(
-          tenancyName: _tenancyNameController.text.trim(),
-          username: _usernameController.text.trim(),
-          password: _passwordController.text,
-        ),
-      );
-    }
+  void dispose() {
+    _usernameController.dispose();
+    _passwordController.dispose();
+    _tenancyNameController.dispose();
+    super.dispose();
+  }
 
+  void _onLoginButtonPressed() {
+    BlocProvider.of<LoginBloc>(context).add(
+      LoginButtonPressed(
+        tenancyName: _tenancyNameController.text.trim(),
+        username: _usernameController.text.trim(),
+        password: _passwordController.text,
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final PiggyTokens tokens = PiggyTokens.of(context);
     return BlocListener<LoginBloc, LoginState>(
       listener: (context, state) {
         if (state is LoginFailure) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text('${state.errorMessage}'),
-              backgroundColor: Colors.red,
-            ),
+          PiggyToast.show(
+            context,
+            message: state.errorMessage,
+            type: PiggyToastType.error,
           );
         }
       },
       child: BlocBuilder<LoginBloc, LoginState>(
         builder: (context, state) {
-          return Center(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: <Widget>[
-                Column(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: <Widget>[
-                    logo,
-                    SizedBox(height: 30.0),
-                    Text(
-                      "Welcome to ${UIData.appName}",
-                      style: TextStyle(
-                        fontWeight: FontWeight.w700,
-                        color: Colors.green,
-                      ),
+          final bool loading = state is LoginLoading;
+          return AuthBackdrop(
+            child: SafeArea(
+              child: Center(
+                child: SingleChildScrollView(
+                  padding: EdgeInsets.all(tokens.spacing.xl),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(
+                      maxWidth: LoginForm.maxWidth,
                     ),
-                    SizedBox(height: 5.0),
-                    Text(
-                      "Sign in to continue",
-                      style: TextStyle(color: Colors.grey),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: <Widget>[
+                        const AuthHero(
+                          subtitle:
+                              'Welcome to ${UIData.appName}. '
+                              'Sign in to continue',
+                        ),
+                        SizedBox(height: tokens.spacing.xxl),
+                        PiggyCard(
+                          padding: EdgeInsets.all(tokens.spacing.xl),
+                          child: AutofillGroup(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: <Widget>[
+                                PiggyTextField(
+                                  controller: _tenancyNameController,
+                                  label: 'Family',
+                                  hint: 'Enter your family name',
+                                  prefixIcon: Icons.family_restroom,
+                                  keyboardType: TextInputType.emailAddress,
+                                  textInputAction: TextInputAction.next,
+                                  enabled: !loading,
+                                ),
+                                SizedBox(height: tokens.spacing.l),
+                                PiggyTextField(
+                                  controller: _usernameController,
+                                  label: 'Username',
+                                  hint: 'Enter your username',
+                                  prefixIcon: Icons.person_outline,
+                                  keyboardType: TextInputType.emailAddress,
+                                  textInputAction: TextInputAction.next,
+                                  enabled: !loading,
+                                ),
+                                SizedBox(height: tokens.spacing.l),
+                                PiggyTextField(
+                                  controller: _passwordController,
+                                  label: 'Password',
+                                  hint: 'Enter your password',
+                                  prefixIcon: Icons.lock_outline,
+                                  obscureText: true,
+                                  textInputAction: TextInputAction.done,
+                                  enabled: !loading,
+                                  onSubmitted: (_) {
+                                    if (!loading) {
+                                      _onLoginButtonPressed();
+                                    }
+                                  },
+                                ),
+                                SizedBox(height: tokens.spacing.xl),
+                                PiggyButton(
+                                  onPressed: loading
+                                      ? null
+                                      : _onLoginButtonPressed,
+                                  label: 'Sign in',
+                                  expand: true,
+                                  child: loading
+                                      ? const SizedBox.square(
+                                          dimension: 20,
+                                          child: CircularProgressIndicator(
+                                            strokeWidth: 2,
+                                          ),
+                                        )
+                                      : const Text('Sign in'),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
-                  ],
-                ),
-                Container(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.spaceAround,
-                    mainAxisSize: MainAxisSize.min,
-                    children: <Widget>[
-                      familyField(),
-                      usernameField(),
-                      passwordField(),
-                      SizedBox(height: 30.0),
-                      Container(
-                        padding: EdgeInsets.symmetric(
-                          vertical: 0.0,
-                          horizontal: 30.0,
-                        ),
-                        width: double.infinity,
-                        child: ElevatedButton(
-                          child: Text(
-                            "SIGN IN",
-                            style: TextStyle(color: Colors.white),
-                          ),
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.green,
-                            padding: EdgeInsets.all(12.0),
-                            shape: StadiumBorder(),
-                          ),
-                          onPressed: state is! LoginLoading
-                              ? _onLoginButtonPressed
-                              : null,
-                        ),
-                      ),
-                      Container(
-                        child: state is LoginLoading
-                            ? CircularProgressIndicator()
-                            : null,
-                      ),
-                      SizedBox(height: 5.0),
-                      //        Text(
-                      //          "SIGN UP FOR AN ACCOUNT",
-                      //          style: TextStyle(color: Colors.grey),
-                      //        ),
-                    ],
                   ),
                 ),
-              ],
+              ),
             ),
           );
         },
-      ),
-    );
-  }
-
-  final logo = Hero(
-    tag: 'hero',
-    child: CircleAvatar(
-      backgroundColor: Colors.transparent,
-      radius: 48.0,
-      child: Image.asset('graphics/logo.png'),
-    ),
-  );
-
-  Widget familyField() {
-    return PrimaryColorOverride(
-      child: Container(
-        padding: EdgeInsets.symmetric(vertical: 16.0, horizontal: 30.0),
-        child: TextFormField(
-          maxLines: 1,
-          controller: _tenancyNameController,
-          decoration: InputDecoration(
-            hintText: "Enter your family name",
-            labelText: "Family",
-            // errorText: snapshot.error,
-          ),
-          // onChanged: _bloc.changeTenancyName,
-          keyboardType: TextInputType.emailAddress,
-        ),
-      ),
-    );
-  }
-
-  Widget usernameField() {
-    return PrimaryColorOverride(
-      child: Container(
-        padding: EdgeInsets.symmetric(vertical: 0.0, horizontal: 30.0),
-        child: TextField(
-          maxLines: 1,
-          controller: _usernameController,
-          decoration: InputDecoration(
-            hintText: "Enter your username",
-            labelText: "Username",
-            // errorText: snapshot.error,
-          ),
-          // onChanged: _bloc.changeUsernameOrEmailAddress,
-          keyboardType: TextInputType.emailAddress,
-        ),
-      ),
-    );
-  }
-
-  Widget passwordField() {
-    return PrimaryColorOverride(
-      child: Container(
-        padding: EdgeInsets.symmetric(vertical: 0.0, horizontal: 30.0),
-        child: TextField(
-          maxLines: 1,
-          controller: _passwordController,
-          obscureText: true,
-          decoration: InputDecoration(
-            hintText: "Enter your password",
-            labelText: "Password",
-            // errorText: snapshot.error,
-          ),
-          // onChanged: _bloc.changePassword,
-        ),
       ),
     );
   }

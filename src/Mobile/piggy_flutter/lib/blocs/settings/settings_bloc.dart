@@ -1,8 +1,5 @@
-import 'dart:async';
-
 import 'package:bloc/bloc.dart';
 import 'package:bloc_concurrency/bloc_concurrency.dart';
-import 'package:piggy_flutter/models/user_settings.dart';
 import 'package:piggy_flutter/repositories/repositories.dart';
 
 import './bloc.dart';

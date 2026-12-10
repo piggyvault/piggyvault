@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:ui';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:piggy_flutter/intro_views/Constants/constants.dart';
 import 'package:piggy_flutter/intro_views/Models/slide_update_model.dart';
 

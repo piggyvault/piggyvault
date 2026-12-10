@@ -52,6 +52,9 @@ class TransactionSummaryBloc
         add(RefreshTransactionSummary());
       }
     });
+    if (authBloc.state is AuthAuthenticated) {
+      add(RefreshTransactionSummary());
+    }
 
     transactionBlocSubscription = transactionsBloc.stream.listen((state) {
       if (state is TransactionSaved) {

@@ -1,5 +1,4 @@
 import 'package:equatable/equatable.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:piggy_flutter/models/models.dart';
 
 abstract class AccountState extends Equatable {
@@ -12,11 +11,11 @@ abstract class AccountState extends Equatable {
 }
 
 class AccountEmpty extends AccountState {
-  AccountEmpty(String? accountId) : super(accountId);
+  const AccountEmpty(super.accountId);
 }
 
 class AccountLoading extends AccountState {
-  AccountLoading(String accountId) : super(accountId);
+  const AccountLoading(String super.accountId);
 }
 
 class AccountLoaded extends AccountState {
@@ -26,5 +25,5 @@ class AccountLoaded extends AccountState {
 }
 
 class AccountFetchError extends AccountState {
-  AccountFetchError(String accountId) : super(accountId);
+  const AccountFetchError(String super.accountId);
 }

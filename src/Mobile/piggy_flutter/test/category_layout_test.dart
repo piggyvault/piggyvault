@@ -1,21 +1,19 @@
 // ignore: deprecated_member_use
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_neumorphic_plus/flutter_neumorphic.dart'
-    show NeumorphicIcon;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:piggy_flutter/blocs/auth/auth_bloc.dart';
 import 'package:piggy_flutter/blocs/categories/categories.dart';
+import 'package:piggy_flutter/design_system/design_system.dart';
 import 'package:piggy_flutter/models/category.dart';
 import 'package:piggy_flutter/repositories/category_repository.dart';
 import 'package:piggy_flutter/repositories/user_repository.dart';
 import 'package:piggy_flutter/screens/category/category_form.dart';
 import 'package:piggy_flutter/screens/category/category_list.dart';
-import 'package:piggy_flutter/theme/piggy_app_theme.dart';
 import 'package:piggy_flutter/utils/adaptive_layout.dart';
 
 void main() {
-  testWidgets('category list uses the app background and aligned row icon', (
+  testWidgets('category list uses the token canvas and aligned row icon', (
     tester,
   ) async {
     _setViewport(tester, const Size(400, 800));
@@ -31,16 +29,21 @@ void main() {
     expect(
       find.byWidgetPredicate(
         (widget) =>
-            widget is Container && widget.color == PiggyAppTheme.background,
+            widget is Scaffold &&
+            widget.backgroundColor == PiggyTokens.light.canvas,
       ),
       findsOneWidget,
     );
-    expect(find.byType(NeumorphicIcon), findsOneWidget);
+    final rowIcon = find.descendant(
+      of: find.byType(ListTile),
+      matching: find.byType(Icon),
+    );
+    expect(rowIcon, findsOneWidget);
 
-    final icon = tester.widget<NeumorphicIcon>(find.byType(NeumorphicIcon));
+    final icon = tester.widget<Icon>(rowIcon);
     expect(icon.size, 24);
     expect(
-      tester.getRect(find.byType(NeumorphicIcon)).center.dy,
+      tester.getRect(rowIcon).center.dy,
       closeTo(tester.getRect(find.text('Groceries')).center.dy, 1),
     );
   });
@@ -138,7 +141,8 @@ void main() {
         of: find.byType(CategoryFormPage),
         matching: find.byWidgetPredicate(
           (widget) =>
-              widget is Container && widget.color == PiggyAppTheme.background,
+              widget is Scaffold &&
+              widget.backgroundColor == PiggyTokens.light.canvas,
         ),
       ),
       findsOneWidget,
@@ -147,6 +151,7 @@ void main() {
     final iconPicker = find.byKey(const Key('category-icon-picker-control'));
     final categoryName = find.byType(TextField);
     expect(iconPicker, findsOneWidget);
+    expect(categoryName, findsOneWidget);
     expect(
       tester.getSize(iconPicker).height,
       closeTo(tester.getSize(categoryName).height, 1),
@@ -181,7 +186,10 @@ Widget _categoryApp(
     child: AdaptiveFrame(
       child: BlocProvider<CategoriesBloc>.value(
         value: bloc,
-        child: MaterialApp(home: CategoryListPage(animationController: null)),
+        child: const MaterialApp(
+          localizationsDelegates: GlobalMaterialLocalizations.delegates,
+          home: CategoryListPage(),
+        ),
       ),
     ),
   );

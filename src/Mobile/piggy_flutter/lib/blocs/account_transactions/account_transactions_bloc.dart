@@ -18,7 +18,7 @@ class AccountTransactionsBloc
   AccountTransactionsBloc({
     required this.transactionRepository,
     required this.transactionBloc,
-  }) : super(AccountTransactionsEmpty(null)) {
+  }) : super(const AccountTransactionsEmpty(null)) {
     on<AccountTransactionsEvent>((event, emit) async {
       if (event is FetchAccountTransactions) {
         emit(AccountTransactionsLoading(event.input));
@@ -66,7 +66,7 @@ class AccountTransactionsBloc
             var filteredTransactionsResult = TransactionsResult(
               sections: transactionRepository.groupTransactions(
                 transactions: filteredTransactions,
-                groupBy: TransactionsGroupBy.Date,
+                groupBy: TransactionsGroupBy.date,
               ),
               transactions: filteredTransactions,
             );

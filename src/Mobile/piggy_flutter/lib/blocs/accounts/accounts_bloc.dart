@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:bloc/bloc.dart';
 import 'package:bloc_concurrency/bloc_concurrency.dart';
-import 'package:flutter/cupertino.dart';
 
 import 'package:piggy_flutter/blocs/accounts/accounts.dart';
 import 'package:piggy_flutter/blocs/auth/auth.dart';
@@ -17,11 +16,7 @@ class AccountsBloc extends Bloc<AccountsEvent, AccountsState> {
     required this.authBloc,
     required this.transactionsBloc,
     required this.transactionDetailBloc,
-  }) : assert(accountRepository != null),
-       assert(authBloc != null),
-       assert(transactionsBloc != null),
-       assert(transactionDetailBloc != null),
-       super(AccountsLoading()) {
+  }) : super(AccountsLoading()) {
     on<AccountsEvent>((event, emit) async {
       if (event is LoadAccounts) {
         await _mapLoadAccountsToState(emit);
@@ -32,6 +27,9 @@ class AccountsBloc extends Bloc<AccountsEvent, AccountsState> {
         add(LoadAccounts());
       }
     });
+    if (authBloc.state is AuthAuthenticated) {
+      add(LoadAccounts());
+    }
 
     transactionBlocSubscription = transactionsBloc.stream.listen((state) {
       if (state is TransactionSaved) {
@@ -67,7 +65,7 @@ class AccountsBloc extends Bloc<AccountsEvent, AccountsState> {
         AccountsLoaded(allAccounts.userAccounts, allAccounts.familyAccounts),
       );
     } catch (e) {
-      AccountsNotLoaded();
+      emit(AccountsNotLoaded());
     }
   }
 

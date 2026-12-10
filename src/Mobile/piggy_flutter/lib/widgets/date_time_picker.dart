@@ -1,18 +1,19 @@
 import 'dart:async';
 
 import 'package:intl/intl.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:piggy_flutter/design_system/design_system.dart';
 import 'package:piggy_flutter/widgets/input_dropdown.dart';
 
 class DateTimePicker extends StatelessWidget {
   const DateTimePicker({
-    Key? key,
+    super.key,
     this.labelText,
     this.selectedDate,
     this.selectedTime,
     this.selectDate,
     this.selectTime,
-  }) : super(key: key);
+  });
 
   final String? labelText;
   final DateTime? selectedDate;
@@ -21,11 +22,12 @@ class DateTimePicker extends StatelessWidget {
   final ValueChanged<TimeOfDay>? selectTime;
 
   Future<Null> _selectDate(BuildContext context) async {
-    final DateTime? picked = await showDatePicker(
+    final DateTime? picked = await showPiggyDatePicker(
       context: context,
       initialDate: selectedDate!,
       firstDate: DateTime(2015, 8),
       lastDate: DateTime(2101),
+      title: labelText ?? 'Select date',
     );
     if (picked != null && picked != selectedDate) selectDate!(picked);
   }
@@ -42,6 +44,8 @@ class DateTimePicker extends StatelessWidget {
   Widget build(BuildContext context) {
     final TextStyle? valueStyle = Theme.of(context).textTheme.titleMedium;
     return Theme(
+      data: Theme.of(context)
+          .copyWith(primaryColor: Theme.of(context).colorScheme.secondary),
       child: Builder(
         builder: (context) => Row(
           crossAxisAlignment: CrossAxisAlignment.end,
@@ -71,8 +75,6 @@ class DateTimePicker extends StatelessWidget {
           ],
         ),
       ),
-      data: Theme.of(context)
-          .copyWith(primaryColor: Theme.of(context).colorScheme.secondary),
     );
   }
 }

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // View Model for page bubble
 
@@ -17,5 +17,5 @@ class PageBubbleViewModel {
     this.isHollow,
     this.activePercent,
     this.bubbleBackgroundColor = const Color(0x88FFFFFF),
-  }) : assert(bubbleBackgroundColor != null);
+  });
 }

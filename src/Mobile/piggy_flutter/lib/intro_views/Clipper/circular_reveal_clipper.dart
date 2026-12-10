@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Custom clipper for circular page reveal.
 
@@ -12,7 +12,7 @@ class CircularRevealClipper extends CustomClipper<Rect> {
   @override
   Rect getClip(Size size) {
     // center of rectangle
-    final center = new Offset(size.width / 2, size.height * 0.9);
+    final center = Offset(size.width / 2, size.height * 0.9);
 
     // Calculate distance from center to the top left corner to make sure we fill the screen via simple trigonometry.
     double theta = atan(center.dy / center.dx);
@@ -21,7 +21,7 @@ class CircularRevealClipper extends CustomClipper<Rect> {
     final radius = distanceToCorner * revealPercent!;
     final diameter = 2 * radius;
 
-    return new Rect.fromLTWH(
+    return Rect.fromLTWH(
       center.dx - radius,
       center.dy - radius,
       diameter,

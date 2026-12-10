@@ -1,638 +1,323 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart' hide SearchBar;
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:piggy_flutter/app/routes.dart';
+import 'package:piggy_flutter/blocs/auth/auth.dart';
 import 'package:piggy_flutter/blocs/recent_transactions/bloc.dart';
+import 'package:piggy_flutter/blocs/transaction/transaction.dart';
+import 'package:piggy_flutter/blocs/transaction_detail/bloc.dart';
+import 'package:piggy_flutter/design_system/design_system.dart';
 import 'package:piggy_flutter/models/models.dart';
-import 'package:piggy_flutter/models/transaction_group_item.dart';
-import 'package:piggy_flutter/theme/piggy_app_theme.dart';
-import 'package:piggy_flutter/utils/adaptive_layout.dart';
-import 'package:piggy_flutter/widgets/common/calendar_popup_view.dart';
-import 'package:piggy_flutter/widgets/common/common.dart';
-import 'package:piggy_flutter/widgets/common/empty_result_widget.dart';
-import 'package:piggy_flutter/widgets/common/error_display_widget.dart';
-import 'package:piggy_flutter/widgets/common/loading_widget.dart';
-import 'package:piggy_flutter/widgets/common/search_bar.dart';
-import 'package:piggy_flutter/widgets/transaction_list.dart';
+import 'package:piggy_flutter/screens/transaction/transaction_form.dart';
+import 'package:piggy_flutter/utils/common.dart';
+import 'package:piggy_flutter/widgets/tab_page.dart';
+import 'package:piggy_flutter/widgets/transaction_sections.dart';
 
+/// The Transactions tab: recent tenant transactions grouped by date, with
+/// search, a date range, pull-to-refresh and swipe edit / delete.
 class RecentTransactionsPage extends StatefulWidget {
-  const RecentTransactionsPage({Key? key, required this.animationController})
-    : super(key: key);
-
-  final AnimationController? animationController;
+  const RecentTransactionsPage({super.key});
 
   @override
-  _RecentTransactionsPageState createState() => _RecentTransactionsPageState();
+  State<RecentTransactionsPage> createState() => RecentTransactionsPageState();
 }
 
-class _RecentTransactionsPageState extends State<RecentTransactionsPage>
-    with TickerProviderStateMixin {
-  late Animation<double> topBarAnimation;
-  late Animation<double> listAnimation;
+class RecentTransactionsPageState extends State<RecentTransactionsPage> {
+  final TextEditingController _searchController = TextEditingController();
 
-  final ScrollController scrollController = ScrollController();
-  double topBarOpacity = 0.0;
+  DateTime _startDate = DateTime.now().add(const Duration(days: -30));
+  DateTime _endDate = DateTime.now();
 
-  List<Widget> listViews = <Widget>[];
+  /// Id of a delete started from this page, so only its outcome is announced.
+  String? _pendingDeleteId;
 
-  Completer<void>? _refreshCompleter;
-  RecentTransactionsBloc? recentTransactionsBloc;
+  static final DateFormat _rangeFormatter = DateFormat('d MMM');
 
-  DateTime startDate = DateTime.now().add(const Duration(days: -30));
-  DateTime endDate = DateTime.now();
+  RecentTransactionsBloc get _bloc => context.read<RecentTransactionsBloc>();
+
+  GetTransactionsInput _input() => GetTransactionsInput(
+    type: 'tenant',
+    accountId: null,
+    startDate: _startDate,
+    endDate: _endDate,
+    groupBy: TransactionsGroupBy.date,
+  );
+
+  /// Repeats the last request (or the page's date range when none was made).
+  void _reload() => _bloc.add(
+    FetchRecentTransactions(input: _bloc.state.filters ?? _input()),
+  );
+
+  Future<void> _refresh() {
+    final RecentTransactionsBloc bloc = _bloc;
+    _reload();
+    return waitForState<RecentTransactionsState>(
+      bloc.stream,
+      (RecentTransactionsState state) => state is! RecentTransactionsLoading,
+    );
+  }
+
+  void _onSearchChanged(String query) =>
+      _bloc.add(FilterRecentTransactions(query));
+
+  void _clearSearch() {
+    _searchController.clear();
+    _onSearchChanged('');
+  }
+
+  bool _canModify(Transaction transaction) {
+    final AuthState auth = context.read<AuthBloc>().state;
+    // Same rule as the detail screen: only the creator may edit or delete.
+    return auth is AuthAuthenticated &&
+        transaction.creatorUserName == auth.user?.userName;
+  }
+
+  void _edit(Transaction transaction) {
+    final TransactionBloc transactionBloc = context.read<TransactionBloc>();
+    unawaited(
+      Navigator.of(context, rootNavigator: true).push<DismissDialogAction>(
+        transactionFormRoute<DismissDialogAction>(
+          builder: (BuildContext context) => TransactionFormPage(
+            transactionsBloc: transactionBloc,
+            transaction: transaction,
+            title: 'Edit Transaction',
+          ),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _delete(Transaction transaction) async {
+    final TransactionDetailBloc detailBloc = context
+        .read<TransactionDetailBloc>();
+    final bool confirmed = await PiggyConfirmDialog.show(
+      context,
+      title: 'Delete transaction?',
+      message:
+          'Are you sure you want to delete "${transaction.description}" of '
+          '${transaction.amount.toMoney()} '
+          '${transaction.accountCurrencySymbol ?? ''}?',
+      confirmLabel: 'Delete',
+      destructive: true,
+    );
+    if (!confirmed || !mounted) {
+      return;
+    }
+    unawaited(HapticFeedback.mediumImpact());
+    setState(() => _pendingDeleteId = transaction.id);
+    detailBloc.add(DeleteTransaction(transactionId: transaction.id!));
+  }
+
+  void _onDeleteState(BuildContext context, TransactionDetailState state) {
+    if (state is TransactionDeleted) {
+      setState(() => _pendingDeleteId = null);
+      PiggyToast.show(
+        context,
+        message: 'Transaction deleted',
+        type: PiggyToastType.success,
+      );
+    } else if (state is TransactionDetailError) {
+      setState(() => _pendingDeleteId = null);
+      PiggyToast.show(
+        context,
+        message: 'The transaction could not be deleted',
+        type: PiggyToastType.error,
+      );
+    }
+  }
+
+  void _onRecentState(BuildContext context, RecentTransactionsState state) {
+    // A reload drops the bloc's filter; re-apply the query still in the field.
+    if (state is RecentTransactionsLoaded &&
+        identical(state.filteredTransactions, state.allTransactions) &&
+        _searchController.text.isNotEmpty) {
+      _onSearchChanged(_searchController.text);
+    }
+  }
+
+  Future<void> _pickDates() async {
+    final GetTransactionsInput? filters = _bloc.state.filters;
+    final DateTime start = filters?.startDate ?? _startDate;
+    final DateTime end = filters?.endDate ?? _endDate;
+    final DateTimeRange? range = await showDateRangePicker(
+      context: context,
+      firstDate: DateTime(2000),
+      lastDate: DateTime.now().add(const Duration(days: 365)),
+      initialDateRange: DateTimeRange(
+        start: start,
+        end: end.isBefore(start) ? start : end,
+      ),
+    );
+    if (range == null || !mounted) {
+      return;
+    }
+    setState(() {
+      _startDate = range.start;
+      _endDate = range.end;
+    });
+    _bloc.add(FetchRecentTransactions(input: _input()));
+  }
 
   @override
-  void initState() {
-    topBarAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(
-        parent: widget.animationController!,
-        curve: Interval(0, 0.5, curve: Curves.fastOutSlowIn),
-      ),
-    );
-
-    listAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(
-        parent: widget.animationController!,
-        curve: Interval(0.5, 1.0, curve: Curves.fastOutSlowIn),
-      ),
-    );
-
-    scrollController.addListener(() {
-      if (scrollController.offset >= 24) {
-        if (topBarOpacity != 1.0) {
-          setState(() {
-            topBarOpacity = 1.0;
-          });
-        }
-      } else if (scrollController.offset <= 24 &&
-          scrollController.offset >= 0) {
-        if (topBarOpacity != scrollController.offset / 24) {
-          setState(() {
-            topBarOpacity = scrollController.offset / 24;
-          });
-        }
-      } else if (scrollController.offset <= 0) {
-        if (topBarOpacity != 0.0) {
-          setState(() {
-            topBarOpacity = 0.0;
-          });
-        }
-      }
-    });
-
-    recentTransactionsBloc = BlocProvider.of<RecentTransactionsBloc>(context);
-
-    _refreshCompleter = Completer<void>();
-    super.initState();
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      color: PiggyAppTheme.background,
-      child: Scaffold(
-        backgroundColor: Colors.transparent,
-        body: Stack(
-          children: <Widget>[
-            getMainListViewUI(),
-            getAppBarUI(),
-            SizedBox(height: MediaQuery.paddingOf(context).bottom),
-          ],
+    return MultiBlocListener(
+      listeners: [
+        BlocListener<TransactionDetailBloc, TransactionDetailState>(
+          listenWhen: (_, _) => _pendingDeleteId != null,
+          listener: _onDeleteState,
         ),
-      ),
-    );
-  }
-
-  Future<bool> getData() async {
-    await Future<dynamic>.delayed(const Duration(milliseconds: 50));
-    return true;
-  }
-
-  Widget getMainListViewUI() {
-    return FutureBuilder<bool>(
-      future: getData(),
-      builder: (BuildContext context, AsyncSnapshot<bool> snapshot) {
-        if (!snapshot.hasData) {
-          return const SizedBox();
-        } else {
-          widget.animationController!.forward();
-          return AnimatedBuilder(
-            animation: widget.animationController!,
-            builder: (BuildContext context, Widget? child) {
-              return FadeTransition(
-                opacity: listAnimation,
-                child: Transform(
-                  transform: Matrix4.translationValues(
-                    0.0,
-                    30 * (1.0 - listAnimation.value),
-                    0.0,
-                  ),
-                  child: InkWell(
-                    splashColor: Colors.transparent,
-                    focusColor: Colors.transparent,
-                    highlightColor: Colors.transparent,
-                    hoverColor: Colors.transparent,
-                    onTap: () {
-                      FocusScope.of(context).requestFocus(FocusNode());
-                    },
-                    child: Padding(
-                      padding: EdgeInsets.only(
-                        top:
-                            AppBar().preferredSize.height +
-                            MediaQuery.paddingOf(context).top,
-                        bottom: BottomBarInset.of(context) > 0
-                            ? BottomBarInset.of(context) +
-                                  MediaQuery.paddingOf(context).bottom
-                            : 0,
-                      ),
-                      child: Column(
-                        children: <Widget>[
-                          Expanded(
-                            child: NestedScrollView(
-                              controller: scrollController,
-                              headerSliverBuilder:
-                                  (
-                                    BuildContext context,
-                                    bool innerBoxIsScrolled,
-                                  ) {
-                                    return <Widget>[
-                                      SliverList(
-                                        delegate: SliverChildBuilderDelegate((
-                                          BuildContext context,
-                                          int index,
-                                        ) {
-                                          return Column(
-                                            children: <Widget>[
-                                              SearchBar(
-                                                onSearchTextChanged: (txt) {
-                                                  recentTransactionsBloc!.add(
-                                                    FilterRecentTransactions(
-                                                      txt,
-                                                    ),
-                                                  );
-                                                },
-                                              ),
-                                            ],
-                                          );
-                                        }, childCount: 1),
-                                      ),
-                                      SliverPersistentHeader(
-                                        pinned: true,
-                                        floating: true,
-                                        delegate: ContestTabHeader(
-                                          getFilterBarUI(),
-                                        ),
-                                      ),
-                                    ];
-                                  },
-                              body: Container(
-                                color: PiggyAppTheme.buildLightTheme()
-                                    .colorScheme
-                                    .surface,
-                                child: BlocBuilder<RecentTransactionsBloc, RecentTransactionsState>(
-                                  bloc: recentTransactionsBloc,
-                                  builder: (BuildContext context, RecentTransactionsState state) {
-                                    if (state is RecentTransactionsLoaded) {
-                                      _refreshCompleter?.complete();
-                                      _refreshCompleter = Completer<void>();
-                                    }
-
-                                    return RefreshIndicator(
-                                      onRefresh: () {
-                                        recentTransactionsBloc!.add(
-                                          FetchRecentTransactions(
-                                            input: GetTransactionsInput(
-                                              type: 'tenant',
-                                              accountId: null,
-                                              startDate: startDate,
-                                              endDate: endDate,
-                                              groupBy: TransactionsGroupBy.Date,
-                                            ),
-                                          ),
-                                        );
-                                        return _refreshCompleter!.future;
-                                      },
-                                      child: SafeArea(
-                                        top: false,
-                                        bottom: BottomBarInset.of(context) == 0,
-                                        child: Column(
-                                          children: <Widget>[
-                                            Expanded(
-                                              child: Stack(
-                                                children: <Widget>[
-                                                  // Fade in a loading screen when results are being fetched
-                                                  LoadingWidget(
-                                                    visible:
-                                                        state
-                                                            is RecentTransactionsLoading,
-                                                  ),
-
-                                                  // Fade in an Empty Result screen if the search contained
-                                                  // no items
-                                                  EmptyResultWidget(
-                                                    visible:
-                                                        state
-                                                            is RecentTransactionsEmpty,
-                                                  ),
-
-                                                  // Fade in an error if something went wrong when fetching
-                                                  // the results
-                                                  ErrorDisplayWidget(
-                                                    visible:
-                                                        state
-                                                            is RecentTransactionsError,
-                                                  ),
-
-                                                  // Fade in the Result if available
-                                                  TransactionList(
-                                                    items:
-                                                        state
-                                                            is RecentTransactionsLoaded
-                                                        ? state
-                                                              .filteredTransactions
-                                                              .sections
-                                                        : [],
-                                                  ),
-                                                ],
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    );
-                                  },
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              );
-            },
-          );
-        }
-      },
-    );
-  }
-
-  void showDemoDialog({
-    required BuildContext context,
-    RecentTransactionsBloc? bloc,
-  }) {
-    showDialog<dynamic>(
-      context: context,
-      builder: (BuildContext context) => CalendarPopupView(
-        barrierDismissible: true,
-        // minimumDate: DateTime.now(),
-        //  maximumDate: DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day + 10),
-        initialEndDate: endDate,
-        initialStartDate: startDate,
-        onApplyClick: (DateTime startData, DateTime endData) {
-          setState(() {
-            if (startData != null && endData != null) {
-              startDate = startData;
-              endDate = endData;
-            }
-          });
-          bloc!.add(
-            FetchRecentTransactions(
-              input: GetTransactionsInput(
-                type: 'tenant',
-                accountId: null,
-                startDate: startDate,
-                endDate: endDate,
-                groupBy: TransactionsGroupBy.Date,
+        BlocListener<RecentTransactionsBloc, RecentTransactionsState>(
+          listener: _onRecentState,
+        ),
+      ],
+      child: BlocBuilder<RecentTransactionsBloc, RecentTransactionsState>(
+        builder: (BuildContext context, RecentTransactionsState state) {
+          return PiggyScaffold(
+            title: 'Transactions',
+            onRefresh: _refresh,
+            actions: <Widget>[
+              PiggyIconButton(
+                icon: const Icon(Icons.date_range),
+                tooltip: 'Choose dates',
+                onPressed: () => unawaited(_pickDates()),
               ),
+            ],
+            searchBar: PiggySearchBar(
+              controller: _searchController,
+              placeholder: 'Search transactions',
+              onChanged: _onSearchChanged,
+              onCancel: _clearSearch,
             ),
+            slivers: <Widget>[
+              ..._body(context, state),
+              const TabBottomSpacer(),
+            ],
           );
         },
-        onCancelClick: () {},
       ),
     );
   }
 
-  Widget getFilterBarUI() {
-    return Stack(
-      children: <Widget>[
-        Positioned(
-          top: 0,
-          left: 0,
-          right: 0,
-          child: Container(
-            height: 24,
-            decoration: BoxDecoration(
-              color: PiggyAppTheme.buildLightTheme().colorScheme.surface,
-              boxShadow: <BoxShadow>[
-                BoxShadow(
-                  color: Colors.grey.withOpacity(0.2),
-                  offset: const Offset(0, -2),
-                  blurRadius: 8.0,
-                ),
-              ],
+  List<Widget> _body(BuildContext context, RecentTransactionsState state) {
+    if (state is RecentTransactionsLoaded) {
+      final TransactionsResult result = state.filteredTransactions;
+      if (result.transactions.isEmpty) {
+        return <Widget>[
+          SliverFillRemaining(
+            hasScrollBody: false,
+            child: PiggyEmptyState(
+              title: 'No matching transactions',
+              message: 'Nothing matches "${_searchController.text}".',
+              icon: Icons.search_off,
+              actionLabel: 'Clear search',
+              onAction: _clearSearch,
             ),
           ),
+        ];
+      }
+      return <Widget>[
+        SliverToBoxAdapter(child: _summaryLine(context, state)),
+        TransactionSectionsSliver(
+          items: result.sections,
+          canModify: _canModify,
+          onEdit: _edit,
+          onDelete: _delete,
         ),
-        Container(
-          color: PiggyAppTheme.buildLightTheme().colorScheme.surface,
-          child: Padding(
-            padding: const EdgeInsets.only(
-              left: 16,
-              right: 16,
-              top: 8,
-              bottom: 4,
-            ),
-            child: Row(
-              children: <Widget>[
-                Expanded(
-                  child:
-                      BlocBuilder<
-                        RecentTransactionsBloc,
-                        RecentTransactionsState
-                      >(
-                        bloc: recentTransactionsBloc,
-                        builder: (context, state) {
-                          if (state is RecentTransactionsLoaded) {
-                            return Padding(
-                              padding: const EdgeInsets.all(8.0),
-                              child: Text(
-                                '${state.filteredTransactions.transactions.length} transactions',
-                                style: const TextStyle(
-                                  fontWeight: FontWeight.w100,
-                                  fontSize: 16,
-                                ),
-                              ),
-                            );
-                          }
-                          if (state is RecentTransactionsEmpty) {
-                            return const Padding(
-                              padding: EdgeInsets.all(8.0),
-                              child: Text(
-                                '0 transactions found',
-                                style: TextStyle(
-                                  fontWeight: FontWeight.w100,
-                                  fontSize: 16,
-                                ),
-                              ),
-                            );
-                          }
-
-                          if (state is RecentTransactionsLoading) {
-                            return Padding(
-                              padding: const EdgeInsets.all(8.0),
-                              child: SpinKitThreeBounce(
-                                color: PiggyAppTheme.buildLightTheme()
-                                    .primaryColor,
-                                size: 16,
-                              ),
-                            );
-                          }
-                          return const Padding(
-                            padding: EdgeInsets.all(8.0),
-                            child: Text(
-                              '---',
-                              style: TextStyle(
-                                fontWeight: FontWeight.w100,
-                                fontSize: 16,
-                              ),
-                            ),
-                          );
-                        },
-                      ),
-                ),
-                Material(
-                  color: Colors.transparent,
-                  child: InkWell(
-                    focusColor: Colors.transparent,
-                    highlightColor: Colors.transparent,
-                    hoverColor: Colors.transparent,
-                    splashColor: Colors.grey.withOpacity(0.2),
-                    borderRadius: const BorderRadius.all(Radius.circular(4.0)),
-                    child: Padding(
-                      padding: const EdgeInsets.only(left: 8),
-                      child: Row(
-                        children: <Widget>[
-                          const Text(
-                            'Filtter',
-                            style: TextStyle(
-                              fontWeight: FontWeight.w100,
-                              fontSize: 16,
-                            ),
-                          ),
-                          Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: Icon(
-                              Icons.sort,
-                              color:
-                                  PiggyAppTheme.buildLightTheme().primaryColor,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
+      ];
+    }
+    if (state is RecentTransactionsError) {
+      return <Widget>[
+        SliverFillRemaining(
+          hasScrollBody: false,
+          child: PiggyErrorState(
+            message: 'Transactions could not be loaded.',
+            onRetry: _reload,
           ),
         ),
-        const Positioned(top: 0, left: 0, right: 0, child: Divider(height: 1)),
-      ],
+      ];
+    }
+    // The initial empty state has no filters: nothing was requested yet.
+    if (state is RecentTransactionsEmpty && state.filters != null) {
+      return <Widget>[
+        SliverFillRemaining(
+          hasScrollBody: false,
+          child: PiggyEmptyState(
+            title: 'No transactions',
+            message: 'Nothing was recorded in this period.',
+            icon: Icons.receipt_long,
+            actionLabel: 'Add transaction',
+            onAction: () => context.push(Routes.newTransaction),
+          ),
+        ),
+      ];
+    }
+    return <Widget>[
+      SliverToBoxAdapter(
+        child: PiggySkeleton(
+          child: Column(
+            children: <Widget>[
+              for (final TransactionGroupItem item in _placeholderGroups)
+                TransactionSection(item: item),
+            ],
+          ),
+        ),
+      ),
+    ];
+  }
+
+  Widget _summaryLine(BuildContext context, RecentTransactionsLoaded state) {
+    final PiggyTokens tokens = PiggyTokens.of(context);
+    final ThemeData theme = Theme.of(context);
+    final GetTransactionsInput? filters = state.filters;
+    final int count = state.filteredTransactions.transactions.length;
+    final String range = filters?.startDate == null || filters?.endDate == null
+        ? ''
+        : ' · ${_rangeFormatter.format(filters!.startDate!)} – '
+              '${_rangeFormatter.format(filters.endDate!)}';
+    return Padding(
+      padding: EdgeInsets.fromLTRB(
+        tokens.spacing.xxl,
+        tokens.spacing.xs,
+        tokens.spacing.xxl,
+        tokens.spacing.xs,
+      ),
+      child: Text(
+        '$count ${count == 1 ? 'transaction' : 'transactions'}$range',
+        style: theme.textTheme.bodySmall?.copyWith(
+          color: theme.colorScheme.onSurfaceVariant,
+        ),
+      ),
     );
   }
 
-  Widget getAppBarUI() {
-    return Column(
-      children: <Widget>[
-        AnimatedBuilder(
-          animation: widget.animationController!,
-          builder: (BuildContext context, Widget? child) {
-            return FadeTransition(
-              opacity: topBarAnimation,
-              child: Transform(
-                transform: Matrix4.translationValues(
-                  0.0,
-                  30 * (1.0 - topBarAnimation.value),
-                  0.0,
+  static final List<TransactionGroupItem> _placeholderGroups =
+      <TransactionGroupItem>[
+        for (int group = 0; group < 2; group++)
+          TransactionGroupItem(
+              title: 'Mon, Jan 1, 26',
+              groupby: TransactionsGroupBy.date,
+            )
+            ..transactions.addAll(<Transaction>[
+              for (int row = 0; row < 3; row++)
+                Transaction(
+                  amount: -100,
+                  balance: 1000,
+                  categoryName: 'Category name',
+                  description: 'Transaction description',
+                  creatorUserName: 'Member',
+                  accountName: 'Account',
+                  accountCurrencySymbol: r'$',
                 ),
-                child: Container(
-                  decoration: BoxDecoration(
-                    color: PiggyAppTheme.white.withOpacity(topBarOpacity),
-                    borderRadius: const BorderRadius.only(
-                      bottomLeft: Radius.circular(32.0),
-                    ),
-                    boxShadow: <BoxShadow>[
-                      BoxShadow(
-                        color: PiggyAppTheme.grey.withOpacity(
-                          0.4 * topBarOpacity,
-                        ),
-                        offset: const Offset(1.1, 1.1),
-                        blurRadius: 10.0,
-                      ),
-                    ],
-                  ),
-                  child: Column(
-                    children: <Widget>[
-                      SizedBox(height: MediaQuery.paddingOf(context).top),
-                      Padding(
-                        padding: EdgeInsets.only(
-                          left: 16,
-                          right: 16,
-                          top: 16 - 8.0 * topBarOpacity,
-                          bottom: 12 - 8.0 * topBarOpacity,
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: <Widget>[
-                            Expanded(
-                              child: Padding(
-                                padding: const EdgeInsets.all(8.0),
-                                child: FittedBox(
-                                  fit: BoxFit.scaleDown,
-                                  alignment: Alignment.centerLeft,
-                                  child: Text(
-                                    'Recent',
-                                    textAlign: TextAlign.left,
-                                    style: TextStyle(
-                                      fontFamily: PiggyAppTheme.fontName,
-                                      fontWeight: FontWeight.w700,
-                                      fontSize: 22 + 6 - 6 * topBarOpacity,
-                                      letterSpacing: 1.2,
-                                      color: PiggyAppTheme.darkerText,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
-                            Padding(
-                              padding: const EdgeInsets.only(left: 8, right: 8),
-                              child: Row(
-                                children: <Widget>[
-                                  Padding(
-                                    padding: const EdgeInsets.only(right: 8),
-                                    child: Icon(
-                                      Icons.calendar_today,
-                                      color: PiggyAppTheme.grey,
-                                      size: 18,
-                                    ),
-                                  ),
-                                  Material(
-                                    color: Colors.transparent,
-                                    child: InkWell(
-                                      focusColor: Colors.transparent,
-                                      highlightColor: Colors.transparent,
-                                      hoverColor: Colors.transparent,
-                                      splashColor: Colors.grey.withOpacity(0.2),
-                                      borderRadius: const BorderRadius.all(
-                                        Radius.circular(4.0),
-                                      ),
-                                      onTap: () {
-                                        FocusScope.of(context)
-                                            .requestFocus(FocusNode());
-                                        // setState(() {
-                                        //   isDatePopupOpen = true;
-                                        // });
-                                        showDemoDialog(
-                                          context: context,
-                                          bloc: recentTransactionsBloc,
-                                        );
-                                      },
-                                      child: Padding(
-                                        padding: const EdgeInsets.only(
-                                          left: 8,
-                                          right: 8,
-                                          top: 4,
-                                          bottom: 4,
-                                        ),
-                                        child: Column(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.center,
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: <Widget>[
-                                            Text(
-                                              '${DateFormat("dd, MMM").format(startDate)} - ${DateFormat("dd, MMM").format(endDate)}',
-                                              textAlign: TextAlign.left,
-                                              style: TextStyle(
-                                                fontFamily:
-                                                    PiggyAppTheme.fontName,
-                                                fontWeight: FontWeight.normal,
-                                                fontSize: 18,
-                                                letterSpacing: -0.2,
-                                                color: PiggyAppTheme.darkerText,
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            );
-          },
-        ),
-      ],
-    );
-  }
-
-  Widget getAppBarUIOld() {
-    return AppBar(
-      title: Text('Recent Transactions'),
-      actions: <Widget>[
-        PopupMenuButton<String>(
-          padding: EdgeInsets.zero,
-          onSelected: (value) {
-            // print('PopupMenuButton onSelected $value');
-            switch (value) {
-              case 'TransactionsGroupBy.Category':
-                {
-                  recentTransactionsBloc!.add(
-                    GroupRecentTransactions(
-                      groupBy: TransactionsGroupBy.Category,
-                    ),
-                  );
-                }
-                break;
-              case 'TransactionsGroupBy.Date':
-                {
-                  recentTransactionsBloc!.add(
-                    GroupRecentTransactions(groupBy: TransactionsGroupBy.Date),
-                  );
-                }
-                break;
-            }
-          },
-          itemBuilder: (BuildContext context) => <PopupMenuEntry<String>>[
-            PopupMenuItem<String>(
-              value: 'TransactionsGroupBy.Category',
-              child: ListTile(
-                leading: const Icon(Icons.category),
-                title: const Text('View by category'),
-              ),
-            ),
-            PopupMenuItem<String>(
-              value: 'TransactionsGroupBy.Date',
-              child: ListTile(
-                leading: const Icon(Icons.date_range),
-                title: const Text('View by date'),
-              ),
-            ),
-          ],
-        ),
-      ],
-    );
-  }
+            ]),
+      ];
 }

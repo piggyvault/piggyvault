@@ -1,6 +1,6 @@
 import 'dart:ui';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:piggy_flutter/intro_views/Models/page_bubble_view_model.dart';
 
 /// This class contains the UI for page bubble.
@@ -9,11 +9,11 @@ class PageBubble extends StatelessWidget {
   final PageBubbleViewModel? viewModel;
 
   //Constructor
-  PageBubble({this.viewModel});
+  const PageBubble({super.key, this.viewModel});
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return SizedBox(
       width: 55.0,
       height: 65.0,
       child: Center(

@@ -1,8 +1,5 @@
-import 'dart:async';
-
 import 'package:bloc/bloc.dart';
 import 'package:bloc_concurrency/bloc_concurrency.dart';
-import 'package:flutter/widgets.dart';
 import 'package:piggy_flutter/models/category_wise_recent_months_report_item.dart';
 import 'package:piggy_flutter/repositories/report_repository.dart';
 
@@ -15,8 +12,7 @@ class CategorywiseRecentMonthsReportBloc
           CategorywiseRecentMonthsReportState
         > {
   CategorywiseRecentMonthsReportBloc({required this.reportRepository})
-    : assert(reportRepository != null),
-      super(CategorywiseRecentMonthsReportLoading()) {
+    : super(CategorywiseRecentMonthsReportLoading()) {
     on<CategorywiseRecentMonthsReportEvent>((event, emit) async {
       if (event is CategorywiseRecentMonthsReportLoad) {
         emit(CategorywiseRecentMonthsReportLoading());

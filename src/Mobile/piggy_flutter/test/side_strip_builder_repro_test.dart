@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:piggy_flutter/theme/piggy_app_theme.dart';
+import 'package:piggy_flutter/design_system/design_system.dart';
 import 'package:piggy_flutter/utils/adaptive_layout.dart';
 
 void main() {
@@ -17,7 +17,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         builder: (context, child) => AdaptiveFrame(
-          backgroundColor: PiggyAppTheme.background,
+          backgroundColor: PiggyTokens.light.canvas,
           child: child ?? const SizedBox.shrink(),
         ),
         home: Scaffold(
@@ -32,7 +32,7 @@ void main() {
                       side: side,
                       child: SafeArea(
                         child: SizedBox(
-                          key: Key('strip-control'),
+                          key: const Key('strip-control'),
                           width: 64,
                           height: 64,
                           child: Center(
@@ -57,7 +57,7 @@ void main() {
     expect(
       find.byWidgetPredicate(
         (widget) =>
-            widget is ColoredBox && widget.color == PiggyAppTheme.background,
+            widget is ColoredBox && widget.color == PiggyTokens.light.canvas,
       ),
       findsOneWidget,
     );

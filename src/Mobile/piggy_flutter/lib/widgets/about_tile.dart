@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:piggy_flutter/utils/uidata.dart';
 
 class MyAboutTile extends StatelessWidget {
@@ -6,10 +6,10 @@ class MyAboutTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return AboutListTile(
       applicationIcon: logo,
-      icon: Icon(Icons.info_outline),
+      icon: const Icon(Icons.info_outline),
       aboutBoxChildren: <Widget>[
-        SizedBox(height: 10.0),
-        Text("Developed By @AbhithRajan"),
+        const SizedBox(height: 10.0),
+        const Text("Developed By @AbhithRajan"),
       ],
       applicationName: UIData.appName,
       applicationVersion: UIData.appVersion,

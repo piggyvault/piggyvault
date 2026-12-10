@@ -1,9 +1,9 @@
-library intro_views_flutter;
+library;
 
 import 'dart:async';
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:piggy_flutter/intro_views/Animation_Gesture/animated_page_dragger.dart';
 import 'package:piggy_flutter/intro_views/Animation_Gesture/page_dragger.dart';
 import 'package:piggy_flutter/intro_views/Animation_Gesture/page_reveal.dart';
@@ -95,9 +95,9 @@ class IntroViewsFlutter extends StatefulWidget {
 
   final Color? background;
 
-  IntroViewsFlutter(
+  const IntroViewsFlutter(
     this.pages, {
-    Key? key,
+    super.key,
     this.onTapDoneButton,
     this.showSkipButton = true,
     this.pageButtonTextStyles,
@@ -117,7 +117,7 @@ class IntroViewsFlutter extends StatefulWidget {
     this.columnMainAxisAlignment = MainAxisAlignment.spaceAround,
     this.fullTransition = FULL_TARNSITION_PX,
     this.background,
-  }) : super(key: key);
+  });
 
   @override
   _IntroViewsFlutterState createState() => _IntroViewsFlutterState();
@@ -321,7 +321,7 @@ class _IntroViewsFlutterState extends State<IntroViewsFlutter>
             fullTransitionPX: widget.fullTransition,
             canDragLeftToRight: activePageIndex > 0,
             canDragRightToLeft: activePageIndex < pages.length - 1,
-            slideUpdateStream: this.slideUpdateStream,
+            slideUpdateStream: slideUpdateStream,
           ), //PageDragger
         ], //Widget
       ), //Stack

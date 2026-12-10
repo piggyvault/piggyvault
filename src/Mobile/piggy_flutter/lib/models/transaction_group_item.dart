@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:piggy_flutter/models/transaction.dart';
 
 class TransactionGroupItem {
@@ -10,4 +9,4 @@ class TransactionGroupItem {
   double totalInflow = 0.0, totalOutflow = 0.0;
 }
 
-enum TransactionsGroupBy { Date, Category }
+enum TransactionsGroupBy { date, category }

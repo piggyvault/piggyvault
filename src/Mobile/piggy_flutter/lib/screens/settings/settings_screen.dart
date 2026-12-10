@@ -1,313 +1,135 @@
-// Copyright 2014 The Flutter Authors. All rights reserved.
-// Use of this source code is governed by a BSD-style license that can be
-// found in the LICENSE file.
+import 'dart:async';
+
 import 'package:app_settings/app_settings.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:piggy_flutter/blocs/settings/bloc.dart';
+import 'package:piggy_flutter/blocs/theme_mode/theme_mode.dart';
+import 'package:piggy_flutter/design_system/design_system.dart';
 import 'package:piggy_flutter/repositories/repositories.dart';
 import 'package:piggy_flutter/screens/settings/currency_settings_screen.dart';
-import 'package:piggy_flutter/theme/theme.dart';
-import 'package:piggy_flutter/widgets/common/common.dart';
 
+/// App settings: default currency, notifications and appearance.
 class SettingsScreen extends StatefulWidget {
+  /// Unused; kept so existing callers still compile.
   final AnimationController? animationController;
 
-  const SettingsScreen({Key? key, required this.animationController})
-    : super(key: key);
+  const SettingsScreen({super.key, this.animationController});
 
   @override
-  _SettingsScreenState createState() => _SettingsScreenState();
+  State<SettingsScreen> createState() => _SettingsScreenState();
 }
 
-class _SettingsScreenState extends State<SettingsScreen>
-    with TickerProviderStateMixin {
-  late Animation<double> topBarAnimation;
-  double topBarOpacity = 0.0;
-  Animation<double>? bodyAnimation;
-  List<Widget> listViews = <Widget>[];
-  final ScrollController scrollController = ScrollController();
-
-  SettingsBloc? settingsBloc;
-
-  @override
-  void initState() {
-    topBarAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(
-        parent: widget.animationController!,
-        curve: const Interval(0, 0.5, curve: Curves.fastOutSlowIn),
-      ),
-    );
-
-    bodyAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(
-        parent: widget.animationController!,
-        curve: const Interval(0.5, 1.0, curve: Curves.fastOutSlowIn),
-      ),
-    );
-
-    scrollController.addListener(() {
-      if (scrollController.offset >= 24) {
-        if (topBarOpacity != 1.0) {
-          setState(() {
-            topBarOpacity = 1.0;
-          });
-        }
-      } else if (scrollController.offset <= 24 &&
-          scrollController.offset >= 0) {
-        if (topBarOpacity != scrollController.offset / 24) {
-          setState(() {
-            topBarOpacity = scrollController.offset / 24;
-          });
-        }
-      } else if (scrollController.offset <= 0) {
-        if (topBarOpacity != 0.0) {
-          setState(() {
-            topBarOpacity = 0.0;
-          });
-        }
-      }
-    });
-
-    settingsBloc = SettingsBloc(
-      userRepository: RepositoryProvider.of<UserRepository>(context),
-    );
-
-    addAllListData();
-
-    super.initState();
-  }
+/// System / Light / Dark appearance selector backed by [ThemeModeCubit].
+class ThemeModeSelector extends StatelessWidget {
+  const ThemeModeSelector({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      color: PiggyAppTheme.background,
-      child: Scaffold(
-        backgroundColor: Colors.transparent,
-        body: Stack(
-          children: <Widget>[
-            getMainListViewUI(),
-            getAppBarUI(),
-            SizedBox(height: MediaQuery.paddingOf(context).bottom),
-          ],
+    final PiggyTokens tokens = PiggyTokens.of(context);
+    return PiggySection(
+      header: 'Appearance',
+      children: <Widget>[
+        Padding(
+          padding: EdgeInsets.all(tokens.spacing.m),
+          child: BlocBuilder<ThemeModeCubit, ThemeMode>(
+            builder: (BuildContext context, ThemeMode themeMode) {
+              return PiggySegmentedControl<ThemeMode>(
+                selected: themeMode,
+                onChanged: (ThemeMode mode) =>
+                    context.read<ThemeModeCubit>().set(mode),
+                segments: const <PiggySegment<ThemeMode>>[
+                  PiggySegment<ThemeMode>(
+                    value: ThemeMode.system,
+                    label: 'System',
+                  ),
+                  PiggySegment<ThemeMode>(
+                    value: ThemeMode.light,
+                    label: 'Light',
+                  ),
+                  PiggySegment<ThemeMode>(value: ThemeMode.dark, label: 'Dark'),
+                ],
+              );
+            },
+          ),
         ),
-      ),
+      ],
+    );
+  }
+}
+
+class _SettingsScreenState extends State<SettingsScreen> {
+  late final SettingsBloc _settingsBloc;
+
+  @override
+  void initState() {
+    super.initState();
+    // Creating the bloc starts loading the user settings.
+    _settingsBloc = SettingsBloc(
+      userRepository: RepositoryProvider.of<UserRepository>(context),
     );
   }
 
   @override
   void dispose() {
-    settingsBloc?.close();
+    unawaited(_settingsBloc.close());
     super.dispose();
   }
 
-  void addAllListData() {
-    const int count = 1;
-
-    listViews.add(
-      BlocBuilder(
-        bloc: settingsBloc,
-        builder: (context, dynamic state) {
-          return TitleView(
-            titleTxt: 'Default Currency',
-            subTxt: state is SettingsLoaded
+  void _openCurrency(SettingsState state) {
+    unawaited(
+      Navigator.of(context).push<void>(
+        MaterialPageRoute<void>(
+          builder: (BuildContext context) => CurrencySettingsScreen(
+            selectedCurrencyCode: state is SettingsLoaded
                 ? state.settings.defaultCurrencyCode
-                : "loading...",
-            animation: Tween<double>(begin: 0.0, end: 1.0).animate(
-              CurvedAnimation(
-                parent: widget.animationController!,
-                curve: const Interval(
-                  (1 / count) * 0,
-                  1.0,
-                  curve: Curves.fastOutSlowIn,
-                ),
-              ),
-            ),
-            animationController: widget.animationController,
-            onPress: () {
-              Navigator.of(context).push<void>(
-                MaterialPageRoute(
-                  builder: (context) => CurrencySettingsScreen(
-                    selectedCurrencyCode: state is SettingsLoaded
-                        ? state.settings.defaultCurrencyCode
-                        : null,
-                    settingsBloc: settingsBloc,
-                    animationController: widget.animationController,
-                  ),
-                ),
-              );
-            },
-          );
-        },
-      ),
-    );
-
-    listViews.add(
-      TitleView(
-        titleTxt: "Notifications",
-        subTxt: "Manage",
-        animation: Tween<double>(begin: 0.0, end: 1.0).animate(
-          CurvedAnimation(
-            parent: widget.animationController!,
-            curve: const Interval(
-              (1 / count) * 0,
-              1.0,
-              curve: Curves.fastOutSlowIn,
-            ),
+                : null,
+            settingsBloc: _settingsBloc,
           ),
         ),
-        animationController: widget.animationController,
-        onPress: () => AppSettings.openAppSettings(),
       ),
     );
   }
 
-  Future<bool> getData() async {
-    await Future<dynamic>.delayed(const Duration(milliseconds: 50));
-    return true;
-  }
-
-  Widget getMainListViewUI() {
-    return FutureBuilder<bool>(
-      future: getData(),
-      builder: (BuildContext context, AsyncSnapshot<bool> snapshot) {
-        if (!snapshot.hasData) {
-          return const SizedBox();
-        } else {
-          return ListView.builder(
-            controller: scrollController,
-            padding: EdgeInsets.only(
-              top:
-                  AppBar().preferredSize.height +
-                  MediaQuery.paddingOf(context).top +
-                  24,
-              bottom: 62 + MediaQuery.paddingOf(context).bottom,
-            ),
-            itemCount: listViews.length,
-            scrollDirection: Axis.vertical,
-            itemBuilder: (BuildContext context, int index) {
-              widget.animationController!.forward();
-              return listViews[index];
-            },
-          );
-        }
-      },
-    );
-  }
-
-  Widget getAppBarUI() {
-    return Column(
-      children: <Widget>[
-        AnimatedBuilder(
-          animation: widget.animationController!,
-          builder: (BuildContext context, Widget? child) {
-            return FadeTransition(
-              opacity: topBarAnimation,
-              child: Transform(
-                transform: Matrix4.translationValues(
-                  0.0,
-                  30 * (1.0 - topBarAnimation.value),
-                  0.0,
-                ),
-                child: Container(
-                  decoration: BoxDecoration(
-                    color: PiggyAppTheme.white.withOpacity(topBarOpacity),
-                    borderRadius: const BorderRadius.only(
-                      bottomLeft: Radius.circular(32.0),
-                    ),
-                    boxShadow: <BoxShadow>[
-                      BoxShadow(
-                        color: PiggyAppTheme.grey.withOpacity(
-                          0.4 * topBarOpacity,
+  @override
+  Widget build(BuildContext context) {
+    return PiggyScaffold(
+      title: 'Settings',
+      slivers: <Widget>[
+        SliverList.list(
+          children: <Widget>[
+            PiggyEntrance(
+              child: PiggySection(
+                header: 'General',
+                children: <Widget>[
+                  BlocBuilder<SettingsBloc, SettingsState>(
+                    bloc: _settingsBloc,
+                    builder: (BuildContext context, SettingsState state) =>
+                        PiggyListTile(
+                          leading: const Icon(Icons.currency_exchange),
+                          title: const Text('Default Currency'),
+                          subtitle: Text(switch (state) {
+                            SettingsLoaded() =>
+                              state.settings.defaultCurrencyCode ?? '',
+                            SettingsError() => 'Could not load',
+                            _ => 'Loading…',
+                          }),
+                          trailing: const Icon(Icons.chevron_right),
+                          onTap: () => _openCurrency(state),
                         ),
-                        offset: const Offset(1.1, 1.1),
-                        blurRadius: 10.0,
-                      ),
-                    ],
                   ),
-                  child: Column(
-                    children: <Widget>[
-                      SizedBox(height: MediaQuery.paddingOf(context).top),
-                      Padding(
-                        padding: EdgeInsets.only(
-                          left: 16,
-                          right: 16,
-                          top: 16 - 8.0 * topBarOpacity,
-                          bottom: 12 - 8.0 * topBarOpacity,
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: <Widget>[
-                            Expanded(
-                              child: Padding(
-                                padding: const EdgeInsets.all(8.0),
-                                child: FittedBox(
-                                  fit: BoxFit.scaleDown,
-                                  alignment: Alignment.centerLeft,
-                                  child: Text(
-                                    'Settings',
-                                    textAlign: TextAlign.left,
-                                    style: TextStyle(
-                                      fontFamily: PiggyAppTheme.fontName,
-                                      fontWeight: FontWeight.w700,
-                                      fontSize: 22 + 6 - 6 * topBarOpacity,
-                                      letterSpacing: 1.2,
-                                      color: PiggyAppTheme.darkerText,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
-                            Padding(
-                              padding: const EdgeInsets.only(left: 8, right: 8),
-                              child: Row(
-                                children: <Widget>[
-                                  const Padding(
-                                    padding: EdgeInsets.only(right: 8),
-                                  ),
-                                  Material(
-                                    color: Colors.transparent,
-                                    child: InkWell(
-                                      focusColor: Colors.transparent,
-                                      highlightColor: Colors.transparent,
-                                      hoverColor: Colors.transparent,
-                                      splashColor: Colors.grey.withOpacity(0.2),
-                                      borderRadius: const BorderRadius.all(
-                                        Radius.circular(4.0),
-                                      ),
-                                      onTap: () {
-                                        FocusScope.of(context)
-                                            .requestFocus(FocusNode());
-                                      },
-                                      child: Padding(
-                                        padding: const EdgeInsets.only(
-                                          left: 8,
-                                          right: 8,
-                                          top: 4,
-                                          bottom: 4,
-                                        ),
-                                        child: Column(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.center,
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: <Widget>[],
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
+                  PiggyListTile(
+                    leading: const Icon(Icons.notifications_outlined),
+                    title: const Text('Notifications'),
+                    subtitle: const Text('Manage'),
+                    trailing: const Icon(Icons.open_in_new),
+                    onTap: () => AppSettings.openAppSettings(),
                   ),
-                ),
+                ],
               ),
-            );
-          },
+            ),
+            const PiggyEntrance(index: 1, child: ThemeModeSelector()),
+          ],
         ),
       ],
     );

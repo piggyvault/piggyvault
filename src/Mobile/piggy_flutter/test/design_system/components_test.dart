@@ -500,8 +500,38 @@ void main() {
     await tester.tap(find.text('Toast'));
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.text('Saved'), findsOneWidget);
+    expect(
+      tester.widget<Text>(find.text('Saved')).style?.decoration,
+      TextDecoration.none,
+    );
 
     await tester.pump(const Duration(seconds: 2));
+    await tester.pumpAndSettle();
+    expect(find.text('Saved'), findsNothing);
+  });
+
+  testWidgets('PiggyToast can be dismissed early', (WidgetTester tester) async {
+    late void Function() dismiss;
+    await tester.pumpWidget(
+      _host(
+        Builder(
+          builder: (BuildContext context) => TextButton(
+            onPressed: () => dismiss = PiggyToast.show(
+              context,
+              message: 'Saved',
+              duration: const Duration(minutes: 1),
+            ),
+            child: const Text('Toast'),
+          ),
+        ),
+      ),
+    );
+
+    await tester.tap(find.text('Toast'));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.text('Saved'), findsOneWidget);
+
+    dismiss();
     await tester.pumpAndSettle();
     expect(find.text('Saved'), findsNothing);
   });

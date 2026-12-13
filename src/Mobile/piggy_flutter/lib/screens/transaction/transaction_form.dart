@@ -195,12 +195,22 @@ class TransactionFormPageState extends State<TransactionFormPage> {
     }
   }
 
+  String get _saveSuccessMessage {
+    if (_transactionType == UIData.transactionTypeTransfer) {
+      return 'Transfer completed';
+    }
+    if (widget.transaction != null && !widget.isCopy) {
+      return 'Transaction updated';
+    }
+    return 'Transaction added';
+  }
+
   void _onTransactionState(BuildContext context, TransactionState state) {
     if (state is TransactionSaved) {
       setState(() => _saving = false);
       PiggyToast.show(
         context,
-        message: UIData.success,
+        message: _saveSuccessMessage,
         type: PiggyToastType.success,
       );
       // Bypasses the PopScope: the transaction was saved.

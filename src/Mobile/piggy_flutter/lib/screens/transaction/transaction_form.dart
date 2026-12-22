@@ -385,29 +385,51 @@ class TransactionFormPageState extends State<TransactionFormPage> {
                       ],
                     ),
                   ),
-                  SizedBox(height: tokens.spacing.l),
-                  PiggyButton(
-                    key: const ValueKey<String>('transaction-save'),
-                    onPressed: _saving ? null : onSave,
-                    label: 'Save transaction',
-                    expand: true,
-                    icon: _saving
-                        ? const SizedBox.square(
-                            dimension: 18,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          )
-                        : const Icon(Icons.check),
-                    child: const Text('Save transaction'),
-                  ),
-                  SizedBox(height: tokens.spacing.m),
-                  Text(
-                    '* all fields are mandatory',
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
-                    ),
-                  ),
                 ],
+              ),
+            ),
+          ),
+          bottomNavigationBar: AnimatedPadding(
+            duration: const Duration(milliseconds: 180),
+            curve: Curves.easeOut,
+            padding: EdgeInsets.only(
+              bottom: MediaQuery.viewInsetsOf(context).bottom,
+            ),
+            child: SafeArea(
+              top: false,
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(
+                  tokens.spacing.l,
+                  tokens.spacing.s,
+                  tokens.spacing.l,
+                  tokens.spacing.m,
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    PiggyButton(
+                      key: const ValueKey<String>('transaction-save'),
+                      onPressed: _saving ? null : onSave,
+                      label: 'Save transaction',
+                      expand: true,
+                      icon: _saving
+                          ? const SizedBox.square(
+                              dimension: 18,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
+                          : const Icon(Icons.check),
+                      child: const Text('Save transaction'),
+                    ),
+                    SizedBox(height: tokens.spacing.m),
+                    Text(
+                      '* all fields are mandatory',
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),

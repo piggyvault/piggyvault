@@ -297,6 +297,19 @@ void main() {
     await tester.drag(find.byType(ListView), const Offset(0, -1000));
     await tester.pumpAndSettle();
     expect(_saveButton, findsOneWidget);
+
+    final descriptionField = find.descendant(
+      of: find.byType(PiggyTextField),
+      matching: find.byType(EditableText),
+    );
+    await tester.tap(descriptionField);
+    tester.view.viewInsets = const FakeViewPadding(bottom: 300);
+    await tester.pumpAndSettle();
+    expect(_saveButton, findsOneWidget);
+    final double keyboardTop =
+        MediaQuery.sizeOf(tester.element(_saveButton)).height -
+        tester.view.viewInsets.bottom;
+    expect(tester.getRect(_saveButton).bottom, lessThanOrEqualTo(keyboardTop));
   });
 }
 

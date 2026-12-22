@@ -20,15 +20,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         } else {
           final bool hasToken = await userRepository.hasToken();
           if (hasToken) {
-            final LoginInformationResult? result = await userRepository
-                .getCurrentLoginInformation();
-            if (result == null ||
-                result.user == null ||
-                result.user!.id == null) {
-              emit(AuthUnauthenticated());
-            } else {
-              emit(AuthAuthenticated(user: result.user, tenant: result.tenant));
-            }
+            await _loadCurrentUser(emit);
           } else {
             emit(AuthUnauthenticated());
           }
@@ -46,12 +38,17 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
           // print(e);
         }
 
-        final LoginInformationResult? result = await userRepository
-            .getCurrentLoginInformation();
-        if (result == null || result.user == null || result.user!.id == null) {
-          emit(AuthUnauthenticated());
-        } else {
-          emit(AuthAuthenticated(user: result.user, tenant: result.tenant));
+        await _loadCurrentUser(emit);
+      } else if (event is RetryAuth) {
+        emit(AuthLoading());
+        try {
+          if (await userRepository.hasToken()) {
+            await _loadCurrentUser(emit);
+          } else {
+            emit(AuthUnauthenticated());
+          }
+        } catch (error) {
+          emit(AuthError());
         }
       } else if (event is LoggedOut) {
         emit(AuthLoading());
@@ -68,6 +65,20 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   }
 
   final UserRepository userRepository;
+
+  Future<void> _loadCurrentUser(Emitter<AuthState> emit) async {
+    try {
+      final LoginInformationResult? result = await userRepository
+          .getCurrentLoginInformation();
+      if (result == null || result.user == null || result.user!.id == null) {
+        emit(AuthUnauthenticated());
+      } else {
+        emit(AuthAuthenticated(user: result.user, tenant: result.tenant));
+      }
+    } catch (error) {
+      emit(AuthError());
+    }
+  }
 
   // Platform messages are asynchronous, so we initialize in an async method.
   Future<void> initOnesignal() async {

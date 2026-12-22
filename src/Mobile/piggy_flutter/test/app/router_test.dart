@@ -135,6 +135,25 @@ void main() {
       expect(find.byType(SplashPage), findsOneWidget);
     });
 
+    testWidgets('startup profile errors can be retried from the splash page', (
+      tester,
+    ) async {
+      final harness = await _Harness.start(
+        tester,
+        failFirstProfileRequest: true,
+      );
+
+      expect(harness.location, Routes.splash);
+      expect(find.text('Unable to load your profile.'), findsOneWidget);
+      expect(find.text('Retry'), findsOneWidget);
+
+      await tester.tap(find.text('Retry'));
+      await _settle(tester);
+
+      expect(harness.location, Routes.overview);
+      expect(harness.authBloc.state, isA<AuthAuthenticated>());
+    });
+
     testWidgets('authenticated users land on /overview in the shell', (
       tester,
     ) async {
@@ -657,6 +676,7 @@ class _Harness {
     WidgetTester tester, {
     bool firstAccess = false,
     bool hasToken = true,
+    bool failFirstProfileRequest = false,
     bool startAuth = true,
     String? sharedText,
     // A portrait phone; the compact (bottom bar) shell layout.
@@ -681,6 +701,7 @@ class _Harness {
       apiClient,
       firstAccess: firstAccess,
       tokenPresent: hasToken,
+      failFirstProfileRequest: failFirstProfileRequest,
     );
     final transactionRepository = _FakeTransactionRepository(apiClient);
     final accountRepository = _FakeAccountRepository(apiClient);
@@ -839,10 +860,13 @@ class _FakeUserRepository extends UserRepository {
     PiggyApiClient apiClient, {
     required this.firstAccess,
     required this.tokenPresent,
+    this.failFirstProfileRequest = false,
   }) : super(piggyApiClient: apiClient);
 
   final bool firstAccess;
+  final bool failFirstProfileRequest;
   bool tokenPresent;
+  bool _hasFailedProfileRequest = false;
 
   @override
   Future<bool> isFirstAccess() async => firstAccess;
@@ -855,6 +879,10 @@ class _FakeUserRepository extends UserRepository {
 
   @override
   Future<LoginInformationResult?> getCurrentLoginInformation() async {
+    if (failFirstProfileRequest && !_hasFailedProfileRequest) {
+      _hasFailedProfileRequest = true;
+      throw Exception('Temporary network failure');
+    }
     final AuthAuthenticated auth = _authenticated();
     return LoginInformationResult(user: auth.user, tenant: auth.tenant);
   }

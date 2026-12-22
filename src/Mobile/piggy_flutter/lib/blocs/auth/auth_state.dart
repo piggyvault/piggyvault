@@ -23,3 +23,5 @@ class AuthUnauthenticated extends AuthState {}
 class FirstAccess extends AuthState {}
 
 class AuthLoading extends AuthState {}
+
+class AuthError extends AuthState {}

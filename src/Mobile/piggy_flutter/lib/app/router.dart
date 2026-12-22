@@ -76,7 +76,7 @@ String? authRedirect(AuthState auth, String location) {
   if (auth is AuthUnauthenticated) {
     return location == Routes.login ? null : Routes.login;
   }
-  // AuthUninitialized / AuthLoading.
+  // AuthUninitialized / AuthLoading / AuthError.
   return location == Routes.splash ? null : Routes.splash;
 }
 

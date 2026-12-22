@@ -38,25 +38,25 @@ dependencies:
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
   equatable: ^2.0.8
-  flutter_bloc: ^9.1.2
+  flutter_bloc: ^9.1.4
   flutter_iconpicker: ^4.0.3
   font_awesome_flutter: ^11.0.0
   http: ^1.6.0
   intl: ^0.20.3
   shared_preferences: ^2.5.6
   timezone: ^0.11.2
-  onesignal_flutter: ^5.8.0
+  onesignal_flutter: ^5.9.1
   app_settings: ^9.1.0
   flutter_timezone: ^5.1.1
   collection: ^1.19.1
-  liquid_glass_widgets: ^1.25.0
+  liquid_glass_widgets: ^1.32.1
   flutter_simple_calculator: ^2.7.1
-  material_ui: ^1.12.0
+  material_ui: ^1.14.0
 
   cupertino_ui: ^1.1.7
   meta: ^1.19.0
   skeletonizer: ^3.0.0
-  go_router: ^18.1.5
+  go_router: ^18.2.1
   fl_chart: ^1.3.2
   flutter_animate: ^4.5.2
 dev_dependencies:

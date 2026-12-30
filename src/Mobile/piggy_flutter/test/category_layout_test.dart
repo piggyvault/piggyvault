@@ -48,6 +48,46 @@ void main() {
     );
   });
 
+  testWidgets('category search filters names and can be cleared', (
+    tester,
+  ) async {
+    const size = Size(400, 800);
+    _setViewport(tester, size);
+    final (bloc, authBloc) = await _createCategoriesBlocs(
+      categories: <Category>[
+        Category(id: 'food', name: 'Food'),
+        Category(id: 'travel', name: 'Travel'),
+      ],
+    );
+    addTearDown(() async {
+      await bloc.close();
+      await authBloc.close();
+    });
+
+    await tester.pumpWidget(_categoryApp(bloc, size));
+    await tester.pumpAndSettle();
+
+    final Finder searchField = find.descendant(
+      of: find.byType(PiggySearchBar),
+      matching: find.byType(EditableText),
+    );
+    expect(searchField, findsOneWidget);
+
+    await tester.enterText(searchField, 'foo');
+    await tester.pumpAndSettle();
+    expect(find.text('Food'), findsOneWidget);
+    expect(find.text('Travel'), findsNothing);
+
+    await tester.enterText(searchField, 'missing');
+    await tester.pumpAndSettle();
+    expect(find.text('No matching categories'), findsOneWidget);
+
+    await tester.tap(find.text('Clear search'));
+    await tester.pumpAndSettle();
+    expect(find.text('Food'), findsOneWidget);
+    expect(find.text('Travel'), findsOneWidget);
+  });
+
   testWidgets('compact category list keeps the add button as a FAB', (
     tester,
   ) async {
@@ -195,10 +235,12 @@ Widget _categoryApp(
   );
 }
 
-Future<(CategoriesBloc, AuthBloc)> _createCategoriesBlocs() async {
+Future<(CategoriesBloc, AuthBloc)> _createCategoriesBlocs({
+  List<Category>? categories,
+}) async {
   final authBloc = AuthBloc(userRepository: _TestUserRepository());
   final categoriesBloc = CategoriesBloc(
-    categoryRepository: _TestCategoryRepository(),
+    categoryRepository: _TestCategoryRepository(categories: categories),
     authBloc: authBloc,
   );
   categoriesBloc.add(CategoriesLoad());
@@ -207,13 +249,16 @@ Future<(CategoriesBloc, AuthBloc)> _createCategoriesBlocs() async {
 }
 
 class _TestCategoryRepository implements CategoryRepository {
+  _TestCategoryRepository({this.categories});
+
+  final List<Category>? categories;
+
   @override
   Future<bool> createOrUpdateCategory(Category input) async => true;
 
   @override
-  Future<List<Category>> getTenantCategories() async => [
-    Category(id: 'category-id', name: 'Groceries'),
-  ];
+  Future<List<Category>> getTenantCategories() async =>
+      categories ?? <Category>[Category(id: 'category-id', name: 'Groceries')];
 
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);

@@ -13,11 +13,18 @@ import 'package:piggy_flutter/widgets/adaptive_primary_action.dart';
 import 'package:piggy_flutter/widgets/tab_page.dart';
 
 /// The tenant's categories, driven by [CategoriesBloc].
-class CategoryListPage extends StatelessWidget {
+class CategoryListPage extends StatefulWidget {
   const CategoryListPage({super.key, this.animationController});
 
   /// Unused; kept so existing callers still compile.
   final AnimationController? animationController;
+
+  @override
+  State<CategoryListPage> createState() => _CategoryListPageState();
+}
+
+class _CategoryListPageState extends State<CategoryListPage> {
+  final TextEditingController _searchController = TextEditingController();
 
   static final List<Category> _placeholderCategories = <Category>[
     for (int index = 0; index < 6; index++)
@@ -51,6 +58,19 @@ class CategoryListPage extends StatelessWidget {
     );
   }
 
+  void _onSearchChanged(String _) => setState(() {});
+
+  void _clearSearch() {
+    _searchController.clear();
+    setState(() {});
+  }
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return AdaptivePrimaryAction(
@@ -67,6 +87,12 @@ class CategoryListPage extends StatelessWidget {
                 PiggyScaffold(
                   title: 'Categories',
                   onRefresh: () => _refresh(context),
+                  searchBar: PiggySearchBar(
+                    controller: _searchController,
+                    placeholder: 'Search categories',
+                    onChanged: _onSearchChanged,
+                    onCancel: _clearSearch,
+                  ),
                   floatingActionButton: fab,
                   slivers: _body(context, state),
                 ),
@@ -76,7 +102,30 @@ class CategoryListPage extends StatelessWidget {
 
   List<Widget> _body(BuildContext context, CategoriesState state) {
     if (state is CategoriesLoaded) {
-      if (state.categories.isEmpty) {
+      final String query = _searchController.text.trim().toLowerCase();
+      final List<Category> categories = query.isEmpty
+          ? state.categories
+          : state.categories
+                .where(
+                  (Category category) =>
+                      category.name?.toLowerCase().contains(query) ?? false,
+                )
+                .toList();
+      if (categories.isEmpty && query.isNotEmpty) {
+        return <Widget>[
+          SliverFillRemaining(
+            hasScrollBody: false,
+            child: PiggyEmptyState(
+              title: 'No matching categories',
+              message: 'Nothing matches "${_searchController.text}".',
+              icon: Icons.search_off,
+              actionLabel: 'Clear search',
+              onAction: _clearSearch,
+            ),
+          ),
+        ];
+      }
+      if (categories.isEmpty) {
         return <Widget>[
           SliverFillRemaining(
             hasScrollBody: false,
@@ -95,7 +144,7 @@ class CategoryListPage extends StatelessWidget {
           child: PiggyEntrance(
             child: PiggySection(
               children: <Widget>[
-                for (final Category category in state.categories)
+                for (final Category category in categories)
                   CategoryListTile(category: category),
               ],
             ),

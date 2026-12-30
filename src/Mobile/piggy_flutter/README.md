@@ -10,14 +10,15 @@
 flutter build apk --no-tree-shake-icons
 ```
 
-Tested on the following environment
+Minimum toolchain requirements
 
-- Flutter 3.10.6
+- Flutter 3.47.0 or later
+- Dart 3.14.0 or later
 - Android SDK version 30.0.3
 
 ## iPhone Duo layout support
 
-Build with Xcode 27.1+ and Flutter 3.41+ for full-screen iPhone Duo support.
+Build with Xcode 27.1+ and Flutter 3.47.0+ for full-screen iPhone Duo support.
 
 ## Credits
 
